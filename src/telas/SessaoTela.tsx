@@ -1,6 +1,8 @@
 // Uma sessão de estudo: percorre os itens montados (revisões e unidades) com o relógio no topo.
 import { useEffect, useRef, useState } from 'react';
+import { trecho } from '../conteudo/leitura';
 import type { Curso, Unidade } from '../conteudo/tipos';
+import { capituloDa } from '../cursos';
 import type { Sessao } from '../sessao/montar';
 import { hojeLocal, responder, type ProgressoCurso } from '../sessao/progresso';
 import { QuestaoCartao } from './QuestaoCartao';
@@ -107,6 +109,7 @@ export function SessaoTela({
           <UnidadeEstudo
             key={`u${i}-${item.unidade.id}`}
             unidade={item.unidade}
+            original={trecho(capituloDa(curso, item.unidade), item.unidade)}
             contexto={contextoDaUnidade(curso, item.unidade)}
             reflexaoInicial={prog.reflexoes[item.unidade.id]?.texto}
             onResposta={registrarResposta}

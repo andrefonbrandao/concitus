@@ -1,13 +1,15 @@
-// Estudo de uma unidade: leitura → questões → (nas aplicações) reflexão.
-import { useState } from 'react';
-import type { Unidade } from '../conteudo/tipos';
+// Estudo de uma unidade: (i) lição → (ii) leitura do original → (iii) questões → (nas aplicações) reflexão.
+import { useEffect, useState } from 'react';
+import type { ParagrafoFonte, Unidade } from '../conteudo/tipos';
+import { Original } from './Original';
 import { QuestaoCartao } from './QuestaoCartao';
 import { Texto } from './Texto';
 
-type Fase = { tipo: 'leitura' } | { tipo: 'questao'; i: number } | { tipo: 'reflexao' };
+type Fase = { tipo: 'leitura' } | { tipo: 'original' } | { tipo: 'questao'; i: number } | { tipo: 'reflexao' };
 
 export function UnidadeEstudo({
   unidade,
+  original,
   contexto,
   reflexaoInicial,
   onResposta,
@@ -15,6 +17,8 @@ export function UnidadeEstudo({
   onConcluir,
 }: {
   unidade: Unidade;
+  /** Trecho do texto original (vazio quando a unidade não tem). */
+  original: ParagrafoFonte[];
   contexto: string;
   reflexaoInicial?: string;
   onResposta: (questaoId: string, acertou: boolean) => void;
@@ -24,6 +28,10 @@ export function UnidadeEstudo({
   const [fase, setFase] = useState<Fase>({ tipo: 'leitura' });
   const [reflexao, setReflexao] = useState(reflexaoInicial ?? '');
   const total = unidade.questoes.length;
+  // Cada etapa começa do topo da tela.
+  useEffect(() => window.scrollTo({ top: 0 }), [fase.tipo]);
+
+  const aposOriginal = () => (total ? setFase({ tipo: 'questao', i: 0 }) : unidade.reflexao ? setFase({ tipo: 'reflexao' }) : onConcluir());
 
   const depoisDaQuestao = (i: number) => {
     if (i + 1 < total) setFase({ tipo: 'questao', i: i + 1 });
@@ -42,9 +50,37 @@ export function UnidadeEstudo({
 
       {fase.tipo === 'leitura' && (
         <>
+          <div className="etapas">
+            <span className="ativa">1 · Lição</span>
+            {original.length > 0 && <span>2 · Texto do livro</span>}
+            <span>{original.length > 0 ? 3 : 2} · Questões</span>
+          </div>
           <Texto paragrafos={unidade.texto} />
-          <button className="primario" onClick={() => (total ? setFase({ tipo: 'questao', i: 0 }) : unidade.reflexao ? setFase({ tipo: 'reflexao' }) : onConcluir())}>
+          {original.length > 0 ? (
+            <button className="primario" onClick={() => setFase({ tipo: 'original' })}>
+              Ler o trecho no livro
+            </button>
+          ) : (
+            <button className="primario" onClick={aposOriginal}>
+              {total ? `Responder ${total === 1 ? 'a questão' : `as ${total} questões`}` : 'Continuar'}
+            </button>
+          )}
+        </>
+      )}
+
+      {fase.tipo === 'original' && (
+        <>
+          <div className="etapas">
+            <span>1 · Lição</span>
+            <span className="ativa">2 · Texto do livro</span>
+            <span>3 · Questões</span>
+          </div>
+          <Original paragrafos={original} />
+          <button className="primario" onClick={aposOriginal}>
             {total ? `Responder ${total === 1 ? 'a questão' : `as ${total} questões`}` : 'Continuar'}
+          </button>
+          <button className="secundario" onClick={() => setFase({ tipo: 'leitura' })}>
+            Voltar à lição
           </button>
         </>
       )}
@@ -52,9 +88,15 @@ export function UnidadeEstudo({
       {fase.tipo === 'questao' && (
         <>
           <details className="reler">
-            <summary>Reler o texto</summary>
+            <summary>Reler a lição</summary>
             <Texto paragrafos={unidade.texto} />
           </details>
+          {original.length > 0 && (
+            <details className="reler">
+              <summary>Reler o trecho do livro</summary>
+              <Original paragrafos={original} />
+            </details>
+          )}
           <QuestaoCartao
             key={unidade.questoes[fase.i].id}
             questao={unidade.questoes[fase.i]}

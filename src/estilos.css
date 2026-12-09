@@ -133,3 +133,17 @@ section { margin-top: 26px; }
   .alternativa:not(:disabled):hover, .ficha:hover, .linha-unidade:hover .t { border-color: var(--tinta); }
   .linha-unidade:hover .t { text-decoration: underline; }
 }
+
+/* Etapas da unidade e texto original */
+.etapas { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; }
+.etapas span { font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--papel); color: var(--tinta-suave); }
+.etapas span.ativa { background: var(--tinta); color: #fff; }
+.original { font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; font-size: 1.06rem; line-height: 1.65; background: #fbf8f0; border: 1px solid var(--linha); border-radius: 12px; padding: 14px 16px; }
+.original p { margin: 0 0 0.8em; text-align: justify; hyphens: auto; }
+.original h3 { font-family: system-ui, -apple-system, sans-serif; color: var(--tinta); font-size: 0.85rem; margin: 1.1em 0 0.5em; }
+.original h4 { font-family: system-ui, -apple-system, sans-serif; font-size: 0.95rem; margin: 1em 0 0.4em; }
+.original blockquote { margin: 0 0 0.9em; padding: 0 0 0 14px; border-left: 3px solid var(--linha); font-size: 0.98rem; }
+.original ul { margin: 0 0 0.9em; padding-left: 1.2em; }
+.original li { margin: 0.35em 0; }
+.marca-pagina { font-family: system-ui, -apple-system, sans-serif; font-size: 0.7rem; font-weight: 700; color: var(--tinta-suave); letter-spacing: 0.06em; margin: 0.4em 0 0.5em; }
+.marca-pagina::before { content: '— '; }

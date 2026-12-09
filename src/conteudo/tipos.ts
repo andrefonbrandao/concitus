@@ -32,6 +32,23 @@ export interface Unidade {
   questoes: Questao[];
   /** Só nas aplicações: pergunta aberta para pensar (a resposta fica guardada, se você escrever). */
   reflexao?: string;
+  /** Trecho do texto original que a unidade cobre: do parágrafo `de` ao `ate` (ids de TextoFonte). */
+  trecho?: { de: string; ate: string };
+}
+
+/** Um parágrafo do texto original (extraído do PDF da fonte, só para leitura pessoal). */
+export interface ParagrafoFonte {
+  id: string;
+  /** Página do livro em que o parágrafo começa. */
+  pagina: number;
+  tipo: 'paragrafo' | 'titulo' | 'subtitulo' | 'citacao' | 'item';
+  texto: string;
+}
+
+/** Texto original de um capítulo, parágrafo a parágrafo. */
+export interface TextoFonte {
+  capitulo: number;
+  paragrafos: ParagrafoFonte[];
 }
 
 export interface Bloco {
@@ -46,6 +63,8 @@ export interface Capitulo {
   autoria?: string;
   /** Capítulo ainda sem unidades (por exemplo, não digitalizado): aparece no mapa como "em breve". */
   pendente?: boolean;
+  /** Texto original do capítulo, para a etapa de leitura das unidades. */
+  fonte?: TextoFonte;
   blocos: Bloco[];
   unidades: Unidade[];
 }
