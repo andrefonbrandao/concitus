@@ -9,6 +9,7 @@ export const unidadesA: Unidade[] = [
   {
     id: 'c1-u01', capitulo: C, bloco: 'c1-b1', tipo: 'conteudo', minutos: 4, paginas: '1–2',
     titulo: 'Do que trata o capítulo',
+    trecho: { de: 'c1-p01', ate: 'c1-p04' },
     texto: [
       'O capítulo abre o livro tratando a superdotação como um **fenômeno complexo e multifacetado**: não é uma condição estática nem fácil de definir, e aparece de formas diferentes conforme a pessoa e o contexto.',
       'A autora parte de um diagnóstico do Brasil: houve **avanços na legislação**, mas a compreensão e o atendimento de pessoas com altas habilidades e superdotação (**AHSD**) ainda têm lacunas grandes, mantidas por **mitos e desinformação**.',
@@ -32,6 +33,7 @@ export const unidadesA: Unidade[] = [
   {
     id: 'c1-u02', capitulo: C, bloco: 'c1-b1', tipo: 'conteudo', minutos: 4, paginas: '2',
     titulo: 'A era do QI',
+    trecho: { de: 'c1-p05', ate: 'c1-p07' },
     texto: [
       'A inteligência é, historicamente, um conceito **difícil de definir**: nunca houve consenso universal sobre o que ela é, e isso reflete tanto a quantidade de facetas quanto a dificuldade de medi-la.',
       'No século XX ganhou força a **psicometria**. Galton, Binet, Terman e Spearman tentaram não só definir, mas **quantificar** a inteligência, sobretudo pelo **quociente de inteligência (QI)**.',
@@ -50,6 +52,7 @@ export const unidadesA: Unidade[] = [
   {
     id: 'c1-u03', capitulo: C, bloco: 'c1-b1', tipo: 'conteudo', minutos: 4, paginas: '2',
     titulo: 'Fatores, criatividade e ambiente',
+    trecho: { de: 'c1-p07', ate: 'c1-p08' },
     texto: [
       'A primeira ampliação veio da ideia de que a inteligência tem **vários fatores**: **Thurstone** e **Cattell** propuseram múltiplos fatores, e **Guilford** estendeu o conceito para incluir a **criatividade**.',
       'Ao mesmo tempo, duas abordagens mudaram o foco para o **ambiente**:',
@@ -70,6 +73,7 @@ export const unidadesA: Unidade[] = [
   {
     id: 'c1-u04', capitulo: C, bloco: 'c1-b1', tipo: 'conteudo', minutos: 5, paginas: '2',
     titulo: 'Gardner, Sternberg e a inteligência emocional',
+    trecho: { de: 'c1-p08', ate: 'c1-p09' },
     texto: [
       'Teorias mais recentes reconheceram habilidades que vão **além da inteligência acadêmica** tradicional:',
       '- **Gardner (Inteligências Múltiplas)**: musical, interpessoal, intrapessoal, cinestésica, naturalística, lógico-matemática, espacial e verbal (oito, na lista do livro).',
@@ -93,6 +97,7 @@ export const unidadesA: Unidade[] = [
   {
     id: 'c1-u05', capitulo: C, bloco: 'c1-b1', tipo: 'conteudo', minutos: 4, paginas: '2–3',
     titulo: 'Por que não há definição única de superdotação',
+    trecho: { de: 'c1-p10', ate: 'c1-p10' },
     texto: [
       'O raciocínio do livro é encadeado: se **não há consenso sobre o que é inteligência**, também **não há uma definição única e universal de superdotação**, e o debate continua no campo.',
       'O capítulo acrescenta que AHSD está **ligada intrinsecamente**:',
@@ -131,6 +136,7 @@ export const unidadesA: Unidade[] = [
   {
     id: 'c1-u06', capitulo: C, bloco: 'c1-b2', tipo: 'conteudo', minutos: 4, paginas: '3',
     titulo: 'A definição legal brasileira',
+    trecho: { de: 'c1-p11', ate: 'c1-p13' },
     texto: [
       'No Brasil, a conceituação vem de documento oficial: a **Política Nacional de Educação Especial na Perspectiva da Educação Inclusiva** (MEC, **2008**).',
       'Pela definição, o aluno com altas habilidades ou superdotação demonstra **potencial elevado** em qualquer destas áreas, **isoladas ou combinadas**:',
@@ -157,6 +163,7 @@ export const unidadesA: Unidade[] = [
   {
     id: 'c1-u07', capitulo: C, bloco: 'c1-b2', tipo: 'conteudo', minutos: 4, paginas: '3',
     titulo: 'Renzulli: comportamentos superdotados',
+    trecho: { de: 'c1-p14', ate: 'c1-p14' },
     texto: [
       'A definição legal é muito influenciada por **Joseph Renzulli** e sua **Teoria dos Três Anéis** (formulada em **1978** e aprofundada em **1986**).',
       'A virada de Renzulli foi se afastar de uma visão **puramente inata** e excessivamente presa a **testes de QI**.',
@@ -178,6 +185,7 @@ export const unidadesA: Unidade[] = [
   {
     id: 'c1-u08', capitulo: C, bloco: 'c1-b2', tipo: 'conteudo', minutos: 4, paginas: '3',
     titulo: '1º anel: habilidade acima da média',
+    trecho: { de: 'c1-p15', ate: 'c1-p15' },
     texto: [
       'O primeiro anel é a **habilidade acima da média**. Ela abrange:',
       '- a **capacidade geral** (a que se associa ao QI);',
@@ -198,6 +206,7 @@ export const unidadesA: Unidade[] = [
   {
     id: 'c1-u09', capitulo: C, bloco: 'c1-b2', tipo: 'conteudo', minutos: 4, paginas: '3',
     titulo: '2º anel: criatividade',
+    trecho: { de: 'c1-p16', ate: 'c1-p16' },
     texto: [
       'O segundo anel é a **criatividade**. O livro a decompõe em:',
       '- **originalidade** (novidade, inovação);',
@@ -219,6 +228,7 @@ export const unidadesA: Unidade[] = [
   {
     id: 'c1-u10', capitulo: C, bloco: 'c1-b2', tipo: 'conteudo', minutos: 4, paginas: '3',
     titulo: '3º anel: compromisso com a tarefa',
+    trecho: { de: 'c1-p17', ate: 'c1-p17' },
     texto: [
       'O terceiro anel é o **compromisso com a tarefa**: uma **motivação focalizada** ou refinada, a energia que a pessoa traz para um problema particular ou uma área específica.',
       'Ele se traduz em:',
@@ -240,6 +250,7 @@ export const unidadesA: Unidade[] = [
   {
     id: 'c1-u11', capitulo: C, bloco: 'c1-b2', tipo: 'conteudo', minutos: 5, paginas: '4',
     titulo: 'Os anéis não precisam coexistir',
+    trecho: { de: 'c1-p18', ate: 'c1-p21' },
     texto: [
       'O núcleo da teoria: a superdotação emerge como potencial e se torna **observável na interação dinâmica** dos três elementos. Mas o livro faz ressalvas importantes:',
       '- os comportamentos superdotados **podem surgir mesmo sem os três anéis presentes ao mesmo tempo**;',
@@ -262,6 +273,7 @@ export const unidadesA: Unidade[] = [
   {
     id: 'c1-u12', capitulo: C, bloco: 'c1-b2', tipo: 'conteudo', minutos: 4, paginas: '4–5',
     titulo: 'O fundo xadrez: o ambiente',
+    trecho: { de: 'c1-p22', ate: 'c1-p26' },
     texto: [
       'Renzulli insiste que a superdotação **não acontece no vácuo**. No desenho da teoria, os três anéis se entrelaçam como num diagrama de Venn sobre um **fundo quadriculado (xadrezinho)**, que simboliza os **elementos do ambiente** que cercam e interagem com a pessoa:',
       '- **Família**: apoio emocional, incentivo à curiosidade, recursos e oportunidades, valorização da aprendizagem e da exploração em casa.',
@@ -284,6 +296,7 @@ export const unidadesA: Unidade[] = [
   {
     id: 'c1-u13', capitulo: C, bloco: 'c1-b2', tipo: 'conteudo', minutos: 5, paginas: '5',
     titulo: 'Por que "altas habilidades E superdotação"',
+    trecho: { de: 'c1-p27', ate: 'c1-p28' },
     texto: [
       'Mesmo com Renzulli e a lei, a terminologia gera **ambivalência social**. O livro cita **Gallagher** e a **"relação de amor e ódio"** da sociedade com a superdotação: admiração pelas realizações, mas também **inveja ou desconfiança**, o que alimenta mitos.',
       'Além disso, "superdotado" evoca algo **além do comum**, quase **dado por Deus**: inato, místico e imutável.',
@@ -323,6 +336,7 @@ export const unidadesA: Unidade[] = [
   {
     id: 'c1-u14', capitulo: C, bloco: 'c1-b3', tipo: 'conteudo', minutos: 4, paginas: '5',
     titulo: 'Nem só genes, nem só ambiente',
+    trecho: { de: 'c1-p29', ate: 'c1-p30' },
     texto: [
       'O capítulo supera a velha dicotomia **hereditariedade × ambiente** e adota uma perspectiva **interacionista**: há influência **contínua e bidirecional** entre a carga genética e as experiências que moldam a pessoa ao longo da vida.',
       'Sob a ótica neurobiológica e epigenética, a superdotação **não é um traço fixo e predeterminado**, mas um **perfil de desenvolvimento dinâmico**, fruto da interação entre predisposições inatas e a modulação feita pelo ambiente.',
@@ -340,6 +354,7 @@ export const unidadesA: Unidade[] = [
   {
     id: 'c1-u15', capitulo: C, bloco: 'c1-b3', tipo: 'conteudo', minutos: 5, paginas: '5–6',
     titulo: 'Plasticidade cerebral',
+    trecho: { de: 'c1-p31', ate: 'c1-p31' },
     texto: [
       'O cérebro tem **plasticidade notável**: reestrutura-se o tempo todo em resposta às experiências.',
       '- **Kandel** mostrou que aprendizagem e memória de longo prazo envolvem **alterações estruturais e funcionais nas sinapses** e a formação de **novas conexões**.',
@@ -362,6 +377,7 @@ export const unidadesA: Unidade[] = [
   {
     id: 'c1-u16', capitulo: C, bloco: 'c1-b3', tipo: 'conteudo', minutos: 5, paginas: '6',
     titulo: 'Epigenética',
+    trecho: { de: 'c1-p32', ate: 'c1-p32' },
     texto: [
       'A **epigenética** explica como o ambiente afeta a **expressão dos genes** **sem alterar a sequência do DNA**.',
       '- **Carey** e **Meaney** detalharam mecanismos como a **metilação do DNA** e as **modificações de histonas**, que podem "ligar" ou "desligar" genes.',
@@ -384,6 +400,7 @@ export const unidadesA: Unidade[] = [
   {
     id: 'c1-u17', capitulo: C, bloco: 'c1-b3', tipo: 'conteudo', minutos: 5, paginas: '6–7',
     titulo: 'rGE e GxE: a pessoa escolhe e reage ao ambiente',
+    trecho: { de: 'c1-p33', ate: 'c1-p33' },
     texto: [
       'Dois modelos descrevem a interação genes–ambiente:',
       '**Correlação gene-ambiente (rGE)**, em especial a **correlação ativa ("niche-picking")**: por predisposições como **curiosidade aguçada** ou **alta intensidade**, a pessoa superdotada **busca e molda** ambientes afinados com seus interesses: museus, centros de aprendizagem, grupos de estudo avançados, mentores. Essa busca **realimenta** o desenvolvimento, num **ciclo virtuoso**.',
@@ -401,6 +418,7 @@ export const unidadesA: Unidade[] = [
   {
     id: 'c1-u18', capitulo: C, bloco: 'c1-b3', tipo: 'conteudo', minutos: 4, paginas: '7',
     titulo: 'Síntese: construção mútua',
+    trecho: { de: 'c1-p34', ate: 'c1-p34' },
     texto: [
       'Conclusão do bloco: a superdotação **não é só herdada nem só adquirida**; é o produto da orquestração entre a **arquitetura genética** e as **oportunidades, desafios e interações** do meio.',
       'Daí a importância de **identificar e nutrir** talentos, com ambientes que maximizem o potencial neurobiológico e epigenético. O florescimento é um **processo de construção mútua** entre a pessoa e seu contexto.',

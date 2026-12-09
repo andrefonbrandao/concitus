@@ -1,8 +1,10 @@
 // Curso: Altas Habilidades e Superdotação — Abordagem Multidisciplinar (Manole).
 // Capítulos sem unidades ficam "pendentes" até serem digitalizados e escritos.
-import type { Capitulo, Curso } from '../../conteudo/tipos';
+import type { Capitulo, Curso, TextoFonte } from '../../conteudo/tipos';
 import { unidadesA } from './cap01a';
 import { unidadesB } from './cap01b';
+// Texto original do cap. 1, extraído por OCR do PDF digitalizado por André (uso pessoal, app privado).
+import fonteCap01 from './fonte-cap01.json';
 
 const pendente = (numero: number, titulo: string, autoria: string): Capitulo => ({ numero, titulo, autoria, pendente: true, blocos: [], unidades: [] });
 
@@ -16,6 +18,7 @@ export const cursoAhsd: Curso = {
       numero: 1,
       titulo: 'Superdotação no cenário brasileiro: consensos e controvérsias',
       autoria: 'Angela Virgolim',
+      fonte: fonteCap01 as TextoFonte,
       blocos: [
         { id: 'c1-b1', capitulo: 1, titulo: 'O que é inteligência' },
         { id: 'c1-b2', capitulo: 1, titulo: 'A definição legal e os Três Anéis' },

@@ -29,7 +29,9 @@ export function UnidadeEstudo({
   const [reflexao, setReflexao] = useState(reflexaoInicial ?? '');
   const total = unidade.questoes.length;
   // Cada etapa começa do topo da tela.
-  useEffect(() => window.scrollTo({ top: 0 }), [fase.tipo]);
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [fase.tipo]);
 
   const aposOriginal = () => (total ? setFase({ tipo: 'questao', i: 0 }) : unidade.reflexao ? setFase({ tipo: 'reflexao' }) : onConcluir());
 

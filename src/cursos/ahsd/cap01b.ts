@@ -8,6 +8,7 @@ export const unidadesB: Unidade[] = [
   {
     id: 'c1-u19', capitulo: C, bloco: 'c1-b4', tipo: 'conteudo', minutos: 4, paginas: '7',
     titulo: 'Os limites do teste de QI',
+    trecho: { de: 'c1-p35', ate: 'c1-p36' },
     texto: [
       'A identificação é um dos pontos **mais debatidos**, sobretudo pelo papel dos **testes psicométricos**.',
       'Os testes de QI foram historicamente a ferramenta dominante para identificar talentos acadêmicos, mas sua **suficiência** para captar a superdotação é **amplamente questionada**. As críticas que o livro registra:',
@@ -28,6 +29,7 @@ export const unidadesB: Unidade[] = [
   {
     id: 'c1-u20', capitulo: C, bloco: 'c1-b4', tipo: 'conteudo', minutos: 4, paginas: '8',
     titulo: 'Identificação multifacetada',
+    trecho: { de: 'c1-p37', ate: 'c1-p37' },
     texto: [
       'A perspectiva atual, **alinhada à legislação brasileira**, exige uma identificação **multifacetada**: muito além de um escore, combinam-se **várias fontes de informação**. O livro recomenda:',
       '- **escalas de nomeação** preenchidas por **pais e professores**;',
@@ -49,6 +51,7 @@ export const unidadesB: Unidade[] = [
   {
     id: 'c1-u21', capitulo: C, bloco: 'c1-b4', tipo: 'conteudo', minutos: 4, paginas: '8',
     titulo: 'Acadêmico × criativo-produtivo',
+    trecho: { de: 'c1-p38', ate: 'c1-p38' },
     texto: [
       'Renzulli também delineou **perfis**, cruciais para um atendimento personalizado:',
       '**Superdotado acadêmico**: identificado tipicamente por **altos escores de QI**; raciocínio verbal e/ou numérico notável, **excelente memória**, facilidade para se aprofundar nas áreas de interesse. Comporta-se como **"consumidor de conhecimento"**.',
@@ -67,6 +70,7 @@ export const unidadesB: Unidade[] = [
   {
     id: 'c1-u22', capitulo: C, bloco: 'c1-b4', tipo: 'conteudo', minutos: 5, paginas: '8',
     titulo: 'O estudo de Nakano e a Teoria do Limiar',
+    trecho: { de: 'c1-p39', ate: 'c1-p39' },
     texto: [
       'O livro relata um estudo brasileiro de **Nakano et al.** sobre a relação entre **inteligência e criatividade**:',
       '- quase **mil estudantes**, divididos em grupo **controle** e grupo **com AHSD** (subdividido em perfil **acadêmico** e **criativo/artístico**);',
@@ -105,6 +109,7 @@ export const unidadesB: Unidade[] = [
   {
     id: 'c1-u23', capitulo: C, bloco: 'c1-b5', tipo: 'conteudo', minutos: 5, paginas: '8–9',
     titulo: 'Desenvolvimento assincrônico',
+    trecho: { de: 'c1-p40', ate: 'c1-p41' },
     texto: [
       'A superdotação também é **emocional e social**. **Silverman** a descreve como **desenvolvimento assincrônico**: habilidades cognitivas avançadas e grande **intensidade** de experiências criam uma realidade interna **qualitativamente diferente** da norma.',
       'A assincronia aparece como **descompasso entre idade mental e idade cronológica**, o que pode gerar sensação de **não se encaixar** entre os pares da mesma idade, **frustração e mal-entendidos**. Quanto **maior a capacidade intelectual**, mais **acentuada** tende a ser, e mais intensos os desafios.',
@@ -125,6 +130,7 @@ export const unidadesB: Unidade[] = [
   {
     id: 'c1-u24', capitulo: C, bloco: 'c1-b5', tipo: 'conteudo', minutos: 4, paginas: '9',
     titulo: 'Vulnerabilidade 1: isolamento social',
+    trecho: { de: 'c1-p42', ate: 'c1-p43' },
     texto: [
       'Para Virgolim, as vulnerabilidades socioemocionais nascem da **interação entre características intrínsecas de personalidade e o ambiente**. A primeira é o **isolamento social**.',
       'Por que acontece:',
@@ -145,6 +151,7 @@ export const unidadesB: Unidade[] = [
   {
     id: 'c1-u25', capitulo: C, bloco: 'c1-b5', tipo: 'conteudo', minutos: 5, paginas: '9',
     titulo: 'Vulnerabilidade 2: perfeccionismo e medo do fracasso',
+    trecho: { de: 'c1-p44', ate: 'c1-p44' },
     texto: [
       'Origem: a **discrepância** entre o que a mente altamente capaz **idealiza** e o que a **maturidade emocional** ou as **habilidades motoras** conseguem realizar.',
       '**Schuler** distingue:',
@@ -168,6 +175,7 @@ export const unidadesB: Unidade[] = [
   {
     id: 'c1-u26', capitulo: C, bloco: 'c1-b5', tipo: 'conteudo', minutos: 4, paginas: '9–10',
     titulo: 'Vulnerabilidade 3: tédio e frustração',
+    trecho: { de: 'c1-p45', ate: 'c1-p45' },
     texto: [
       'Em ambientes **pouco desafiadores** ou que não estimulam as áreas de interesse, o **tédio cognitivo** pode ser **avassalador**.',
       'Se a curiosidade e a paixão por resolver problemas **não forem alimentadas**, o livro aponta como consequências possíveis:',
@@ -190,6 +198,7 @@ export const unidadesB: Unidade[] = [
   {
     id: 'c1-u27', capitulo: C, bloco: 'c1-b5', tipo: 'conteudo', minutos: 5, paginas: '10',
     titulo: 'Dabrowski: supersensibilidades intelectual e imaginativa',
+    trecho: { de: 'c1-p46', ate: 'c1-p48' },
     texto: [
       '**Dabrowski**, na **Teoria da Desintegração Positiva**, propôs as **supersensibilidades** (*overexcitabilities*, **OE**): formas **mais profundas e vívidas** de experimentar o mundo, que representam **potencial para desenvolvimento psicológico e moral mais elevado**, embora possam ser desafiadoras. São cinco; aqui, as duas primeiras:',
       '**Intelectual**: curiosidade insaciável, busca pela verdade, paixão por resolver problemas, questionamento constante de normas e convenções. Pode gerar **solidão intelectual** e **desafios à autoridade**.',
@@ -207,6 +216,7 @@ export const unidadesB: Unidade[] = [
   {
     id: 'c1-u28', capitulo: C, bloco: 'c1-b5', tipo: 'conteudo', minutos: 4, paginas: '10',
     titulo: 'Supersensibilidades psicomotora e sensorial',
+    trecho: { de: 'c1-p49', ate: 'c1-p50' },
     texto: [
       '**Psicomotora**: excesso de energia, inquietação, compulsão para a ação, fala rápida, entusiasmo acentuado, busca constante de atividade física e mental. Muitas vezes é **confundida com TDAH**, mas, na pessoa com AHSD, essa energia frequentemente funciona como **motor para explorar** e se engajar com o mundo.',
       '**Sensual/sensorial**: sensibilidade aguçada nos **cinco sentidos**, com profundo **apreço estético** e prazer em nuances táteis, olfativas, gustativas, visuais e auditivas. O outro lado: **desconforto ou aversão** a certas texturas, sons, cheiros ou luzes, o que torna o cotidiano uma experiência **amplificada** e às vezes difícil.',
@@ -224,6 +234,7 @@ export const unidadesB: Unidade[] = [
   {
     id: 'c1-u29', capitulo: C, bloco: 'c1-b5', tipo: 'conteudo', minutos: 5, paginas: '10–11',
     titulo: 'Supersensibilidade emocional',
+    trecho: { de: 'c1-p51', ate: 'c1-p51' },
     texto: [
       '**Emocional**: sentimentos **intensificados** (positivos e negativos), **empatia profunda**, consciência da **morte e da existência**, **senso de justiça** acentuado.',
       'Por isso o livro considera a **Inteligência Emocional** especialmente relevante aqui: **autoconsciência, autorregulação e empatia** são cruciais para quem sente com essa intensidade.',
@@ -243,6 +254,7 @@ export const unidadesB: Unidade[] = [
   {
     id: 'c1-u30', capitulo: C, bloco: 'c1-b5', tipo: 'conteudo', minutos: 5, paginas: '11',
     titulo: 'Um olhar equilibrado',
+    trecho: { de: 'c1-p52', ate: 'c1-p52' },
     texto: [
       'Sem reconhecimento e apoio, essas vulnerabilidades podem pôr a pessoa com AHSD em **risco socioemocional**: autoconceito afetado, insegurança, **raiva por não atingir a perfeição**.',
       'Mas o livro pede **equilíbrio**. O estudo de **Negreiros et al.** encontrou em crianças com AHSD, comparadas às demais:',
@@ -264,6 +276,7 @@ export const unidadesB: Unidade[] = [
   {
     id: 'c1-u31', capitulo: C, bloco: 'c1-b5', tipo: 'conteudo', minutos: 4, paginas: '11',
     titulo: 'Mal-entendidos e rótulos errados',
+    trecho: { de: 'c1-p53', ate: 'c1-p54' },
     texto: [
       'A intensidade e o modo peculiar de processar informações podem levar a **diagnósticos errados**:',
       '- supersensibilidade **psicomotora** → confundida com **TDAH**;',
@@ -301,6 +314,7 @@ export const unidadesB: Unidade[] = [
   {
     id: 'c1-u32', capitulo: C, bloco: 'c1-b6', tipo: 'conteudo', minutos: 5, paginas: '12',
     titulo: 'Mito 1: QI altíssimo e bom em tudo',
+    trecho: { de: 'c1-p55', ate: 'c1-p57' },
     texto: [
       'O livro abre a seção lembrando que os mitos têm **consequências deletérias**: atrapalham identificação, reconhecimento e atendimento.',
       '**Mito:** superdotação é sinônimo de **QI excepcionalmente alto**, e a pessoa é **competente em todas as áreas**.',
@@ -321,6 +335,7 @@ export const unidadesB: Unidade[] = [
   {
     id: 'c1-u33', capitulo: C, bloco: 'c1-b6', tipo: 'conteudo', minutos: 5, paginas: '12–13',
     titulo: 'Mito 2: "eles se viram sozinhos"',
+    trecho: { de: 'c1-p58', ate: 'c1-p58' },
     texto: [
       '**Mito:** quem tem AHSD **não precisa de apoio educacional**, porque terá sucesso de qualquer jeito.',
       '**Realidade:** sem estímulo e desafio, podem vir **desengajamento, tédio, sub-rendimento, desmotivação e até abandono escolar**. O livro compara: a falta de desafio é **tão prejudicial** para esses alunos quanto a falta de suporte para quem tem dificuldade de aprendizagem.',
@@ -343,6 +358,7 @@ export const unidadesB: Unidade[] = [
   {
     id: 'c1-u34', capitulo: C, bloco: 'c1-b6', tipo: 'conteudo', minutos: 4, paginas: '13',
     titulo: 'Mito 3: sempre bem-sucedidos e ajustados',
+    trecho: { de: 'c1-p59', ate: 'c1-p59' },
     texto: [
       '**Mito:** pessoas com AHSD são **sempre bem-sucedidas, socialmente ajustadas e emocionalmente estáveis**.',
       '**Realidade:** muitas são resilientes, mas podem enfrentar **desafios únicos**:',
@@ -365,6 +381,7 @@ export const unidadesB: Unidade[] = [
   {
     id: 'c1-u35', capitulo: C, bloco: 'c1-b6', tipo: 'conteudo', minutos: 5, paginas: '13–14',
     titulo: 'Mito 4: sempre óbvio',
+    trecho: { de: 'c1-p60', ate: 'c1-p61' },
     texto: [
       '**Mito:** a superdotação é **sempre evidente**, sobretudo por **alto desempenho acadêmico**.',
       '**Realidade:** muitos ficam **sem identificação** e sem apoio. Os mais propensos a passar despercebidos:',
@@ -403,6 +420,7 @@ export const unidadesB: Unidade[] = [
   {
     id: 'c1-u36', capitulo: C, bloco: 'c1-b7', tipo: 'conteudo', minutos: 5, paginas: '14–15',
     titulo: 'Educação inclusiva e enriquecedora',
+    trecho: { de: 'c1-p62', ate: 'c1-p65' },
     texto: [
       'A educação é tratada como **direito humano fundamental**, e uma educação ao mesmo tempo **inclusiva e enriquecedora** como **exigência ética e social**.',
       '**Inclusiva**: todos têm o direito de aprender **juntos, na escola regular**. Não basta o acesso: é preciso **eliminar barreiras** à participação e à aprendizagem e ver a diversidade como **ativo**. Inclusão não é encaixar o "diferente" num sistema rígido, mas **adaptar o sistema** à singularidade de cada estudante.',
@@ -422,6 +440,7 @@ export const unidadesB: Unidade[] = [
   {
     id: 'c1-u37', capitulo: C, bloco: 'c1-b7', tipo: 'conteudo', minutos: 5, paginas: '15',
     titulo: 'A exclusão dentro da inclusão',
+    trecho: { de: 'c1-p66', ate: 'c1-p69' },
     texto: [
       'A ideia mais forte do final do capítulo: os superdotados sofrem uma **"exclusão dentro da própria inclusão"**. Estão **fisicamente presentes** na escola, mas **pedagogicamente excluídos**. O sistema falha em:',
       '- **identificá-los** e reconhecer a diversidade de seus talentos;',

@@ -119,3 +119,22 @@ describe('juntar aparelhos', () => {
     expect(j.sessoes.map((s) => s.id)).toEqual(['s1', 's2']);
   });
 });
+
+describe('texto original', () => {
+  it('toda unidade de conteúdo do cap. 1 aponta para um trecho existente, na ordem do livro', async () => {
+    const { trecho } = await import('../conteudo/leitura');
+    const cap = curso.capitulos[0];
+    let anterior = 0;
+    for (const u of cap.unidades.filter((x) => x.tipo === 'conteudo')) {
+      const t = trecho(cap, u);
+      expect(t.length, u.id).toBeGreaterThan(0);
+      const ini = cap.fonte!.paragrafos.findIndex((p) => p.id === u.trecho!.de);
+      expect(ini, u.id).toBeGreaterThanOrEqual(anterior - 1);
+      anterior = ini;
+    }
+  });
+  it('soma o tempo de leitura à duração da unidade', () => {
+    const u = us.find((x) => x.id === 'c1-u12')!;
+    expect(u.minutos).toBeGreaterThan(4);
+  });
+});
