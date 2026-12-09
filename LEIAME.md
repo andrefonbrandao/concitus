@@ -1,4 +1,4 @@
-# Disce
+# Drop
 
 App de estudo em sessões curtas. A profundidade é sempre a da fonte; o tempo disponível decide **quantas** unidades entram na sessão.
 

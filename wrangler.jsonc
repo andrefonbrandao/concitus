@@ -1,7 +1,7 @@
 // Configuração do Cloudflare (Worker com arquivos estáticos + progresso guardado).
 // O Cloudflare roda "npm run build" e publica a pasta "dist" e o worker/index.ts.
 {
-  "name": "disce",
+  "name": "drop",
   "compatibility_date": "2026-10-01",
   "main": "worker/index.ts",
   "assets": {

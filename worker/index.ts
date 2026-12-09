@@ -1,4 +1,4 @@
-// Disce no Cloudflare: Worker com os arquivos do app + um Durable Object que guarda o progresso.
+// Drop no Cloudflare: Worker com os arquivos do app + um Durable Object que guarda o progresso.
 // Tudo passa pelo porteiro (senha). O progresso é um documento só, combinado a cada envio.
 import { DurableObject } from 'cloudflare:workers';
 import { ehProgresso, juntar, progressoVazio, type Progresso } from '../src/sessao/progresso';
