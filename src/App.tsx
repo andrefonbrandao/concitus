@@ -1,4 +1,4 @@
-// Drop: estante de cursos → curso (tempo de hoje) → sessão → resumo.
+// Concitus: estante de cursos → curso (tempo de hoje) → sessão → resumo.
 import { useMemo, useState } from 'react';
 import { CURSOS, cursoPorId, unidadesDoCurso } from './cursos';
 import { LEMA, NOME } from './marca';
@@ -25,7 +25,7 @@ export function App() {
   const topo = (
     <header className="topo">
       <button className="marca" onClick={() => setTela(umSo ? { tipo: 'curso', cursoId: CURSOS[0].id } : { tipo: 'estante' })}>
-        <img src="/drop-icone.svg" alt="" width={28} height={28} />
+        <img src="/concitus-icone.svg" alt="" width={28} height={28} />
         {NOME}
       </button>
       <span className={`sincronia ${sincronia}`} title="Progresso salvo no servidor">

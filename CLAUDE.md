@@ -1,4 +1,4 @@
-# Drop — instruções para o Claude
+# Concitus — instruções para o Claude
 
 App de estudo do André (React/Vite + Cloudflare Worker). Explique em português simples.
 
