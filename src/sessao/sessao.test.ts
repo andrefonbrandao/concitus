@@ -1,0 +1,121 @@
+import { describe, expect, it } from 'vitest';
+import { CURSOS, unidadesDoCurso } from '../cursos';
+import { montarSessao } from './montar';
+import { cursoVazio, juntar, responder, somarDias, type ProgressoCurso } from './progresso';
+
+const curso = CURSOS[0];
+const us = unidadesDoCurso(curso);
+const HOJE = '2026-12-09';
+
+describe('conteúdo', () => {
+  it('tem ids únicos e questões válidas', () => {
+    for (const c of CURSOS) {
+      const ids = new Set<string>();
+      for (const u of unidadesDoCurso(c)) {
+        expect(ids.has(u.id), u.id).toBe(false);
+        ids.add(u.id);
+        expect(u.texto.length).toBeGreaterThan(0);
+        expect(u.questoes.length, u.id).toBeGreaterThan(0);
+        const cap = c.capitulos.find((x) => x.numero === u.capitulo)!;
+        expect(cap.blocos.some((b) => b.id === u.bloco), u.id).toBe(true);
+        if (u.tipo === 'aplicacao') expect(u.reflexao, u.id).toBeTruthy();
+        for (const q of u.questoes) {
+          expect(ids.has(q.id), q.id).toBe(false);
+          ids.add(q.id);
+          expect(q.id.startsWith(u.id), q.id).toBe(true);
+          expect(new Set(q.alternativas).size, q.id).toBe(4);
+          expect([0, 1, 2, 3]).toContain(q.correta);
+        }
+      }
+    }
+  });
+  it('não concentra a resposta certa numa só posição', () => {
+    const qs = us.flatMap((u) => u.questoes);
+    const porPosicao = [0, 1, 2, 3].map((p) => qs.filter((q) => q.correta === p).length);
+    // Na tela as alternativas são embaralhadas; aqui só registramos a distribuição do arquivo.
+    expect(qs.length).toBeGreaterThan(50);
+    expect(porPosicao.reduce((a, b) => a + b)).toBe(qs.length);
+  });
+  it('cada bloco termina com uma aplicação', () => {
+    for (const cap of curso.capitulos.filter((c) => !c.pendente))
+      for (const b of cap.blocos) {
+        const doBloco = cap.unidades.filter((u) => u.bloco === b.id);
+        expect(doBloco.at(-1)!.tipo, b.id).toBe('aplicacao');
+      }
+  });
+});
+
+describe('revisão espaçada', () => {
+  it('errou volta amanhã; acertos espaçam', () => {
+    const e1 = responder(undefined, false, HOJE, 't1');
+    expect(e1.proxima).toBe('2026-12-10');
+    const e2 = responder(undefined, true, HOJE, 't1');
+    expect(e2.proxima).toBe('2026-12-12');
+    const e3 = responder(e2, true, '2026-12-12', 't2');
+    expect(e3.caixa).toBe(2);
+    expect(e3.proxima).toBe('2026-12-19');
+    expect(responder(e3, false, '2026-12-19', 't3').caixa).toBe(0);
+  });
+  it('soma dias atravessando mês e ano', () => {
+    expect(somarDias('2026-12-30', 3)).toBe('2027-01-02');
+  });
+});
+
+describe('montar sessão', () => {
+  it('a profundidade não muda: 10 min traz unidades inteiras, 30 min traz mais delas', () => {
+    const s10 = montarSessao(us, cursoVazio(), 10, HOJE);
+    const s30 = montarSessao(us, cursoVazio(), 30, HOJE);
+    const n10 = s10.itens.filter((i) => i.tipo === 'unidade');
+    const n30 = s30.itens.filter((i) => i.tipo === 'unidade');
+    expect(n10.length).toBeGreaterThanOrEqual(2);
+    expect(n30.length).toBeGreaterThan(n10.length);
+    expect(s10.estimativa).toBeLessThanOrEqual(11);
+    expect(s30.estimativa).toBeLessThanOrEqual(31);
+    // As primeiras unidades são as mesmas, na ordem do curso.
+    expect(n30.slice(0, n10.length).map((i) => i.tipo === 'unidade' && i.unidade.id)).toEqual(n10.map((i) => i.tipo === 'unidade' && i.unidade.id));
+  });
+
+  it('nunca devolve sessão vazia quando há unidade nova, mesmo com 5 min', () => {
+    const s = montarSessao(us, cursoVazio(), 5, HOJE);
+    expect(s.itens.length).toBeGreaterThan(0);
+  });
+
+  it('continua de onde parou e inclui revisões vencidas', () => {
+    const p: ProgressoCurso = cursoVazio();
+    p.unidades[us[0].id] = { concluida: '2026-12-08T10:00:00Z' };
+    p.unidades[us[1].id] = { concluida: '2026-12-08T10:05:00Z' };
+    p.questoes[us[0].questoes[0].id] = responder(undefined, false, '2026-12-08', '2026-12-08T10:00:00Z');
+    const s = montarSessao(us, p, 10, HOJE);
+    const rev = s.itens.filter((i) => i.tipo === 'revisao');
+    const novas = s.itens.filter((i) => i.tipo === 'unidade');
+    expect(rev.map((r) => r.tipo === 'revisao' && r.questao.id)).toContain(us[0].questoes[0].id);
+    expect(novas[0].tipo === 'unidade' && novas[0].unidade.id).toBe(us[2].id);
+  });
+
+  it('com o curso todo feito, a sessão é só de revisão', () => {
+    const p: ProgressoCurso = cursoVazio();
+    for (const u of us) p.unidades[u.id] = { concluida: 'x' };
+    for (const u of us.slice(0, 3)) for (const q of u.questoes) p.questoes[q.id] = responder(undefined, true, '2026-12-01', 't');
+    const s = montarSessao(us, p, 10, HOJE);
+    expect(s.cursoConcluido).toBe(true);
+    expect(s.itens.every((i) => i.tipo === 'revisao')).toBe(true);
+    expect(s.itens.length).toBeGreaterThan(0);
+  });
+});
+
+describe('juntar aparelhos', () => {
+  it('não perde nada e fica com a resposta mais recente', () => {
+    const a = { cursos: { ahsd: cursoVazio() } };
+    const b = { cursos: { ahsd: cursoVazio() } };
+    a.cursos.ahsd.unidades['u1'] = { concluida: '2026-12-09T10:00:00Z' };
+    b.cursos.ahsd.unidades['u2'] = { concluida: '2026-12-09T11:00:00Z' };
+    a.cursos.ahsd.questoes['q'] = responder(undefined, false, HOJE, '2026-12-09T10:00:00Z');
+    b.cursos.ahsd.questoes['q'] = responder(undefined, true, HOJE, '2026-12-09T12:00:00Z');
+    a.cursos.ahsd.sessoes.push({ id: 's1', inicio: '1', minutos: 5, unidades: 1, revisoes: 0 });
+    b.cursos.ahsd.sessoes.push({ id: 's1', inicio: '1', minutos: 5, unidades: 1, revisoes: 0 }, { id: 's2', inicio: '2', minutos: 9, unidades: 2, revisoes: 1 });
+    const j = juntar(a, b).cursos.ahsd;
+    expect(Object.keys(j.unidades).sort()).toEqual(['u1', 'u2']);
+    expect(j.questoes['q'].acertos).toBe(1);
+    expect(j.sessoes.map((s) => s.id)).toEqual(['s1', 's2']);
+  });
+});

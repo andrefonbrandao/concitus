@@ -1,0 +1,14 @@
+{
+  "name": "Disce",
+  "short_name": "Disce",
+  "description": "Estudo em sessões curtas, na profundidade do livro.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f3efe6",
+  "theme_color": "#2b2a4c",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "/disce-icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/disce-icone-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

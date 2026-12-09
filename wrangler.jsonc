@@ -1,0 +1,25 @@
+// Configuração do Cloudflare (Worker com arquivos estáticos + progresso guardado).
+// O Cloudflare roda "npm run build" e publica a pasta "dist" e o worker/index.ts.
+{
+  "name": "disce",
+  "compatibility_date": "2026-10-01",
+  "main": "worker/index.ts",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // Tudo passa pelo worker (porteiro da senha), menos os ícones.
+    "run_worker_first": ["/*", "!/*.png", "!/*.svg", "!/*.webmanifest"]
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "PROGRESSOS", "class_name": "Cofre" },
+      { "name": "PORTEIROS", "class_name": "Porteiro" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Cofre", "Porteiro"] }],
+  // Não apaga, ao publicar, as variáveis criadas no painel (a senha é um segredo, que já fica).
+  "keep_vars": true,
+  "workers_dev": true,
+  "preview_urls": false
+}
