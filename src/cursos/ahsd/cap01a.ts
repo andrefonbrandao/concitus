@@ -1,6 +1,7 @@
 // Capítulo 1 — Superdotação no cenário brasileiro: consensos e controvérsias (Angela Virgolim)
 // Parte A: blocos 1 a 3 (pp. 1–7). Texto em paráfrase, fiel ao livro, para estudo pessoal.
-import { q, type Unidade } from '../../conteudo/tipos';
+import type { Unidade } from '../../conteudo/tipos';
+import { Q } from './questoes-cap01';
 
 const C = 1;
 
@@ -21,14 +22,7 @@ export const unidadesA: Unidade[] = [
       '- a necessidade de uma educação diferenciada e inclusiva.',
       'O propósito declarado é **duplo**: dar uma base conceitual sólida e **desfazer equívocos**, para que o talento seja reconhecido e apoiado.',
     ],
-    questoes: [
-      q('c1-u01-q1', 'Segundo a autora, o que mantém as lacunas no atendimento às pessoas com AHSD no Brasil, apesar dos avanços legais?',
-        ['A falta de testes de QI validados no país', 'Mitos e desinformação', 'A inexistência de qualquer definição legal', 'O desinteresse das próprias pessoas com AHSD'], 1,
-        'O capítulo atribui as lacunas sobretudo aos mitos e à desinformação; a legislação, ao contrário, avançou.'),
-      q('c1-u01-q2', 'Qual é o propósito duplo do capítulo?',
-        ['Criticar a lei e propor outra', 'Dar base conceitual sólida e desfazer equívocos', 'Apresentar um teste de identificação e um tratamento', 'Comparar o Brasil com os Estados Unidos e a Europa'], 1,
-        'A autora quer, de um lado, fundamentar o conceito e, de outro, desmistificar crenças arraigadas.'),
-    ],
+    questoes: Q['c1-u01'],
   },
   {
     id: 'c1-u02', capitulo: C, bloco: 'c1-b1', tipo: 'conteudo', minutos: 4, paginas: '2',
@@ -40,14 +34,7 @@ export const unidadesA: Unidade[] = [
       'O livro qualifica essa visão, centrada só no QI, como **reducionista**, e afirma que ela foi questionada e, **em grande medida, superada** por modelos mais amplos.',
       'Guarde o ponto central: **um número não esgota a inteligência**. Essa ideia volta várias vezes no capítulo, inclusive na identificação e nos mitos.',
     ],
-    questoes: [
-      q('c1-u02-q1', 'Qual era a ambição dos pioneiros da psicometria (Galton, Binet, Terman, Spearman)?',
-        ['Mostrar que a inteligência não pode ser medida', 'Conceituar e também quantificar a inteligência', 'Provar que a inteligência depende só do ambiente', 'Criar escolas para superdotados'], 1,
-        'Eles buscaram conceituar e quantificar, principalmente por meio do QI.'),
-      q('c1-u02-q2', 'Como o livro avalia a visão centrada exclusivamente no QI?',
-        ['Como a mais precisa já criada', 'Como reducionista e, em grande medida, superada', 'Como válida só para adultos', 'Como equivalente às inteligências múltiplas'], 1,
-        'O texto chama essa visão de reducionista e diz que modelos mais abrangentes a superaram em grande medida.'),
-    ],
+    questoes: Q['c1-u02'],
   },
   {
     id: 'c1-u03', capitulo: C, bloco: 'c1-b1', tipo: 'conteudo', minutos: 4, paginas: '2',
@@ -61,14 +48,7 @@ export const unidadesA: Unidade[] = [
       'Ambos destacaram a **interação dinâmica entre a pessoa e o meio** no desenvolvimento cognitivo. A inteligência deixa de ser vista só como algo que a pessoa "tem" e passa a ser algo que **se desenvolve em relação** com o que está à volta.',
       'Essa ideia é a semente do que o capítulo dirá adiante sobre família, escola e epigenética.',
     ],
-    questoes: [
-      q('c1-u03-q1', 'Quem ampliou o conceito de inteligência para incluir a criatividade?',
-        ['Binet', 'Guilford', 'Terman', 'Spearman'], 1,
-        'Thurstone e Cattell trouxeram os múltiplos fatores; Guilford incluiu a criatividade.'),
-      q('c1-u03-q2', 'O que aproxima Piaget e Vygotsky na leitura do capítulo?',
-        ['Ambos criaram testes de QI', 'Ambos destacaram a interação entre indivíduo e ambiente no desenvolvimento cognitivo', 'Ambos negaram o papel do ambiente', 'Ambos definiram a inteligência emocional'], 1,
-        'Um pela via desenvolvimentista, outro pela sociocultural, os dois sublinharam a interação pessoa–meio.'),
-    ],
+    questoes: Q['c1-u03'],
   },
   {
     id: 'c1-u04', capitulo: C, bloco: 'c1-b1', tipo: 'conteudo', minutos: 5, paginas: '2',
@@ -82,17 +62,7 @@ export const unidadesA: Unidade[] = [
       'Cuidado com a confusão comum: **"prática" é de Sternberg**, não de Gardner; e **"intrapessoal"** (conhecer a si mesmo) é diferente de **"interpessoal"** (entender os outros).',
       'A conclusão do livro: essa evolução consolida a ideia de que a inteligência é **complexa e multifacetada** e **não cabe num único escore**.',
     ],
-    questoes: [
-      q('c1-u04-q1', 'Qual destas NÃO está entre as inteligências de Gardner listadas no livro?',
-        ['Naturalística', 'Intrapessoal', 'Prática', 'Cinestésica'], 2,
-        'Inteligência prática é de Sternberg (analítica, criativa e prática).'),
-      q('c1-u04-q2', 'Na definição de Salovey e Mayer, a inteligência emocional envolve:',
-        ['Apenas controlar a raiva', 'Perceber, expressar, compreender e regular emoções', 'Ter empatia e liderança', 'Ler expressões faciais'], 1,
-        'São quatro verbos: perceber, expressar, compreender e regular emoções.'),
-      q('c1-u04-q3', 'Uma criança com grande facilidade para entender o que os colegas sentem mostra, na linguagem de Gardner, inteligência:',
-        ['Intrapessoal', 'Interpessoal', 'Naturalística', 'Espacial'], 1,
-        'Interpessoal é a compreensão dos outros; intrapessoal é a compreensão de si.'),
-    ],
+    questoes: Q['c1-u04'],
   },
   {
     id: 'c1-u05', capitulo: C, bloco: 'c1-b1', tipo: 'conteudo', minutos: 4, paginas: '2–3',
@@ -107,14 +77,7 @@ export const unidadesA: Unidade[] = [
       'Daí a ênfase na **natureza contextual e dinâmica do talento** e no peso dos **fatores psicossociais** no seu desenvolvimento.',
       'Para a vida prática: o talento não é um "selo" que a pessoa carrega igual em qualquer lugar; ele aparece (ou não) conforme o contexto o permite.',
     ],
-    questoes: [
-      q('c1-u05-q1', 'Qual é a relação, segundo o livro, entre a definição de inteligência e a de superdotação?',
-        ['São independentes', 'A falta de consenso sobre inteligência se reflete na falta de definição única de superdotação', 'A superdotação já tem definição universal, ao contrário da inteligência', 'A lei brasileira resolveu as duas'], 1,
-        'A ausência de consenso sobre inteligência se reflete diretamente na ausência de definição universal de superdotação.'),
-      q('c1-u05-q2', 'O capítulo liga as AHSD intrinsecamente a quais fatores?',
-        ['Renda, escolaridade dos pais e gênero', 'Cultura, ambiente familiar e particularidades socioemocionais', 'Genética, alimentação e sono', 'Escola, religião e esporte'], 1,
-        'Cultura, família e aspectos socioemocionais, o que reforça a natureza contextual e dinâmica do talento.'),
-    ],
+    questoes: Q['c1-u05'],
   },
   {
     id: 'c1-a1', capitulo: C, bloco: 'c1-b1', tipo: 'aplicacao', minutos: 6, paginas: '1–3',
@@ -124,11 +87,7 @@ export const unidadesA: Unidade[] = [
       'Use o bloco: o comentário mede a inteligência por quais facetas? Quais facetas, na lista de Gardner, de Sternberg ou na inteligência emocional, estão aparecendo fora do boletim?',
       'Lembre também a ideia de contexto: em que ambientes essa criança mostra mais do que sabe?',
     ],
-    questoes: [
-      q('c1-a1-q1', 'À luz do bloco, qual é a leitura mais coerente com o livro?',
-        ['As notas medianas descartam AHSD', 'Vale fazer logo um teste de QI, que resolverá a dúvida', 'As notas olham só algumas facetas; música, criação e leitura emocional são outras formas de inteligência que merecem atenção', 'Só a escola pode dizer se há talento'], 2,
-        'O bloco inteiro afasta a ideia de que um escore (ou um boletim) esgota a inteligência.'),
-    ],
+    questoes: Q['c1-a1'],
     reflexao: 'Pense em alguém da sua família: em quais das inteligências do bloco essa pessoa se destaca e em que ambientes isso aparece?',
   },
 
@@ -148,17 +107,7 @@ export const unidadesA: Unidade[] = [
       'A definição acrescenta duas marcas: **elevada criatividade** e **grande envolvimento** com a aprendizagem e com tarefas nas áreas de seu interesse.',
       'Note que a lei fala em **potencial**, não em desempenho já demonstrado, e admite talento numa área só.',
     ],
-    questoes: [
-      q('c1-u06-q1', 'Qual destas áreas NÃO consta da definição legal brasileira (2008)?',
-        ['Liderança', 'Psicomotricidade', 'Artes', 'Memória fotográfica'], 3,
-        'As áreas são: intelectual, acadêmica, liderança, psicomotricidade e artes.'),
-      q('c1-u06-q2', 'Pela definição legal, o potencial elevado precisa aparecer:',
-        ['Em todas as áreas ao mesmo tempo', 'Em qualquer das áreas, isoladas ou combinadas', 'Pelo menos na área acadêmica', 'Somente na área intelectual'], 1,
-        'O texto legal diz "isoladas ou combinadas": basta uma área.'),
-      q('c1-u06-q3', 'Além do potencial elevado, que duas marcas a definição legal acrescenta?',
-        ['Boa memória e disciplina', 'Elevada criatividade e grande envolvimento na aprendizagem e nas tarefas de interesse', 'Liderança e sociabilidade', 'QI acima de 130 e notas altas'], 1,
-        'Criatividade elevada e grande envolvimento, ideias que ecoam os Três Anéis de Renzulli.'),
-    ],
+    questoes: Q['c1-u06'],
   },
   {
     id: 'c1-u07', capitulo: C, bloco: 'c1-b2', tipo: 'conteudo', minutos: 4, paginas: '3',
@@ -173,14 +122,7 @@ export const unidadesA: Unidade[] = [
       '- sob **circunstâncias específicas**.',
       'Esses comportamentos resultam da **interação sinérgica de três conjuntos** de características humanas, os "anéis", que são o assunto das próximas unidades.',
     ],
-    questoes: [
-      q('c1-u07-q1', 'Para Renzulli, a superdotação é:',
-        ['Uma característica fixa, presente desde o nascimento', 'A manifestação de comportamentos superdotados em certas pessoas, momentos e circunstâncias', 'O resultado de um QI acima de 130', 'Um transtorno do desenvolvimento'], 1,
-        'Renzulli fala em comportamentos superdotados, não em traço fixo.'),
-      q('c1-u07-q2', 'De que Renzulli se afastou?',
-        ['Da ideia de criatividade', 'De uma visão puramente inata e focada em excesso no QI', 'Da escola como lugar de desenvolvimento', 'Da influência do ambiente'], 1,
-        'Ele rompeu com a visão inatista e centrada no QI.'),
-    ],
+    questoes: Q['c1-u07'],
   },
   {
     id: 'c1-u08', capitulo: C, bloco: 'c1-b2', tipo: 'conteudo', minutos: 4, paginas: '3',
@@ -194,14 +136,7 @@ export const unidadesA: Unidade[] = [
       '- a habilidade **não precisa ser extremamente alta** para que a superdotação se manifeste; "acima da média" basta;',
       '- o termo vai **além da inteligência acadêmica**, englobando capacidades já desenvolvidas **ou o potencial** para desenvolvê-las em **qualquer área** do desenvolvimento humano.',
     ],
-    questoes: [
-      q('c1-u08-q1', 'Sobre o anel da habilidade acima da média, Renzulli enfatiza que:',
-        ['Ela precisa ser extremamente alta', 'Ela não precisa ser extremamente alta para que a superdotação se manifeste', 'Ela se limita à inteligência acadêmica', 'Ela só conta quando medida por QI'], 1,
-        '"Acima da média" basta; não é preciso um nível extremo.'),
-      q('c1-u08-q2', 'O primeiro anel inclui:',
-        ['Só a capacidade geral medida por QI', 'Capacidade geral e habilidades específicas, já desenvolvidas ou em potencial, em qualquer área', 'Só habilidades artísticas', 'Só o desempenho escolar'], 1,
-        'Abrange capacidade geral e específica, desenvolvida ou potencial.'),
-    ],
+    questoes: Q['c1-u08'],
   },
   {
     id: 'c1-u09', capitulo: C, bloco: 'c1-b2', tipo: 'conteudo', minutos: 4, paginas: '3',
@@ -216,14 +151,7 @@ export const unidadesA: Unidade[] = [
       '- e, de modo crucial, o **pensamento divergente**: gerar ideias e soluções novas em vez de convergir para a resposta única.',
       'Na prática: a criança que dá dez usos diferentes para um objeto mostra fluência; a que muda de categoria a cada uso (brinquedo, ferramenta, instrumento musical) mostra flexibilidade.',
     ],
-    questoes: [
-      q('c1-u09-q1', 'Qual componente da criatividade o livro qualifica como crucial?',
-        ['Memória', 'Pensamento divergente', 'Obediência a regras', 'Velocidade de leitura'], 1,
-        'O pensamento divergente, que gera ideias e soluções novas.'),
-      q('c1-u09-q2', 'Uma pessoa que, diante de um problema, muda rapidamente de abordagem e enxerga a questão por ângulos muito diferentes mostra sobretudo:',
-        ['Fluência', 'Flexibilidade', 'Elaboração', 'Compromisso com a tarefa'], 1,
-        'Flexibilidade é a capacidade de variar o tipo de pensamento; fluência é a quantidade de ideias.'),
-    ],
+    questoes: Q['c1-u09'],
   },
   {
     id: 'c1-u10', capitulo: C, bloco: 'c1-b2', tipo: 'conteudo', minutos: 4, paginas: '3',
@@ -238,14 +166,7 @@ export const unidadesA: Unidade[] = [
       '- trabalhar com **foco e energia** até alcançar o objetivo.',
       'Repare no recorte: é motivação **por área de interesse**. A mesma pessoa pode ter enorme compromisso com o que a apaixona e pouco com o resto, e isso não contradiz o anel.',
     ],
-    questoes: [
-      q('c1-u10-q1', 'O compromisso com a tarefa, em Renzulli, é:',
-        ['Obediência às tarefas escolares', 'Motivação focalizada, energia trazida a um problema ou área específica', 'Capacidade de fazer muitas coisas ao mesmo tempo', 'Um traço que aparece igual em todas as atividades'], 1,
-        'É motivação focalizada numa área de interesse, com persistência e dedicação.'),
-      q('c1-u10-q2', 'Uma criança que passa semanas absorvida num projeto que a apaixona, mas faz o dever escolar sem entusiasmo, contradiz o terceiro anel?',
-        ['Sim, porque o compromisso deve valer para todas as tarefas', 'Não, porque o compromisso é ligado à área de interesse', 'Sim, porque falta disciplina', 'Não, porque o compromisso não faz parte da teoria'], 1,
-        'O anel descreve motivação focalizada em áreas de interesse.'),
-    ],
+    questoes: Q['c1-u10'],
   },
   {
     id: 'c1-u11', capitulo: C, bloco: 'c1-b2', tipo: 'conteudo', minutos: 5, paginas: '4',
@@ -258,17 +179,7 @@ export const unidadesA: Unidade[] = [
       '- trabalhar os três aspectos é **meta** da escola ou do programa de enriquecimento, **não critério de entrada**.',
       'Há ainda atenção especial ao **aluno criativo e produtivo**, que costuma **passar despercebido**: gosta do diferente, prefere a ação à reflexão, busca desafio e humor e questiona convenções, normas e autoridades, comportamentos nem sempre bem recebidos numa sala de aula tradicional.',
     ],
-    questoes: [
-      q('c1-u11-q1', 'Na teoria de Renzulli, os três anéis funcionam como:',
-        ['Critério de entrada: só entra no programa quem tem os três', 'Meta a ser desenvolvida pela escola ou programa, não critério de entrada', 'Uma hierarquia, em que a habilidade vale mais', 'Uma escala de QI'], 1,
-        'O livro é expresso: os três aspectos são meta, não critério de entrada.'),
-      q('c1-u11-q2', 'Por que o aluno criativo-produtivo costuma passar despercebido?',
-        ['Porque tira notas baixas em tudo', 'Porque seus comportamentos típicos (desafiar normas, preferir ação, usar humor) nem sempre são bem acolhidos na sala tradicional', 'Porque não tem habilidade acima da média', 'Porque evita qualquer desafio'], 1,
-        'Seu jeito de ser costuma ser lido como problema, não como sinal de talento.'),
-      q('c1-u11-q3', 'Para indicar uma criança a um programa especializado, segundo o livro:',
-        ['É preciso que os três anéis estejam presentes', 'Qualquer um dos traços pode ser usado separadamente', 'Só a criatividade conta', 'Só o QI conta'], 1,
-        'Nenhum traço é mais importante; podem ser usados separadamente para a indicação.'),
-    ],
+    questoes: Q['c1-u11'],
   },
   {
     id: 'c1-u12', capitulo: C, bloco: 'c1-b2', tipo: 'conteudo', minutos: 4, paginas: '4–5',
@@ -281,17 +192,7 @@ export const unidadesA: Unidade[] = [
       '- **Comunidade e cultura**: acesso a mentores, a recursos culturais e a projetos que nutrem talentos e interesses.',
       'Esses elementos podem **potencializar ou inibir**: um ambiente rico faz os anéis se **expandirem e se interligarem**; um ambiente desfavorável pode **sufocar** o potencial, mesmo com os anéis presentes.',
     ],
-    questoes: [
-      q('c1-u12-q1', 'O que simboliza o fundo quadriculado no desenho dos Três Anéis?',
-        ['Os testes de QI', 'Os elementos do ambiente que cercam e interagem com a pessoa', 'As notas escolares', 'A herança genética'], 1,
-        'O fundo xadrez representa família, escola, comunidade e cultura.'),
-      q('c1-u12-q2', 'Qual destes é um elemento da FAMÍLIA, segundo o livro?',
-        ['Currículo desafiador', 'Acesso a mentores', 'Incentivo à curiosidade e valorização da exploração em casa', 'Programas de enriquecimento escolar'], 2,
-        'Currículo e enriquecimento são da escola; mentores, da comunidade.'),
-      q('c1-u12-q3', 'O que pode acontecer num ambiente desfavorável, mesmo com os anéis presentes?',
-        ['Nada: o potencial inato sempre aparece', 'O potencial pode ser sufocado', 'Os anéis se multiplicam', 'A criatividade aumenta por compensação'], 1,
-        'O ambiente pode inibir a expressão dos comportamentos superdotados.'),
-    ],
+    questoes: Q['c1-u12'],
   },
   {
     id: 'c1-u13', capitulo: C, bloco: 'c1-b2', tipo: 'conteudo', minutos: 5, paginas: '5',
@@ -305,17 +206,7 @@ export const unidadesA: Unidade[] = [
       '- **altas habilidades** (talented): o que é **moldado pelo ambiente** (família, escola, cultura); a manifestação produtiva num campo; a **inteligência cristalizada**.',
       'Síntese do livro: o potencial (superdotação) precisa de um ambiente fértil (altas habilidades) para florescer.',
     ],
-    questoes: [
-      q('c1-u13-q1', 'No binômio, "superdotação" se refere a:',
-        ['O que é moldado pela escola', 'Aspectos mais intrínsecos, inatos e epigenéticos (o potencial)', 'O desempenho escolar', 'A inteligência cristalizada'], 1,
-        'Superdotação = potencial, aspectos intrínsecos; altas habilidades = o que o ambiente molda.'),
-      q('c1-u13-q2', 'Na correspondência com Renzulli, "talented" (talentoso) denota:',
-        ['O potencial e a inteligência fluida', 'A manifestação produtiva num campo, ligada à inteligência cristalizada', 'Um QI alto', 'Um dom divino'], 1,
-        '"Talented" é a manifestação produtiva, ligada à inteligência cristalizada.'),
-      q('c1-u13-q3', 'O que Gallagher chamou de "relação de amor e ódio"?',
-        ['A relação do superdotado com a escola', 'A ambivalência da sociedade: admiração pelas realizações, mas também inveja ou desconfiança', 'O conflito entre pais e filhos superdotados', 'A rivalidade entre psicólogos e educadores'], 1,
-        'É a ambivalência social que gera desinformação e mitos.'),
-    ],
+    questoes: Q['c1-u13'],
   },
   {
     id: 'c1-a2', capitulo: C, bloco: 'c1-b2', tipo: 'aplicacao', minutos: 6, paginas: '3–5',
@@ -324,11 +215,7 @@ export const unidadesA: Unidade[] = [
       'Situação: uma criança da família tem enorme facilidade com desenho e passa tardes criando personagens e mundos. Na escola, é vista como "distraída" e "desafiadora", porque questiona regras e faz piada em sala. Em casa, ouve com frequência que "desenho não dá futuro".',
       'Use o bloco: quais anéis aparecem? O fato de faltar algum impede pensar em AHSD? Como o "fundo xadrez" (casa, escola, comunidade) está agindo sobre esse potencial: potencializando ou inibindo?',
     ],
-    questoes: [
-      q('c1-a2-q1', 'Qual leitura é mais coerente com Renzulli?',
-        ['Sem os três anéis completos, não se trata de AHSD', 'O comportamento questionador indica falta de compromisso, o que afasta AHSD', 'Há sinais de habilidade e criatividade; o perfil lembra o criativo-produtivo, e a desvalorização em casa pode estar inibindo o potencial', 'O ambiente não interfere: se houver talento, ele aparece sozinho'], 2,
-        'Os anéis não precisam coexistir, o perfil criativo-produtivo costuma passar despercebido e o ambiente pode sufocar o potencial.'),
-    ],
+    questoes: Q['c1-a2'],
     reflexao: 'Na sua casa, que elementos do "fundo xadrez" (apoio, curiosidade, recursos, valorização da exploração) já existem e qual deles você poderia reforçar esta semana?',
   },
 
@@ -342,14 +229,7 @@ export const unidadesA: Unidade[] = [
       'Sob a ótica neurobiológica e epigenética, a superdotação **não é um traço fixo e predeterminado**, mas um **perfil de desenvolvimento dinâmico**, fruto da interação entre predisposições inatas e a modulação feita pelo ambiente.',
       'Veja como isso conversa com o bloco anterior: Renzulli falava em comportamentos que aparecem em certos momentos e circunstâncias; aqui o livro dá a base biológica para essa mesma ideia de **desenvolvimento**.',
     ],
-    questoes: [
-      q('c1-u14-q1', 'Que perspectiva o capítulo adota sobre genes e ambiente?',
-        ['Inatista: os genes determinam tudo', 'Ambientalista: só o ambiente importa', 'Interacionista: influência contínua e bidirecional entre genética e experiência', 'Nenhuma: o tema é deixado em aberto'], 2,
-        'O texto fala expressamente em perspectiva interacionista.'),
-      q('c1-u14-q2', 'Sob a ótica neurobiológica e epigenética, a superdotação é:',
-        ['Um traço fixo e predeterminado', 'Um perfil de desenvolvimento dinâmico', 'Uma doença genética', 'Uma fase da infância'], 1,
-        'O livro a descreve como perfil de desenvolvimento dinâmico.'),
-    ],
+    questoes: Q['c1-u14'],
   },
   {
     id: 'c1-u15', capitulo: C, bloco: 'c1-b3', tipo: 'conteudo', minutos: 5, paginas: '5–6',
@@ -362,17 +242,7 @@ export const unidadesA: Unidade[] = [
       'Em pessoas superdotadas, essa plasticidade pode ser **amplificada ou direcionada** por engajamento intenso nas áreas de interesse, busca ativa de desafios e estímulos cognitivos ricos, o que favorece arquiteturas cerebrais de pensamento complexo, resolução de problemas e criatividade.',
       '**Siegel** acrescenta o lado relacional: a **qualidade das interações e a segurança emocional** podem otimizar esses processos plásticos.',
     ],
-    questoes: [
-      q('c1-u15-q1', 'O que Kandel demonstrou, segundo o capítulo?',
-        ['Que o QI é fixo', 'Que aprendizagem e memória de longo prazo envolvem alterações nas sinapses e novas conexões neurais', 'Que a mielinização termina ao nascer', 'Que emoções não afetam o cérebro'], 1,
-        'Kandel mostrou alterações estruturais e funcionais nas sinapses e formação de novas conexões.'),
-      q('c1-u15-q2', 'Qual é a contribuição de Siegel lembrada no capítulo?',
-        ['A teoria dos Três Anéis', 'A ideia de que relações interpessoais e segurança emocional moldam o cérebro em desenvolvimento', 'O conceito de QI', 'A teoria das inteligências múltiplas'], 1,
-        'Siegel liga a qualidade das relações e a segurança emocional ao desenvolvimento cerebral.'),
-      q('c1-u15-q3', 'Para a família, a consequência prática mais direta deste trecho é:',
-        ['O cérebro já vem pronto; nada a fazer', 'Desafios, estímulos ricos e segurança emocional influenciam o desenvolvimento cerebral', 'Só a escola influencia o cérebro', 'Estimular demais prejudica a plasticidade'], 1,
-        'Plasticidade significa que experiências, desafios e vínculos seguros contam.'),
-    ],
+    questoes: Q['c1-u15'],
   },
   {
     id: 'c1-u16', capitulo: C, bloco: 'c1-b3', tipo: 'conteudo', minutos: 5, paginas: '6',
@@ -385,17 +255,7 @@ export const unidadesA: Unidade[] = [
       'Na superdotação, ambientes **enriquecedores e desafiadores** podem modular genes relevantes para **funções executivas, memória de trabalho e raciocínio**, permitindo que o potencial se manifeste.',
       'O inverso também vale: **sem estímulo adequado**, certas capacidades genéticas podem **não se expressar** em seu potencial máximo.',
     ],
-    questoes: [
-      q('c1-u16-q1', 'A epigenética trata de:',
-        ['Mutações que alteram a sequência do DNA', 'Como o ambiente afeta a expressão dos genes sem alterar a sequência do DNA', 'Testes genéticos de QI', 'A herança de traços culturais'], 1,
-        'O ponto-chave é "sem alterar a sequência fundamental do DNA".'),
-      q('c1-u16-q2', 'Qual par de mecanismos epigenéticos o livro menciona?',
-        ['Mitose e meiose', 'Metilação do DNA e modificações de histonas', 'Sinapse e mielina', 'Dopamina e serotonina'], 1,
-        'Metilação e histonas podem "ligar" ou "desligar" genes.'),
-      q('c1-u16-q3', 'Qual destes fatores NÃO está na lista do livro de fatores que induzem modificações epigenéticas?',
-        ['Sono', 'Nutrição', 'Estresse', 'Signo do zodíaco'], 3,
-        'O livro cita nutrição, estresse, sono e estímulos cognitivos e sociais.'),
-    ],
+    questoes: Q['c1-u16'],
   },
   {
     id: 'c1-u17', capitulo: C, bloco: 'c1-b3', tipo: 'conteudo', minutos: 5, paginas: '6–7',
@@ -406,14 +266,7 @@ export const unidadesA: Unidade[] = [
       '**Correlação gene-ambiente (rGE)**, em especial a **correlação ativa ("niche-picking")**: por predisposições como **curiosidade aguçada** ou **alta intensidade**, a pessoa superdotada **busca e molda** ambientes afinados com seus interesses: museus, centros de aprendizagem, grupos de estudo avançados, mentores. Essa busca **realimenta** o desenvolvimento, num **ciclo virtuoso**.',
       '**Interação gene-ambiente (GxE)**: um mesmo ambiente afeta genótipos de modo diferente; a **sensibilidade** às influências ambientais é mediada pela genética. Em crianças superdotadas, essa **supersensibilidade** pode significar respostas **mais pronunciadas, positivas ou negativas**, a estímulos ou privações, o que torna o ambiente **ainda mais crítico**.',
     ],
-    questoes: [
-      q('c1-u17-q1', 'O "niche-picking" (correlação ativa) descreve:',
-        ['A escola escolhendo os melhores alunos', 'A pessoa, por suas predisposições, buscando e moldando ambientes afinados com seus interesses', 'O efeito do estresse sobre os genes', 'A herança dos interesses dos pais'], 1,
-        'É a pessoa escolhendo nichos que combinam com ela, o que realimenta seu desenvolvimento.'),
-      q('c1-u17-q2', 'Pela interação gene-ambiente (GxE), em crianças superdotadas:',
-        ['O ambiente importa menos', 'As respostas a estímulos ou privações podem ser mais pronunciadas, tornando o ambiente ainda mais crítico', 'Todas reagem igual ao mesmo ambiente', 'A genética anula o efeito do ambiente'], 1,
-        'A supersensibilidade faz o ambiente pesar ainda mais, para o bem ou para o mal.'),
-    ],
+    questoes: Q['c1-u17'],
   },
   {
     id: 'c1-u18', capitulo: C, bloco: 'c1-b3', tipo: 'conteudo', minutos: 4, paginas: '7',
@@ -429,14 +282,7 @@ export const unidadesA: Unidade[] = [
       '- **sensibilidade sensorial aguçada**.',
       'Elas reforçam a base biológica do potencial e, ao mesmo tempo, a **necessidade de estimulação adequada**.',
     ],
-    questoes: [
-      q('c1-u18-q1', 'Qual destas NÃO está entre as características neurofisiológicas listadas?',
-        ['Maior conectividade neural', 'Maior volume de massa cinzenta em áreas cognitivas', 'Menor sensibilidade sensorial', 'Maior especialização cerebral'], 2,
-        'O livro fala em sensibilidade sensorial aguçada, isto é, maior, não menor.'),
-      q('c1-u18-q2', 'O livro descreve o florescimento da superdotação como:',
-        ['Um processo automático', 'Um processo de construção mútua entre a pessoa e o contexto', 'Algo que depende só da escola', 'Algo que se encerra na infância'], 1,
-        '"Construção mútua entre o indivíduo e seu contexto".'),
-    ],
+    questoes: Q['c1-u18'],
   },
   {
     id: 'c1-a3', capitulo: C, bloco: 'c1-b3', tipo: 'aplicacao', minutos: 6, paginas: '5–7',
@@ -445,11 +291,7 @@ export const unidadesA: Unidade[] = [
       'Situação: uma pessoa da família, curiosíssima por astronomia, vive pedindo para ir ao planetário, assiste a vídeos sobre o tema e quer conversar com quem entende. Numa fase de muito estresse em casa e com noites mal dormidas, ela "desliga": perde o interesse e fica irritadiça.',
       'Use o bloco: onde aparece o niche-picking? O que a epigenética e a GxE dizem sobre o efeito do estresse e do sono numa pessoa supersensível? Que "nichos" a família poderia facilitar?',
     ],
-    questoes: [
-      q('c1-a3-q1', 'Qual leitura é mais coerente com o bloco?',
-        ['O interesse por astronomia é capricho e deve ser contido para não "exagerar"', 'A busca ativa por astronomia é niche-picking; estresse e sono afetam o desenvolvimento, e a supersensibilidade torna o ambiente ainda mais decisivo', 'Os genes garantem o talento, qualquer que seja o ambiente', 'A queda de interesse prova que não havia potencial'], 1,
-        'O bloco junta as duas ideias: a busca ativa realimenta o desenvolvimento, e a pessoa supersensível reage com mais força ao ambiente.'),
-    ],
+    questoes: Q['c1-a3'],
     reflexao: 'Que "nicho" (lugar, pessoa, grupo, recurso) uma pessoa da sua família tem buscado, e como você poderia facilitar o acesso a ele?',
   },
 ];

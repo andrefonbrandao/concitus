@@ -1,5 +1,6 @@
 // Capítulo 1 — Parte B: blocos 4 a 7 (pp. 7–15). Texto em paráfrase, fiel ao livro, para estudo pessoal.
-import { q, type Unidade } from '../../conteudo/tipos';
+import type { Unidade } from '../../conteudo/tipos';
+import { Q } from './questoes-cap01';
 
 const C = 1;
 
@@ -17,14 +18,7 @@ export const unidadesB: Unidade[] = [
       '- sensibilidade a **vieses culturais, linguísticos e socioeconômicos**, o que limita sua validade universal.',
       'Atenção ao alcance da crítica: o problema apontado é a **dependência exclusiva** do QI, não o seu uso como uma das fontes.',
     ],
-    questoes: [
-      q('c1-u19-q1', 'Qual crítica aos testes de QI o capítulo NÃO registra?',
-        ['Foco em habilidades linguísticas e lógico-matemáticas', 'Penalização do pensamento divergente', 'Vieses culturais, linguísticos e socioeconômicos', 'Proibição do seu uso pelo Conselho Federal de Psicologia'], 3,
-        'As três primeiras são as críticas do livro; a última não aparece no texto.'),
-      q('c1-u19-q2', 'O alvo da crítica do livro é:',
-        ['Qualquer uso de testes', 'A dependência exclusiva do QI na identificação', 'A existência da psicologia', 'A avaliação feita por professores'], 1,
-        'O texto critica depender só do QI; adiante, defende combinar várias fontes.'),
-    ],
+    questoes: Q['c1-u19'],
   },
   {
     id: 'c1-u20', capitulo: C, bloco: 'c1-b4', tipo: 'conteudo', minutos: 4, paginas: '8',
@@ -39,14 +33,7 @@ export const unidadesB: Unidade[] = [
       'O objetivo declarado é que a identificação seja **inclusiva** e sirva para **nutrir o desenvolvimento**, **não para rotular** ou restringir o potencial.',
       'Repare no papel dos **pais**: eles são uma das fontes formais de informação.',
     ],
-    questoes: [
-      q('c1-u20-q1', 'Qual destas fontes NÃO está entre as recomendadas para a identificação multifacetada?',
-        ['Escalas de nomeação por pais e professores', 'Portfólios de produções e interesses', 'Observação sistemática em diferentes contextos', 'Um único teste de QI aplicado uma vez'], 3,
-        'Um escore isolado é justamente o que a identificação multifacetada quer superar.'),
-      q('c1-u20-q2', 'Qual é o objetivo primordial da identificação, segundo o livro?',
-        ['Rotular para dar acesso a benefícios', 'Nutrir o desenvolvimento do aluno, não rotular nem restringir', 'Separar os alunos em turmas fixas', 'Comprovar um diagnóstico médico'], 1,
-        'O texto é expresso: nutrir o desenvolvimento, não rotular.'),
-    ],
+    questoes: Q['c1-u20'],
   },
   {
     id: 'c1-u21', capitulo: C, bloco: 'c1-b4', tipo: 'conteudo', minutos: 4, paginas: '8',
@@ -58,14 +45,7 @@ export const unidadesB: Unidade[] = [
       '**Superdotado criativo-produtivo**: pode **não se destacar em testes padronizados de QI**, mas mostra **originalidade**, pensamento divergente, inventividade e forte desejo de **produzir soluções novas** para problemas de **relevância pessoal**. Atua como **"produtor de conhecimento"**.',
       'Ligue com o bloco 2: é o criativo-produtivo que tende a **passar despercebido** na escola tradicional.',
     ],
-    questoes: [
-      q('c1-u21-q1', 'O "consumidor de conhecimento" corresponde ao perfil:',
-        ['Criativo-produtivo', 'Acadêmico', 'Psicomotor', 'De liderança'], 1,
-        'O acadêmico absorve e aprofunda conhecimento; o criativo-produtivo produz.'),
-      q('c1-u21-q2', 'Qual perfil pode não se destacar em testes de QI e ainda assim ser superdotado?',
-        ['Acadêmico', 'Criativo-produtivo', 'Nenhum: todo superdotado se destaca no QI', 'Ambos sempre se destacam'], 1,
-        'O criativo-produtivo pode ter QI sem destaque e mostrar originalidade e inventividade.'),
-    ],
+    questoes: Q['c1-u21'],
   },
   {
     id: 'c1-u22', capitulo: C, bloco: 'c1-b4', tipo: 'conteudo', minutos: 5, paginas: '8',
@@ -80,14 +60,7 @@ export const unidadesB: Unidade[] = [
       '- no grupo com AHSD, a correlação foi **fraca ou inexistente**, sobretudo para a **criatividade figural**.',
       'Isso sustenta a **Teoria do Limiar**: a partir de certo nível de QI, a correlação entre inteligência e criatividade **diminui**. O estudo também **confirma perfis distintos** (acadêmico e criativo) e reforça a necessidade de identificação e apoio **individualizados**.',
     ],
-    questoes: [
-      q('c1-u22-q1', 'O que diz a Teoria do Limiar, segundo o capítulo?',
-        ['QI e criatividade são sempre a mesma coisa', 'A partir de certo nível de QI, a correlação entre inteligência e criatividade diminui', 'Só quem tem QI acima de 130 é criativo', 'Criatividade não pode ser medida'], 1,
-        'Acima de um limiar, ter mais QI não significa ter mais criatividade.'),
-      q('c1-u22-q2', 'No grupo com AHSD do estudo de Nakano et al., a correlação entre inteligência e criatividade foi:',
-        ['Forte e positiva', 'Fraca ou inexistente, sobretudo para a criatividade figural', 'Negativa e forte', 'Igual à do grupo controle'], 1,
-        'Fraca ou inexistente, principalmente na criatividade figural.'),
-    ],
+    questoes: Q['c1-u22'],
   },
   {
     id: 'c1-a4', capitulo: C, bloco: 'c1-b4', tipo: 'aplicacao', minutos: 6, paginas: '7–8',
@@ -97,11 +70,7 @@ export const unidadesB: Unidade[] = [
       'Use o bloco: o que o livro diria dessa estratégia? Como pais podem contribuir para a identificação? O que guardar ou observar em casa (produções, interesses, comportamentos em contextos diferentes) que seria útil a um profissional?',
       'Lembre também os dois perfis: o que um teste de QI tende a captar melhor, e o que tende a deixar de fora?',
     ],
-    questoes: [
-      q('c1-a4-q1', 'Qual atitude é mais coerente com o livro?',
-        ['Fazer apenas o teste de QI e seguir o resultado', 'Combinar fontes: registrar observações em contextos diferentes e guardar produções (portfólio), além de eventuais testes, lembrando que o perfil criativo pode não aparecer no QI', 'Evitar qualquer avaliação para não rotular', 'Esperar a escola tomar a iniciativa'], 1,
-        'A identificação multifacetada inclui pais, observação e portfólio, e o perfil criativo-produtivo pode escapar ao QI.'),
-    ],
+    questoes: Q['c1-a4'],
     reflexao: 'Se você fosse montar hoje um "portfólio" de alguém da sua família, o que colocaria nele (produções, interesses, episódios observados)?',
   },
 
@@ -115,17 +84,7 @@ export const unidadesB: Unidade[] = [
       'A assincronia aparece como **descompasso entre idade mental e idade cronológica**, o que pode gerar sensação de **não se encaixar** entre os pares da mesma idade, **frustração e mal-entendidos**. Quanto **maior a capacidade intelectual**, mais **acentuada** tende a ser, e mais intensos os desafios.',
       'Mas o livro registra uma ressalva importante: **estudos brasileiros** sugerem que a assincronia **não é inerente e inevitável**. Seria um fator **relacional ou contextual**, muitas vezes nascido da **falta de alteridade** nas relações e da **ineficiência do contexto social** em atender as necessidades da pessoa.',
     ],
-    questoes: [
-      q('c1-u23-q1', 'Como Silverman descreve a superdotação?',
-        ['Como transtorno de aprendizagem', 'Como desenvolvimento assincrônico', 'Como inteligência emocional elevada', 'Como habilidade puramente lógica'], 1,
-        'Desenvolvimento assincrônico: capacidade avançada e intensidade criando uma realidade interna diferente.'),
-      q('c1-u23-q2', 'Qual é a ressalva dos estudos brasileiros sobre a assincronia?',
-        ['Ela não existe', 'Ela não é inerente e inevitável; seria um fator relacional ou contextual', 'Ela só aparece em adultos', 'Ela diminui quanto maior o QI'], 1,
-        'Seria relacional ou contextual, ligada à falta de alteridade e à ineficiência do contexto.'),
-      q('c1-u23-q3', 'Segundo o capítulo, a assincronia tende a ser mais acentuada quando:',
-        ['A capacidade intelectual é maior', 'A criança é mais velha', 'A família é maior', 'A escola é particular'], 0,
-        'Quanto maior a capacidade intelectual, mais acentuada a assincronia tende a ser.'),
-    ],
+    questoes: Q['c1-u23'],
   },
   {
     id: 'c1-u24', capitulo: C, bloco: 'c1-b5', tipo: 'conteudo', minutos: 4, paginas: '9',
@@ -139,14 +98,7 @@ export const unidadesB: Unidade[] = [
       'O que agrava: a **falta de validação** e de ambientes que **celebrem as singularidades**. Se as conexões sociais e emocionais **não forem nutridas**, o resultado pode ser o isolamento.',
       'Note o padrão do capítulo: a vulnerabilidade é descrita como **relacional**, e por isso o ambiente pode preveni-la.',
     ],
-    questoes: [
-      q('c1-u24-q1', 'Segundo o capítulo, de onde decorrem as vulnerabilidades socioemocionais na AHSD?',
-        ['Só da genética', 'Da interação entre características de personalidade e o ambiente', 'Só da escola', 'De traumas na infância'], 1,
-        'Virgolim fala na interação entre características intrínsecas e o ambiente.'),
-      q('c1-u24-q2', 'O que pode levar ao isolamento, segundo o texto?',
-        ['Excesso de amigos', 'Falta de validação e de ambientes que celebrem as singularidades, com conexões não nutridas', 'Excesso de atividades esportivas', 'Preferência por leitura'], 1,
-        'A diferença de interesses e ritmos, somada à falta de validação, pode culminar no isolamento.'),
-    ],
+    questoes: Q['c1-u24'],
   },
   {
     id: 'c1-u25', capitulo: C, bloco: 'c1-b5', tipo: 'conteudo', minutos: 5, paginas: '9',
@@ -160,17 +112,7 @@ export const unidadesB: Unidade[] = [
       'Efeitos da busca implacável pela perfeição: **estresse alto**, **autocrítica severa**, **relutância em assumir riscos**, desenvolvimento travado e, em casos extremos, **paralisia** e dificuldade de **tomar decisões**.',
       'Exemplo típico: a criança que imagina um desenho perfeito, mas cuja mão ainda não acompanha, rasga a folha e desiste.',
     ],
-    questoes: [
-      q('c1-u25-q1', 'Na distinção de Schuler, o perfeccionista saudável:',
-        ['Nunca erra', 'Busca a excelência e aceita os erros como parte do aprendizado', 'Evita desafios para não falhar', 'Vive em ansiedade constante'], 1,
-        'A diferença está na relação com o erro.'),
-      q('c1-u25-q2', 'De onde vem o perfeccionismo, segundo o capítulo?',
-        ['Da cobrança escolar apenas', 'Da discrepância entre o que a mente idealiza e o que a maturidade emocional ou as habilidades motoras realizam', 'Da genética', 'Da falta de inteligência emocional'], 1,
-        'É o descompasso entre o idealizado e o realizável.'),
-      q('c1-u25-q3', 'Qual destes NÃO é efeito do perfeccionismo disfuncional citado no livro?',
-        ['Autocrítica severa', 'Relutância em assumir riscos', 'Paralisia na tomada de decisões', 'Aumento da disposição para errar'], 3,
-        'O efeito é o oposto: evitar riscos e erros.'),
-    ],
+    questoes: Q['c1-u25'],
   },
   {
     id: 'c1-u26', capitulo: C, bloco: 'c1-b5', tipo: 'conteudo', minutos: 4, paginas: '9–10',
@@ -186,14 +128,7 @@ export const unidadesB: Unidade[] = [
       'A falta de atividades à altura da capacidade e da intensidade pode minar a **motivação intrínseca** e o **compromisso com a tarefa**, que é justamente um dos três anéis de Renzulli.',
       'Leitura prática: comportamento difícil e notas baixas podem ser **sinal de tédio**, não de falta de capacidade.',
     ],
-    questoes: [
-      q('c1-u26-q1', 'Segundo o capítulo, o tédio cognitivo prolongado pode minar qual anel de Renzulli?',
-        ['Habilidade acima da média', 'Criatividade', 'Compromisso com a tarefa', 'Nenhum'], 2,
-        'O livro liga a falta de desafio à perda da motivação intrínseca e do compromisso com a tarefa.'),
-      q('c1-u26-q2', 'Um aluno com AHSD que tira notas baixas e atrapalha a aula pode estar, segundo o livro:',
-        ['Mostrando que não tem AHSD', 'Reagindo ao tédio de um ambiente pouco desafiador', 'Com certeza tem TDAH', 'Precisando de punição mais firme'], 1,
-        'Sub-rendimento e comportamento disruptivo estão entre os efeitos do tédio.'),
-    ],
+    questoes: Q['c1-u26'],
   },
   {
     id: 'c1-u27', capitulo: C, bloco: 'c1-b5', tipo: 'conteudo', minutos: 5, paginas: '10',
@@ -204,14 +139,7 @@ export const unidadesB: Unidade[] = [
       '**Intelectual**: curiosidade insaciável, busca pela verdade, paixão por resolver problemas, questionamento constante de normas e convenções. Pode gerar **solidão intelectual** e **desafios à autoridade**.',
       '**Imaginativa**: riqueza de imagens internas, fantasia, invenção, uso abundante de metáforas. Alimenta a criatividade e o pensamento divergente, mas pode levar a **devaneios excessivos**, dificuldade de concentração em **tarefas rotineiras** e, às vezes, **confusão entre a vida imaginativa e a realidade**.',
     ],
-    questoes: [
-      q('c1-u27-q1', 'Para Dabrowski, as supersensibilidades representam:',
-        ['Um transtorno a ser tratado', 'Formas mais profundas de experimentar o mundo e potencial para desenvolvimento psicológico e moral mais elevado', 'Sintomas de ansiedade', 'Resultado de má educação'], 1,
-        'São potencial de desenvolvimento, ainda que desafiadoras.'),
-      q('c1-u27-q2', 'Qual risco o livro associa à OE imaginativa?',
-        ['Solidão intelectual', 'Devaneios excessivos e dificuldade de concentração em tarefas rotineiras', 'Aversão a texturas', 'Excesso de energia física'], 1,
-        'Solidão intelectual é da OE intelectual; textura é sensorial; energia é psicomotora.'),
-    ],
+    questoes: Q['c1-u27'],
   },
   {
     id: 'c1-u28', capitulo: C, bloco: 'c1-b5', tipo: 'conteudo', minutos: 4, paginas: '10',
@@ -222,14 +150,7 @@ export const unidadesB: Unidade[] = [
       '**Sensual/sensorial**: sensibilidade aguçada nos **cinco sentidos**, com profundo **apreço estético** e prazer em nuances táteis, olfativas, gustativas, visuais e auditivas. O outro lado: **desconforto ou aversão** a certas texturas, sons, cheiros ou luzes, o que torna o cotidiano uma experiência **amplificada** e às vezes difícil.',
       'Exemplos do dia a dia: a etiqueta da roupa que incomoda muito; o barulho de um restaurante cheio que esgota.',
     ],
-    questoes: [
-      q('c1-u28-q1', 'A supersensibilidade psicomotora é muitas vezes confundida com:',
-        ['Depressão', 'TDAH', 'Dislexia', 'Timidez'], 1,
-        'O livro aponta a confusão com transtorno do déficit de atenção e hiperatividade.'),
-      q('c1-u28-q2', 'Uma criança que se encanta com cores e sabores, mas não suporta a etiqueta da camiseta, mostra traços da OE:',
-        ['Intelectual', 'Sensual/sensorial', 'Imaginativa', 'Emocional'], 1,
-        'Prazer estético e aversões sensoriais são os dois lados da OE sensorial.'),
-    ],
+    questoes: Q['c1-u28'],
   },
   {
     id: 'c1-u29', capitulo: C, bloco: 'c1-b5', tipo: 'conteudo', minutos: 5, paginas: '10–11',
@@ -242,14 +163,7 @@ export const unidadesB: Unidade[] = [
       '- **Siegel** (neurobiologia interpessoal) ressalta a **integração e a regulação emocional** para o bem-estar.',
       '- A **reflexão precoce sobre questões existenciais** pode causar sofrimento profundo **sem suporte** para processá-las; a busca de **sentido**, como na **logoterapia de Viktor Frankl**, é apontada como caminho valioso.',
     ],
-    questoes: [
-      q('c1-u29-q1', 'Qual destas características pertence à OE emocional?',
-        ['Fala rápida e inquietação', 'Senso de justiça acentuado e consciência da morte e da existência', 'Riqueza de imagens internas', 'Aversão a luzes fortes'], 1,
-        'Senso de justiça, empatia profunda e questões existenciais são marcas da OE emocional.'),
-      q('c1-u29-q2', 'Que caminho o livro indica para a criança que sofre com questões existenciais precoces?',
-        ['Evitar o assunto', 'Suporte para processá-las e a busca de sentido, como na logoterapia de Frankl', 'Medicação', 'Mais atividades escolares'], 1,
-        'O sofrimento vem da falta de suporte; a busca de sentido é apontada como caminho.'),
-    ],
+    questoes: Q['c1-u29'],
   },
   {
     id: 'c1-u30', capitulo: C, bloco: 'c1-b5', tipo: 'conteudo', minutos: 5, paginas: '11',
@@ -264,14 +178,7 @@ export const unidadesB: Unidade[] = [
       'Conclusão sugerida: a AHSD pode até funcionar como **fator de proteção** para o ajustamento, favorecendo empatia e autocontrole.',
       '**Strip e Hirsch** resumem a dualidade: a **mesma característica** (por exemplo, alto nível de compreensão) pode ser **força ou fonte de frustração**, conforme a **reação do ambiente**.',
     ],
-    questoes: [
-      q('c1-u30-q1', 'O que o estudo de Negreiros et al. encontrou em crianças com AHSD?',
-        ['Déficit generalizado de habilidades sociais', 'Repertório elaborado de habilidades sociais e IE média, com exceção na "velocidade emocional"', 'Inteligência emocional muito acima da média em tudo', 'Nenhuma diferença em relação às demais'], 1,
-        'Habilidades sociais elaboradas, IE média e a exceção da velocidade emocional.'),
-      q('c1-u30-q2', 'A ideia central de Strip e Hirsch é:',
-        ['Toda característica da AHSD é um problema', 'A mesma característica pode ser força ou frustração, conforme a reação do ambiente', 'O ambiente não importa', 'Só o QI define o ajustamento'], 1,
-        'A reação do ambiente decide se a característica vira força ou frustração.'),
-    ],
+    questoes: Q['c1-u30'],
   },
   {
     id: 'c1-u31', capitulo: C, bloco: 'c1-b5', tipo: 'conteudo', minutos: 4, paginas: '11',
@@ -286,14 +193,7 @@ export const unidadesB: Unidade[] = [
       'Atenção ao alcance da frase: ela se refere à **superdotação em si**. O próprio capítulo, adiante (mitos), reconhece a **dupla excepcionalidade**: AHSD junto com um transtorno, como TDAH ou TEA. Distinguir uma coisa da outra é tarefa de profissional.',
       'Por fim, a "relação de amor e ódio" de Gallagher volta a aparecer como fonte de desinformação.',
     ],
-    questoes: [
-      q('c1-u31-q1', 'A intensidade emocional da AHSD pode ser confundida com:',
-        ['TDAH', 'Transtorno de humor', 'TEA', 'Dislexia'], 1,
-        'Psicomotora ↔ TDAH; emocional ↔ transtorno de humor; sensorial ↔ TEA.'),
-      q('c1-u31-q2', 'Segundo o livro, a superdotação em si:',
-        ['Tem CID e é tratada com medicação', 'Não é doença, não tem CID e deve ser acompanhada com psicoterapia, não com psicofármacos', 'É um tipo de TEA', 'Exclui qualquer outro diagnóstico'], 1,
-        'O capítulo afirma que não é doença; e reconhece adiante a dupla excepcionalidade, que é outra situação.'),
-    ],
+    questoes: Q['c1-u31'],
   },
   {
     id: 'c1-a5', capitulo: C, bloco: 'c1-b5', tipo: 'aplicacao', minutos: 7, paginas: '8–11',
@@ -302,11 +202,7 @@ export const unidadesB: Unidade[] = [
       'Situação: uma criança da família chora muito ao ver uma notícia de injustiça, pergunta sobre a morte antes de dormir, rasga desenhos que "não ficaram perfeitos" e reclama do barulho em festas. Um parente diz: "Isso é frescura; ela precisa endurecer."',
       'Use o bloco: quais supersensibilidades aparecem? Que vulnerabilidade está por trás de rasgar os desenhos? Segundo Strip e Hirsch, o que decide se essas características viram força ou frustração? E, se a dúvida for sobre um possível transtorno, qual é o caminho que o livro indica?',
     ],
-    questoes: [
-      q('c1-a5-q1', 'Qual resposta é mais coerente com o capítulo?',
-        ['Endurecer a criança, porque intensidade é frescura', 'Reconhecer OE emocional e sensorial e o perfeccionismo, validar a intensidade, oferecer apoio para processar as questões existenciais e, havendo dúvida clínica, buscar avaliação profissional', 'Concluir que é transtorno de humor e buscar medicação', 'Ignorar, porque passa com a idade'], 1,
-        'O livro pede reconhecimento e apoio; a reação do ambiente transforma a característica em força ou frustração; diagnóstico é tarefa profissional.'),
-    ],
+    questoes: Q['c1-a5'],
     reflexao: 'Quando alguém da sua família reage com intensidade, como você costuma responder? O que mudaria depois deste bloco?',
   },
 
@@ -323,14 +219,7 @@ export const unidadesB: Unidade[] = [
       '- **Françoys Gagné (DMGT, Modelo Diferenciado de Superdotação e Talento)**: distingue **dotação** (habilidades naturais em domínios intelectuais, criativos, socioafetivos e sensório-motores) de **talento** (o **desenvolvimento sistemático** dessas dotações num campo).',
       'Para Gagné, o talento resulta da aplicação dos dons com **catalisadores intrapessoais** (motivação, perseverança) e **ambientais** (recursos, apoio). Logo, a superdotação é **potencial que requer cultivo**.',
     ],
-    questoes: [
-      q('c1-u32-q1', 'No modelo de Gagné (DMGT), "talento" é:',
-        ['A habilidade natural inata', 'O desenvolvimento sistemático das dotações num campo específico', 'Um QI acima de 130', 'Sinônimo de dotação'], 1,
-        'Dotação é o natural; talento é o desenvolvimento sistemático em um campo.'),
-      q('c1-u32-q2', 'Quais são os catalisadores do talento em Gagné, segundo o livro?',
-        ['Só os genes', 'Intrapessoais (motivação, perseverança) e ambientais (recursos, apoio)', 'Só a escola', 'Testes e notas'], 1,
-        'Catalisadores intrapessoais e ambientais.'),
-    ],
+    questoes: Q['c1-u32'],
   },
   {
     id: 'c1-u33', capitulo: C, bloco: 'c1-b6', tipo: 'conteudo', minutos: 5, paginas: '12–13',
@@ -346,14 +235,7 @@ export const unidadesB: Unidade[] = [
       '- **enriquecimento curricular**, como no **Modelo de Enriquecimento Escolar de Renzulli e Reis**.',
       'O **SMPY** (Study of Mathematically Precocious Youth, de **Julian Stanley** et al.) mostra que o acesso a currículos avançados e programas especializados é **fundamental**. A ideia de que "se viram sozinhos" é chamada de **perigosa**.',
     ],
-    questoes: [
-      q('c1-u33-q1', 'Qual destas estratégias NÃO aparece no capítulo como eficaz?',
-        ['Aceleração', 'Agrupamento de talentos', 'Enriquecimento curricular', 'Repetir conteúdos já dominados para fixar'], 3,
-        'Repetir o já dominado é exatamente o que gera tédio.'),
-      q('c1-u33-q2', 'O que o SMPY demonstra, segundo o livro?',
-        ['Que superdotados se viram sozinhos', 'Que o acesso a currículos avançados e programas especializados é fundamental para o desenvolvimento do potencial', 'Que aceleração prejudica', 'Que matemática não se ensina'], 1,
-        'O estudo reforça a importância de currículos avançados e programas especializados.'),
-    ],
+    questoes: Q['c1-u33'],
   },
   {
     id: 'c1-u34', capitulo: C, bloco: 'c1-b6', tipo: 'conteudo', minutos: 4, paginas: '13',
@@ -369,14 +251,7 @@ export const unidadesB: Unidade[] = [
       '- dificuldade com pares que não compartilham interesses intensos, levando a **isolamento ou incompreensão**.',
       'A tarefa é **reconhecer e validar**, para evitar que o perfeccionismo **paralise** ou que o isolamento vire **depressão**.',
     ],
-    questoes: [
-      q('c1-u34-q1', 'A "assincronia externa" é o descompasso entre:',
-        ['Desenvolvimento intelectual e emocional', 'Currículos e exigências externas e o ritmo de aprendizagem do aluno', 'Idade mental e altura', 'Pais e professores'], 1,
-        'A interna é intelectual × emocional/social; a externa é currículo e exigências × ritmo do aluno.'),
-      q('c1-u34-q2', 'Por que reconhecer e validar as intensidades, segundo o livro?',
-        ['Para dar privilégios', 'Para evitar que o perfeccionismo paralise e o isolamento se transforme em depressão', 'Para conseguir laudo', 'Para acelerar a escola'], 1,
-        'O objetivo é prevenir paralisia e depressão.'),
-    ],
+    questoes: Q['c1-u34'],
   },
   {
     id: 'c1-u35', capitulo: C, bloco: 'c1-b6', tipo: 'conteudo', minutos: 5, paginas: '13–14',
@@ -392,14 +267,7 @@ export const unidadesB: Unidade[] = [
       'A pesquisa de **McIntire** sobre identificação em populações minoritárias reforça a necessidade de abordagens **culturalmente sensíveis e inclusivas**.',
       'Conclusão da seção: esperar um desempenho escolar **linear e superior** é um dos **maiores obstáculos** à identificação, e perpetua um **ciclo de invisibilidade**.',
     ],
-    questoes: [
-      q('c1-u35-q1', 'O que é dupla excepcionalidade, segundo o capítulo?',
-        ['Ter talento em duas áreas', 'Superdotação concomitante a alguma deficiência ou transtorno, como TDAH ou TEA', 'Ser superdotado e ter pais superdotados', 'Ter QI acima de 145'], 1,
-        'É a coexistência de AHSD com deficiência ou transtorno.'),
-      q('c1-u35-q2', 'Qual crença o livro aponta como um dos maiores obstáculos à identificação?',
-        ['A de que AHSD exige psicoterapia', 'A de que a superdotação se manifesta só em desempenho escolar linear e superior', 'A de que a família deve participar', 'A de que há vários perfis'], 1,
-        'Esperar desempenho escolar sempre alto esconde muitos casos.'),
-    ],
+    questoes: Q['c1-u35'],
   },
   {
     id: 'c1-a6', capitulo: C, bloco: 'c1-b6', tipo: 'aplicacao', minutos: 6, paginas: '12–14',
@@ -408,11 +276,7 @@ export const unidadesB: Unidade[] = [
       'Situação: num almoço de família, surgem três frases: "Se fosse superdotado, ia bem em tudo." "Gente inteligente se vira sozinha." "Com esse diagnóstico de TDAH, não tem como ser superdotado."',
       'Use o bloco: que mito está em cada frase? Que argumento do livro você usaria para responder a cada uma, em uma frase só, sem dar aula?',
     ],
-    questoes: [
-      q('c1-a6-q1', 'Qual resposta à terceira frase é fiel ao livro?',
-        ['De fato, TDAH exclui AHSD', 'Pode haver dupla excepcionalidade: AHSD e TDAH podem coexistir, e esses casos costumam passar despercebidos', 'TDAH é sempre supersensibilidade psicomotora mal interpretada', 'Só o QI pode resolver a dúvida'], 1,
-        'O capítulo reconhece a dupla excepcionalidade e alerta que esses casos tendem a ficar invisíveis.'),
-    ],
+    questoes: Q['c1-a6'],
     reflexao: 'Escreva, em uma frase cada, como você responderia às duas primeiras frases do almoço.',
   },
 
@@ -428,14 +292,7 @@ export const unidadesB: Unidade[] = [
       '- **Relatório Delors (UNESCO)**: quatro pilares, **aprender a conhecer, a fazer, a viver juntos e a ser**.',
       '- **P21 (Partnership for 21st Century Learning)**: competências do século XXI, como **pensamento crítico, comunicação, colaboração e criatividade**.',
     ],
-    questoes: [
-      q('c1-u36-q1', 'Qual destes NÃO é um dos quatro pilares do Relatório Delors?',
-        ['Aprender a conhecer', 'Aprender a fazer', 'Aprender a competir', 'Aprender a ser'], 2,
-        'Os pilares são: conhecer, fazer, viver juntos e ser.'),
-      q('c1-u36-q2', 'Para o livro, inclusão significa:',
-        ['Encaixar o aluno diferente num sistema rígido', 'Adaptar o sistema para acolher e valorizar a singularidade de cada estudante', 'Criar escolas separadas para superdotados', 'Garantir apenas a matrícula'], 1,
-        'Inclusão é adaptar o sistema, não encaixar o aluno.'),
-    ],
+    questoes: Q['c1-u36'],
   },
   {
     id: 'c1-u37', capitulo: C, bloco: 'c1-b7', tipo: 'conteudo', minutos: 5, paginas: '15',
@@ -450,14 +307,7 @@ export const unidadesB: Unidade[] = [
       'O resultado é uma **exclusão silenciosa** e uma **perda de talentos** para a sociedade.',
       '**Considerações finais**: não há consenso único sobre definição e identificação, mas há convergência sobre as **múltiplas manifestações** e a **necessidade de apoio contínuo e especializado**. A identificação deve ser **inclusiva e multifacetada**; a educação, focada em **enriquecimento** e em ambientes que celebrem a singularidade. Investir nisso é **investir no futuro**.',
     ],
-    questoes: [
-      q('c1-u37-q1', 'O que significa "exclusão dentro da própria inclusão"?',
-        ['Superdotados são proibidos de frequentar a escola regular', 'Estão fisicamente presentes, mas pedagogicamente excluídos de uma educação que atenda às suas necessidades', 'São incluídos em excesso', 'São excluídos das atividades esportivas'], 1,
-        'Presença física sem atendimento pedagógico adequado.'),
-      q('c1-u37-q2', 'Em que o campo converge, segundo as considerações finais, apesar da falta de consenso?',
-        ['Numa definição única de superdotação', 'Nas múltiplas manifestações da superdotação e na necessidade de apoio', 'No uso exclusivo do QI', 'Na separação dos superdotados em escolas próprias'], 1,
-        'Converge sobre as múltiplas manifestações e a necessidade de apoio contínuo.'),
-    ],
+    questoes: Q['c1-u37'],
   },
   {
     id: 'c1-a7', capitulo: C, bloco: 'c1-b7', tipo: 'aplicacao', minutos: 7, paginas: '1–15',
@@ -469,11 +319,7 @@ export const unidadesB: Unidade[] = [
       '- **Ambiente**: o que a casa já oferece no "fundo xadrez" e que "nicho" você pode facilitar?',
       '- **Escola e apoio**: a escola oferece desafio (diferenciação, enriquecimento)? Há algo que mereça conversa com a escola ou com um profissional?',
     ],
-    questoes: [
-      q('c1-a7-q1', 'Qual síntese do capítulo serve de guia para esse plano?',
-        ['Identificar com um teste e esperar o talento aparecer', 'A superdotação é potencial que se desenvolve na interação com o ambiente; olhar multifacetado, apoio socioemocional e desafio adequado são o que a família pode oferecer', 'Proteger a pessoa de qualquer frustração', 'Deixar tudo a cargo da escola'], 1,
-        'Interacionismo, identificação multifacetada, apoio às intensidades e desafio: é a síntese do capítulo.'),
-    ],
+    questoes: Q['c1-a7'],
     reflexao: 'Escreva o seu mini-plano: uma coisa para observar, uma para oferecer em casa e uma para conversar com a escola ou com um profissional.',
   },
 ];
