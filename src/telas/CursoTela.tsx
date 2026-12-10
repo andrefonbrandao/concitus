@@ -1,5 +1,6 @@
 // Tela do curso: escolher o tempo de hoje, ver o progresso e o mapa das unidades.
 import { useMemo, useState } from 'react';
+import { MarcaLocal } from '../anotacoes/contexto';
 import type { Curso, Unidade } from '../conteudo/tipos';
 import { unidadesDoCurso } from '../cursos';
 import { montarSessao, revisoesVencidas, type Sessao } from '../sessao/montar';
@@ -12,12 +13,14 @@ export function CursoTela({
   prog,
   onComecar,
   onVoltar,
+  onAnotacoes,
   mostrarVoltar,
 }: {
   curso: Curso;
   prog: ProgressoCurso;
   onComecar: (s: Sessao, minutos: number) => void;
   onVoltar: () => void;
+  onAnotacoes: () => void;
   mostrarVoltar: boolean;
 }) {
   const unidades = useMemo(() => unidadesDoCurso(curso), [curso]);
@@ -34,11 +37,14 @@ export function CursoTela({
   const reflexoes = unidades.filter((u) => prog.reflexoes[u.id]);
   const semana = prog.sessoes.filter((s) => s.inicio >= new Date(Date.now() - 7 * 864e5).toISOString());
   const minutosSemana = semana.reduce((t, s) => t + s.minutos, 0);
+  const anotacoes = Object.values(prog.anotacoes ?? {}).filter((a) => !a.apagada);
+  const abertas = anotacoes.filter((a) => !a.resolvida).length;
 
   const avulsa = (u: Unidade) => onComecar({ itens: [{ tipo: 'unidade', unidade: u }], estimativa: u.minutos, cursoConcluido: false }, u.minutos);
 
   return (
     <div className="curso">
+      <MarcaLocal etapa="geral" />
       {mostrarVoltar && (
         <button className="discreto voltar" onClick={onVoltar}>
           ← Estante
@@ -66,6 +72,13 @@ export function CursoTela({
       <div className="trilho">
         <div style={{ width: `${unidades.length ? (100 * feitas) / unidades.length : 0}%` }} />
       </div>
+
+      <button className="linha-anotacoes" onClick={onAnotacoes}>
+        <span>✎ Anotações</span>
+        <span className="min">
+          {anotacoes.length === 0 ? 'nenhuma ainda' : `${abertas} em aberto · ${anotacoes.length} no total`}
+        </span>
+      </button>
 
       <section className="tempo">
         <h2>Quanto tempo você tem agora?</h2>

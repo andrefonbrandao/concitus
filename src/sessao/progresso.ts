@@ -21,11 +21,33 @@ export interface RegistroSessao {
   revisoes: number;
 }
 
+export type TipoAnotacao = 'duvida' | 'consideracao' | 'ponderacao';
+export type EtapaAnotacao = 'licao' | 'livro' | 'questao' | 'revisao' | 'reflexao' | 'geral';
+
+/** Anotação livre do estudante, ligada (ou não) a uma unidade e à etapa em que foi feita. */
+export interface Anotacao {
+  id: string;
+  tipo: TipoAnotacao;
+  texto: string;
+  unidadeId?: string;
+  etapa: EtapaAnotacao;
+  /** Questão que estava na tela, quando a anotação foi feita durante uma questão ou revisão. */
+  questaoId?: string;
+  criada: string;
+  /** Última alteração (ISO). Decide qual versão vale ao juntar aparelhos. */
+  editada: string;
+  resolvida?: boolean;
+  /** Apagada (fica marcada para que a exclusão chegue aos outros aparelhos). */
+  apagada?: boolean;
+}
+
 export interface ProgressoCurso {
   unidades: Record<string, { concluida: string }>;
   questoes: Record<string, EstadoQuestao>;
   reflexoes: Record<string, { texto: string; em: string }>;
   sessoes: RegistroSessao[];
+  /** Ausente em progressos salvos antes das anotações existirem. */
+  anotacoes?: Record<string, Anotacao>;
 }
 
 export interface Progresso {
@@ -33,7 +55,7 @@ export interface Progresso {
 }
 
 export const progressoVazio = (): Progresso => ({ cursos: {} });
-export const cursoVazio = (): ProgressoCurso => ({ unidades: {}, questoes: {}, reflexoes: {}, sessoes: [] });
+export const cursoVazio = (): ProgressoCurso => ({ unidades: {}, questoes: {}, reflexoes: {}, sessoes: [], anotacoes: {} });
 
 /** Intervalos (em dias) de cada caixa. Errou: volta amanhã. Acertou: sobe uma caixa. */
 export const INTERVALOS = [1, 3, 7, 14, 30, 60];
@@ -84,7 +106,12 @@ function juntarCurso(a: ProgressoCurso, b: ProgressoCurso): ProgressoCurso {
   const sessoes = [...a.sessoes, ...b.sessoes]
     .filter((s) => (vistas.has(s.id) ? false : (vistas.add(s.id), true)))
     .sort((x, y) => x.inicio.localeCompare(y.inicio));
-  return { unidades, questoes, reflexoes, sessoes };
+  const anotacoes = { ...(b.anotacoes ?? {}) };
+  for (const [id, v] of Object.entries(a.anotacoes ?? {})) {
+    const o = anotacoes[id];
+    anotacoes[id] = !o || v.editada > o.editada ? v : o;
+  }
+  return { unidades, questoes, reflexoes, sessoes, anotacoes };
 }
 
 /** Combina dois progressos (por exemplo, o do celular e o do servidor) sem perder nada. */

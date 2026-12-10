@@ -1,6 +1,7 @@
 // Estudo de uma unidade: (i) lição → (ii) leitura do original → (iii) questões → (nas aplicações) reflexão.
 import { useEffect, useState } from 'react';
 import type { ParagrafoFonte, Unidade } from '../conteudo/tipos';
+import { MarcaLocal } from '../anotacoes/contexto';
 import { Original } from './Original';
 import { QuestaoCartao } from './QuestaoCartao';
 import { Texto } from './Texto';
@@ -43,6 +44,11 @@ export function UnidadeEstudo({
 
   return (
     <article className={`unidade ${unidade.tipo}`}>
+      <MarcaLocal
+        unidadeId={unidade.id}
+        etapa={fase.tipo === 'leitura' ? 'licao' : fase.tipo === 'original' ? 'livro' : fase.tipo === 'questao' ? 'questao' : 'reflexao'}
+        questaoId={fase.tipo === 'questao' ? unidade.questoes[fase.i].id : undefined}
+      />
       <header>
         <div className="rotulo">
           {unidade.tipo === 'aplicacao' ? 'Aplicação' : 'Unidade'} · {contexto} · p. {unidade.paginas}

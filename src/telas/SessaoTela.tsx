@@ -5,6 +5,7 @@ import type { Curso, Unidade } from '../conteudo/tipos';
 import { capituloDa } from '../cursos';
 import type { Sessao } from '../sessao/montar';
 import { hojeLocal, responder, type ProgressoCurso } from '../sessao/progresso';
+import { MarcaLocal } from '../anotacoes/contexto';
 import { QuestaoCartao } from './QuestaoCartao';
 import { UnidadeEstudo } from './UnidadeEstudo';
 
@@ -93,6 +94,7 @@ export function SessaoTela({
 
       {item.tipo === 'revisao' ? (
         <div className="cartao">
+          <MarcaLocal unidadeId={item.unidade.id} etapa="revisao" questaoId={item.questao.id} />
           <QuestaoCartao
             key={`r${i}-${item.questao.id}`}
             questao={item.questao}

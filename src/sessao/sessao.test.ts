@@ -138,3 +138,34 @@ describe('texto original', () => {
     expect(u.minutos).toBeGreaterThan(4);
   });
 });
+
+describe('anotações', () => {
+  const nota = (id: string, editada: string, texto: string, extra = {}) => ({
+    id, tipo: 'duvida' as const, texto, etapa: 'licao' as const, unidadeId: 'c1-u12', criada: '2026-12-09T10:00:00Z', editada, ...extra,
+  });
+  it('juntar fica com a versão mais recente e respeita a exclusão', () => {
+    const a = { cursos: { ahsd: { ...cursoVazio(), anotacoes: { n1: nota('n1', '2026-12-09T11:00:00Z', 'nova'), n2: nota('n2', '2026-12-09T12:00:00Z', 'x', { apagada: true }) } } } };
+    const b = { cursos: { ahsd: { ...cursoVazio(), anotacoes: { n1: nota('n1', '2026-12-09T10:30:00Z', 'velha'), n2: nota('n2', '2026-12-09T10:00:00Z', 'x') } } } };
+    const j = juntar(a, b).cursos.ahsd.anotacoes!;
+    expect(j.n1.texto).toBe('nova');
+    expect(j.n2.apagada).toBe(true);
+  });
+  it('progresso antigo, sem anotações, continua válido', () => {
+    const antigo = { cursos: { ahsd: { unidades: {}, questoes: {}, reflexoes: {}, sessoes: [] } } };
+    expect(juntar(antigo, antigo).cursos.ahsd.anotacoes).toEqual({});
+  });
+  it('o PDF agrupa por unidade na ordem do curso e põe as gerais no fim', async () => {
+    const { gerarPdf } = await import('../anotacoes/pdf');
+    const { agrupar } = await import('../anotacoes/agrupar');
+    const ns = [
+      nota('g', '1', 'geral', { unidadeId: undefined, etapa: 'geral' }),
+      nota('b', '1', 'sobre o anel', { unidadeId: 'c1-u08' }),
+      nota('a', '1', 'sobre o QI', { unidadeId: 'c1-u02', questaoId: 'c1-u02-q1', etapa: 'questao' }),
+    ];
+    const gs = agrupar(curso, ns);
+    expect(gs.map((g) => g.unidade?.id ?? 'geral')).toEqual(['c1-u02', 'c1-u08', 'geral']);
+    const doc = gerarPdf(curso, ns, true);
+    expect(doc.getNumberOfPages()).toBeGreaterThanOrEqual(1);
+    expect(doc.output('arraybuffer').byteLength).toBeGreaterThan(1000);
+  });
+});

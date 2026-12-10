@@ -1,9 +1,11 @@
 // Concitus: estante de cursos → curso (tempo de hoje) → sessão → resumo.
 import { useMemo, useState } from 'react';
+import { AnotacoesTela } from './anotacoes/AnotacoesTela';
+import { BotaoAnotar, FolhaAnotacao } from './anotacoes/FolhaAnotacao';
 import { CURSOS, cursoPorId, unidadesDoCurso } from './cursos';
 import { LEMA, NOME } from './marca';
 import { montarSessao, type Sessao } from './sessao/montar';
-import { cursoVazio, hojeLocal } from './sessao/progresso';
+import { cursoVazio, hojeLocal, type Anotacao } from './sessao/progresso';
 import { useProgresso } from './sessao/useProgresso';
 import { CursoTela } from './telas/CursoTela';
 import { SessaoTela, type Resumo } from './telas/SessaoTela';
@@ -12,7 +14,8 @@ type Tela =
   | { tipo: 'estante' }
   | { tipo: 'curso'; cursoId: string }
   | { tipo: 'sessao'; cursoId: string; sessao: Sessao; minutos: number; chave: number }
-  | { tipo: 'fim'; cursoId: string; resumo: Resumo };
+  | { tipo: 'fim'; cursoId: string; resumo: Resumo }
+  | { tipo: 'anotacoes'; cursoId: string };
 
 const umSo = CURSOS.length === 1;
 
@@ -21,6 +24,27 @@ export function App() {
   const [tela, setTela] = useState<Tela>(umSo ? { tipo: 'curso', cursoId: CURSOS[0].id } : { tipo: 'estante' });
   const curso = useMemo(() => ('cursoId' in tela ? cursoPorId(tela.cursoId) : undefined), [tela]);
   const progCurso = (curso && prog.cursos[curso.id]) ?? cursoVazio();
+  const [anotando, setAnotando] = useState(false);
+  // Na estante, a anotação vai para o primeiro curso (enquanto só há um).
+  const cursoDaAnotacao = curso ?? CURSOS[0];
+  const guardarAnotacao = (a: Anotacao) => alterar(cursoDaAnotacao.id, (c) => ({ ...c, anotacoes: { ...(c.anotacoes ?? {}), [a.id]: a } }));
+
+  const extra =
+    tela.tipo === 'anotacoes' ? null : (
+      <>
+        {!anotando && <BotaoAnotar onClick={() => setAnotando(true)} />}
+        {anotando && (
+          <FolhaAnotacao
+            curso={cursoDaAnotacao}
+            onFechar={() => setAnotando(false)}
+            onSalvar={(a) => {
+              guardarAnotacao(a);
+              setAnotando(false);
+            }}
+          />
+        )}
+      </>
+    );
 
   const topo = (
     <header className="topo">
@@ -38,6 +62,7 @@ export function App() {
     return (
       <div className="app">
         {topo}
+        {extra}
         <SessaoTela
           key={tela.chave}
           curso={curso}
@@ -60,6 +85,7 @@ export function App() {
     return (
       <div className="app">
         {topo}
+        {extra}
         <div className="fim cartao">
           <h1>Sessão concluída</h1>
           <div className="numeros">
@@ -88,15 +114,25 @@ export function App() {
     );
   }
 
+  if (tela.tipo === 'anotacoes' && curso)
+    return (
+      <div className="app">
+        {topo}
+        <AnotacoesTela curso={curso} prog={progCurso} onAlterar={guardarAnotacao} onVoltar={() => setTela({ tipo: 'curso', cursoId: curso.id })} />
+      </div>
+    );
+
   if (tela.tipo === 'curso' && curso)
     return (
       <div className="app">
         {topo}
+        {extra}
         <CursoTela
           curso={curso}
           prog={progCurso}
           mostrarVoltar={!umSo}
           onVoltar={() => setTela({ tipo: 'estante' })}
+          onAnotacoes={() => setTela({ tipo: 'anotacoes', cursoId: curso.id })}
           onComecar={(sessao, minutos) => setTela({ tipo: 'sessao', cursoId: curso.id, sessao, minutos, chave: Date.now() })}
         />
       </div>
@@ -105,6 +141,7 @@ export function App() {
   return (
     <div className="app">
       {topo}
+      {extra}
       <div className="estante">
         <p className="lema">{LEMA}</p>
         {CURSOS.map((c) => {
