@@ -3,11 +3,26 @@
 // que junta com o que já tem e devolve a versão combinada.
 import { ehProgresso, juntar, progressoVazio, type Progresso } from './progresso';
 
-const CHAVE = 'estudo:progresso';
+/**
+ * Cada pessoa tem a sua cópia no aparelho. Quem é vem do cookie "concitus_pessoa", que o servidor
+ * grava ao entrar com a senha. O André usa a chave original (sem sufixo), para não perder nada.
+ */
+export function pessoaAtual(): string {
+  try {
+    const m = document.cookie.match(/(?:^|;\s*)concitus_pessoa=([a-z]+)/);
+    return m ? m[1] : 'andre';
+  } catch {
+    return 'andre';
+  }
+}
+
+export function chaveLocal(pessoa = pessoaAtual()): string {
+  return pessoa === 'andre' ? 'estudo:progresso' : `estudo:progresso:${pessoa}`;
+}
 
 export function lerLocal(): Progresso {
   try {
-    const bruto = localStorage.getItem(CHAVE);
+    const bruto = localStorage.getItem(chaveLocal());
     const x = bruto ? JSON.parse(bruto) : null;
     return ehProgresso(x) ? x : progressoVazio();
   } catch {
@@ -17,7 +32,7 @@ export function lerLocal(): Progresso {
 
 export function gravarLocal(p: Progresso): void {
   try {
-    localStorage.setItem(CHAVE, JSON.stringify(p));
+    localStorage.setItem(chaveLocal(), JSON.stringify(p));
   } catch {
     /* sem espaço ou modo privado: segue só com o servidor */
   }

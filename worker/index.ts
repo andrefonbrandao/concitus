@@ -1,8 +1,8 @@
 // Concitus no Cloudflare: Worker com os arquivos do app + um Durable Object que guarda o progresso.
-// Tudo passa pelo porteiro (senha). O progresso é um documento só, combinado a cada envio.
+// Tudo passa pelo porteiro (senha). Cada pessoa tem o seu documento de progresso, combinado a cada envio.
 import { DurableObject } from 'cloudflare:workers';
 import { ehProgresso, juntar, progressoVazio, type Progresso } from '../src/sessao/progresso';
-import { enderecoAberto, precisaEntrar, telaDeEntrada, tratarEntrada, type EnvPorteiro } from './porteiro';
+import { enderecoAberto, quemEsta, telaDeEntrada, tratarEntrada, type EnvPorteiro } from './porteiro';
 export { Porteiro } from './porteiro';
 
 export interface Env extends EnvPorteiro {
@@ -21,11 +21,12 @@ export default {
     const url = new URL(req.url);
     if (url.pathname === '/api/entrar' || url.pathname === '/api/sair') return tratarEntrada(req, env, url);
 
-    const bloqueado = !enderecoAberto(url) && (await precisaEntrar(req, env));
+    const quem = enderecoAberto(url) ? null : await quemEsta(req, env);
+    const bloqueado = !enderecoAberto(url) && !quem;
 
     if (url.pathname === '/api/progresso') {
-      if (bloqueado) return json({ erro: 'Entre com a senha.' }, 401);
-      const cofre = env.PROGRESSOS.get(env.PROGRESSOS.idFromName('principal'));
+      if (!quem) return json({ erro: 'Entre com a senha.' }, 401);
+      const cofre = env.PROGRESSOS.get(env.PROGRESSOS.idFromName(quem.cofre));
       if (req.method === 'GET') return json(await cofre.ler());
       if (req.method === 'PUT') {
         const origem = req.headers.get('Origin');

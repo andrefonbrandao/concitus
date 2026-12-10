@@ -19,7 +19,7 @@ App de estudo em sessões curtas. A profundidade é sempre a da fonte; o tempo d
 
 O Cloudflare roda `npm run build` e publica a pasta `dist` com o `worker/index.ts` (configuração em `wrangler.jsonc`).
 
-- A senha é o segredo **`SENHA`** do Worker (painel do Cloudflare → Settings → Variables and Secrets). Sem ele, o app abre para qualquer pessoa.
+- Cada pessoa tem a sua senha e o seu progresso. As senhas são segredos do Worker (painel do Cloudflare → Settings → Variables and Secrets): **`SENHA`** é a do André e **`SENHA_BIA`** a da Bia. A senha digitada define de quem é o progresso. Sem nenhuma senha cadastrada, o app abre para qualquer pessoa (como André).
 
 ## Comandos
 

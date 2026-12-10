@@ -4,6 +4,7 @@ import { AnotacoesTela } from './anotacoes/AnotacoesTela';
 import { BotaoAnotar, FolhaAnotacao } from './anotacoes/FolhaAnotacao';
 import { CURSOS, cursoPorId, unidadesDoCurso } from './cursos';
 import { LEMA, NOME } from './marca';
+import { pessoaAtual } from './sessao/sincronia';
 import { montarSessao, type Sessao } from './sessao/montar';
 import { cursoVazio, hojeLocal, type Anotacao } from './sessao/progresso';
 import { useProgresso } from './sessao/useProgresso';
@@ -168,7 +169,12 @@ export function App() {
             </button>
           );
         })}
+        <p className="quem">
+          Entrou como {NOMES[pessoaAtual()] ?? pessoaAtual()}. <a href="/api/sair">Sair deste aparelho</a>
+        </p>
       </div>
     </div>
   );
 }
+
+const NOMES: Record<string, string> = { andre: 'André', bia: 'Bia' };
