@@ -150,10 +150,20 @@ export function App() {
           const feitas = us.filter((u) => p.unidades[u.id]).length;
           return (
             <button key={c.id} className="livro" onClick={() => setTela({ tipo: 'curso', cursoId: c.id })}>
-              <strong>{c.titulo}</strong>
-              {c.subtitulo && <span>{c.subtitulo}</span>}
-              <span className="min">
-                {feitas}/{us.length} unidades
+              {c.capa ? (
+                <img className="capa" src={c.capa} alt="" />
+              ) : (
+                <span className="capa tipografica" style={{ background: c.corCapa ?? 'var(--tinta)' }} aria-hidden="true">
+                  <b>{c.titulo}</b>
+                  {c.subtitulo && <i>{c.subtitulo}</i>}
+                </span>
+              )}
+              <span className="dados-livro">
+                <strong>{c.titulo}</strong>
+                {c.subtitulo && <span>{c.subtitulo}</span>}
+                <span className="min">
+                  {feitas}/{us.length} unidades
+                </span>
               </span>
             </button>
           );

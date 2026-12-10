@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+  <rect width="400" height="600" fill="#2b2a4c"/>
+  <rect x="18" y="18" width="364" height="564" fill="none" stroke="#e9b949" stroke-width="2" opacity=".6"/>
+  <g fill="none" stroke-width="10" opacity=".95">
+    <circle cx="160" cy="215" r="85" stroke="#e9b949"/>
+    <circle cx="240" cy="215" r="85" stroke="#f3efe6"/>
+    <circle cx="200" cy="285" r="85" stroke="#7fb8a0"/>
+  </g>
+  <circle cx="200" cy="240" r="13" fill="#e9b949"/>
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#f3efe6" text-anchor="middle">
+    <text x="200" y="445" font-size="44" letter-spacing="2">Renzulli</text>
+    <text x="200" y="487" font-size="20" fill="#e9b949" font-style="italic">Três Anéis e</text>
+    <text x="200" y="512" font-size="20" fill="#e9b949" font-style="italic">Enriquecimento</text>
+  </g>
+  <text x="200" y="560" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#f3efe6" opacity=".6" text-anchor="middle" letter-spacing="3">ESTÍMULO EM CASA</text>
+</svg>

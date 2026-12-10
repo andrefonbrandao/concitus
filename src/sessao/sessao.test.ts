@@ -121,17 +121,27 @@ describe('juntar aparelhos', () => {
 });
 
 describe('texto original', () => {
-  it('toda unidade de conteúdo do cap. 1 aponta para um trecho existente, na ordem do livro', async () => {
+  it('toda unidade de conteúdo aponta para um trecho existente, na ordem do livro (caps. com texto)', async () => {
     const { trecho } = await import('../conteudo/leitura');
-    const cap = curso.capitulos[0];
-    let anterior = 0;
-    for (const u of cap.unidades.filter((x) => x.tipo === 'conteudo')) {
-      const t = trecho(cap, u);
-      expect(t.length, u.id).toBeGreaterThan(0);
-      const ini = cap.fonte!.paragrafos.findIndex((p) => p.id === u.trecho!.de);
-      expect(ini, u.id).toBeGreaterThanOrEqual(anterior - 1);
-      anterior = ini;
+    const comTexto = curso.capitulos.filter((c) => c.fonte);
+    expect(comTexto.map((c) => c.numero)).toEqual([1, 3, 7]);
+    for (const cap of comTexto) {
+      let anterior = 0;
+      const ids = new Set(cap.fonte!.paragrafos.map((p) => p.id));
+      for (const u of cap.unidades.filter((x) => x.tipo === 'conteudo')) {
+        expect(ids.has(u.trecho!.de) && ids.has(u.trecho!.ate), u.id).toBe(true);
+        const t = trecho(cap, u);
+        expect(t.length, u.id).toBeGreaterThan(0);
+        const ini = cap.fonte!.paragrafos.findIndex((p) => p.id === u.trecho!.de);
+        expect(ini, u.id).toBeGreaterThanOrEqual(anterior - 1);
+        anterior = ini;
+      }
+      // nenhum resto de OCR (marcas internas do processamento) no texto que vai para a tela
+      for (const p of cap.fonte!.paragrafos) expect(/[⟪⟫⟦⟧€]/.test(p.texto), p.id).toBe(false);
     }
+  });
+  it('todo curso da estante tem capa (imagem ou cor da capa tipográfica)', () => {
+    for (const c of CURSOS) expect(Boolean(c.capa || c.corCapa), c.id).toBe(true);
   });
   it('soma o tempo de leitura à duração da unidade', () => {
     const u = us.find((x) => x.id === 'c1-u12')!;

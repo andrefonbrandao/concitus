@@ -8,6 +8,7 @@ import { parte3 } from './parte3';
 
 export const cursoRenzulli: Curso = {
   id: 'renzulli',
+  capa: '/capas/renzulli.svg',
   titulo: 'Renzulli: os três anéis e a Tríade',
   subtitulo: 'Como identificar sem rotular e como estimular, adaptado para casa',
   fonte: 'Renzulli, J. S. O que é esta coisa chamada superdotação, e como a desenvolvemos? Educação (PUCRS), v. 27, n. 1, p. 75–131, 2004.',

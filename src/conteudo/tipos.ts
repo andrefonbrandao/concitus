@@ -100,6 +100,10 @@ export interface Curso {
   subtitulo?: string;
   /** Referência da fonte (livro, autores, editora). */
   fonte?: string;
+  /** Capa na estante: caminho de imagem em public/ (ex.: "/capas/renzulli.svg"). Sem capa, desenha-se uma capa tipográfica. */
+  capa?: string;
+  /** Cor de fundo da capa tipográfica (quando não há imagem). */
+  corCapa?: string;
   /** Como chamar as divisões do curso (padrão: "Cap."). */
   rotuloCapitulo?: string;
   /** Publicações on-line usadas nas leituras externas, por id. */
