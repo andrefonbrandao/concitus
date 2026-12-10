@@ -169,3 +169,21 @@ describe('anotações', () => {
     expect(doc.output('arraybuffer').byteLength).toBeGreaterThan(1000);
   });
 });
+
+describe('curso Renzulli', () => {
+  const r = CURSOS.find((c) => c.id === 'renzulli')!;
+  it('existe, e toda leitura externa aponta para uma fonte cadastrada', () => {
+    const us = unidadesDoCurso(r);
+    expect(us.length).toBeGreaterThan(20);
+    for (const u of us) if (u.leituraExterna) expect(r.fontesExternas?.[u.leituraExterna.fonte], u.id).toBeTruthy();
+    expect(us.filter((u) => u.tipo === 'conteudo').every((u) => !!u.leituraExterna)).toBe(true);
+  });
+  it('cada bloco termina com uma aplicação', () => {
+    for (const cap of r.capitulos)
+      for (const b of cap.blocos) expect(cap.unidades.filter((u) => u.bloco === b.id).at(-1)!.tipo, b.id).toBe('aplicacao');
+  });
+  it('as páginas do artigo caem dentro da revista (p. 75–131)', () => {
+    for (const u of unidadesDoCurso(r))
+      if (u.leituraExterna?.fonte === 'artigo') expect(u.leituraExterna.paginaInicial).toBeGreaterThanOrEqual(75), expect(u.leituraExterna.paginaInicial).toBeLessThanOrEqual(131);
+  });
+});

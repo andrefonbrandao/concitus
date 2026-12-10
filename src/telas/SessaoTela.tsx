@@ -21,7 +21,7 @@ export interface Resumo {
 export function contextoDaUnidade(curso: Curso, u: Unidade): string {
   const cap = curso.capitulos.find((c) => c.numero === u.capitulo);
   const bloco = cap?.blocos.find((b) => b.id === u.bloco);
-  return `Cap. ${u.capitulo}${bloco ? ` · ${bloco.titulo}` : ''}`;
+  return `${curso.rotuloCapitulo ?? 'Cap.'} ${u.capitulo}${bloco ? ` · ${bloco.titulo}` : ''}`;
 }
 
 const relogio = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -112,6 +112,11 @@ export function SessaoTela({
             key={`u${i}-${item.unidade.id}`}
             unidade={item.unidade}
             original={trecho(capituloDa(curso, item.unidade), item.unidade)}
+            externa={
+              item.unidade.leituraExterna && curso.fontesExternas?.[item.unidade.leituraExterna.fonte]
+                ? { fonte: curso.fontesExternas[item.unidade.leituraExterna.fonte], leitura: item.unidade.leituraExterna }
+                : undefined
+            }
             contexto={contextoDaUnidade(curso, item.unidade)}
             reflexaoInicial={prog.reflexoes[item.unidade.id]?.texto}
             onResposta={registrarResposta}

@@ -175,3 +175,10 @@ section { margin-top: 26px; }
 .anotacao-acoes .discreto { font-size: 0.82rem; padding: 2px 0; }
 .perigo { color: var(--vermelho) !important; font-weight: 700; }
 .app { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+
+/* Leitura em publicação on-line */
+.leitura-externa { background: #fbf8f0; border: 1px solid var(--linha); border-radius: 12px; padding: 14px 16px; }
+.leitura-externa .fonte-titulo { font-weight: 700; margin: 6px 0 2px; }
+.leitura-externa .ref { font-size: 0.8rem; color: var(--tinta-suave); margin: 0 0 10px; }
+.leitura-externa .onde { display: flex; flex-direction: column; gap: 2px; background: var(--cartao); border-left: 4px solid var(--ouro); border-radius: 8px; padding: 10px 12px; }
+.botao-link { text-align: center; text-decoration: none; }

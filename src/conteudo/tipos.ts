@@ -34,6 +34,30 @@ export interface Unidade {
   reflexao?: string;
   /** Trecho do texto original que a unidade cobre: do parágrafo `de` ao `ate` (ids de TextoFonte). */
   trecho?: { de: string; ate: string };
+  /** Leitura no original publicado (PDF on-line), quando o texto não pode ser trazido para o app. */
+  leituraExterna?: LeituraExterna;
+}
+
+/** Indica onde ler o original: a fonte (do curso), as páginas e o recorte, em palavras. */
+export interface LeituraExterna {
+  fonte: string;
+  /** Páginas como impressas na publicação (ex.: "87"). */
+  paginas: string;
+  /** Página inicial como impressa, para abrir o PDF no ponto certo. */
+  paginaInicial: number;
+  /** Onde começar e onde parar (ex.: 'da seção "Informações da situação e da ação" até o fim da p. 87'). */
+  recorte: string;
+  /** Minutos estimados de leitura. */
+  minutos: number;
+}
+
+/** Publicação on-line usada como fonte de leitura de um curso. */
+export interface FonteExterna {
+  titulo: string;
+  referencia: string;
+  url: string;
+  /** Página do PDF = página impressa − deslocamento (ex.: revista começa na p. 75 → deslocamento 74). */
+  deslocamento: number;
 }
 
 /** Um parágrafo do texto original (extraído do PDF da fonte, só para leitura pessoal). */
@@ -76,6 +100,10 @@ export interface Curso {
   subtitulo?: string;
   /** Referência da fonte (livro, autores, editora). */
   fonte?: string;
+  /** Como chamar as divisões do curso (padrão: "Cap."). */
+  rotuloCapitulo?: string;
+  /** Publicações on-line usadas nas leituras externas, por id. */
+  fontesExternas?: Record<string, FonteExterna>;
   capitulos: Capitulo[];
 }
 

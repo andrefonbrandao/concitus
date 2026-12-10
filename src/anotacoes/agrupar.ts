@@ -16,7 +16,7 @@ export function agrupar(curso: Curso, anotacoes: Anotacao[]): GrupoAnotacoes[] {
       const itens = anotacoes.filter((a) => a.unidadeId === u.id).sort((x, y) => x.criada.localeCompare(y.criada));
       if (!itens.length) continue;
       const bloco = cap.blocos.find((b) => b.id === u.bloco);
-      grupos.push({ unidade: u, rotulo: `Cap. ${cap.numero}${bloco ? ` · ${bloco.titulo}` : ''}`, itens });
+      grupos.push({ unidade: u, rotulo: `${curso.rotuloCapitulo ?? 'Cap.'} ${cap.numero}${bloco ? ` · ${bloco.titulo}` : ''}`, itens });
     }
   const ids = new Set(curso.capitulos.flatMap((c) => c.unidades.map((u) => u.id)));
   const gerais = anotacoes.filter((a) => !a.unidadeId || !ids.has(a.unidadeId)).sort((x, y) => x.criada.localeCompare(y.criada));

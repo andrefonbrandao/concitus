@@ -1,0 +1,156 @@
+// Curso Renzulli — Parte 3 (Fase 3 do artigo): o Modelo de Enriquecimento para Toda a Escola (SEM).
+import { q, type Unidade } from '../../conteudo/tipos';
+
+const P = 3;
+const A = 'artigo';
+const ADAPT = 'Atenção: Renzulli escreve para escolas e não dá recomendações a famílias neste artigo. A transposição para casa é uma adaptação, não está no texto.';
+
+export const parte3: Unidade[] = [
+  {
+    id: 'r3-u01', capitulo: P, bloco: 'r3-b1', tipo: 'conteudo', minutos: 5, paginas: '105–108; 118–119',
+    titulo: 'A maré alta: rotular o atendimento, não a criança',
+    leituraExterna: { fonte: A, paginas: '105–108', paginaInicial: 105, recorte: 'Do início da Fase 3 (p. 105) até o propósito do modelo (p. 108). Se quiser, leia também as p. 118–119.', minutos: 5 },
+    texto: [
+      'Nos anos 1980, as reformas educacionais nos EUA priorizaram a igualdade e combateram o agrupamento de alunos; muitos programas para superdotados foram **cortados**.',
+      'O **Modelo de Enriquecimento para Toda a Escola** (SEM) nasceu das pesquisas com a Tríade e as Portas Giratórias, que mostraram que o enriquecimento geral (**Tipos I e II**) **faz bem a todos**. Quando a escola inteira assumiu o enriquecimento, caíram as barreiras entre alunos "identificados" e "não identificados".',
+      'A imagem central: a **"maré alta" que eleva todos os barcos**. O SEM **não substitui** o atendimento aos alunos de alto potencial; ele o **integra** a uma escola que oferece aprendizagem de qualidade superior a todos.',
+      'Uma frase-chave (p. 119): o modelo **rotula o atendimento, não o aluno**. Em vez de "ele é superdotado", diz-se "ele participa do grupo de robótica" ou "do curso avançado de química".',
+    ],
+    questoes: [
+      q('r3-u01-q1', 'O que significa "rotular o atendimento, não o aluno"?',
+        ['Não identificar ninguém', 'Nomear a atividade de que a criança participa, em vez de pôr um rótulo permanente nela', 'Dar rótulos a todos', 'Esconder o atendimento dos pais'], 1,
+        'O foco sai do rótulo e vai para a oportunidade.'),
+      q('r3-u01-q2', 'O SEM substitui os programas para alunos de alto potencial?',
+        ['Sim, completamente', 'Não: integra esse atendimento a um enriquecimento para toda a escola', 'Sim, mas só no ensino médio', 'Não, porque é só para professores'], 1,
+        'É um "guarda-chuva", não um substituto.'),
+    ],
+  },
+  {
+    id: 'r3-u02', capitulo: P, bloco: 'r3-b1', tipo: 'conteudo', minutos: 5, paginas: '111–113',
+    titulo: 'O Portfólio Completo do Talento',
+    leituraExterna: { fonte: A, paginas: '111–113', paginaInicial: 111, recorte: 'Seção "O Portfólio Completo do Talento", incluindo a Figura 3.', minutos: 5 },
+    texto: [
+      'O **Portfólio Completo do Talento** reúne, de forma sistemática, informações sobre os **pontos fortes** da criança, em três grandes grupos: **capacidades, interesses e estilos**.',
+      'As dimensões da Figura 3:',
+      '- **Habilidades**: testes, notas, avaliação de produtos (escritos, orais, visuais, musicais), participação;',
+      '- **Interesses**: artes, literatura, história, matemática, ciências, política e direito, esportes, teatro e dança, música, fotografia, cinema, computação, entre outros;',
+      '- **Estilos de ensino preferidos**: discussão, estudo independente, jogos, simulação, projetos, estágio…;',
+      '- **Ambiente de aprendizagem**: sozinho, com colegas ou com adultos; e o físico (som, luz, temperatura, horário, modo de sentar);',
+      '- **Estilos de pensamento** (Sternberg): analítico, criativo, prático;',
+      '- **Estilos de expressão**: escrito, oral, manipulativo, artístico, gráfico, dramatização…',
+      'Detalhe essencial: o **próprio aluno participa**: escolhe o que entra, mantém o portfólio e define metas. A meta é **transferir para ele** a gestão. As informações também servem para **conversar com os pais**.',
+    ],
+    questoes: [
+      q('r3-u02-q1', 'O que o Portfólio Completo do Talento registra?',
+        ['Só as notas', 'Capacidades, interesses e estilos (de aprendizagem, de pensamento e de expressão)', 'Só os testes de QI', 'Só os problemas de comportamento'], 1,
+        'O foco são os pontos fortes, em várias dimensões.'),
+      q('r3-u02-q2', 'Qual é o papel da criança no portfólio?',
+        ['Nenhum: é preenchido por especialistas', 'Escolhe o que entra, mantém o portfólio e define metas; a gestão vai sendo transferida a ela', 'Só assina no fim', 'Só é avaliada'], 1,
+        'A autonomia do aluno é parte do modelo.'),
+    ],
+  },
+  {
+    id: 'r3-u03', capitulo: P, bloco: 'r3-b1', tipo: 'conteudo', minutos: 4, paginas: '113–114',
+    titulo: 'Compactação curricular',
+    leituraExterna: { fonte: A, paginas: '113–114', paginaInicial: 113, recorte: 'Seção "Técnicas de modificação do currículo".', minutos: 3 },
+    texto: [
+      'A **compactação curricular** evita que a criança passe meses revendo o que já sabe. São **três etapas**:',
+      '- definir as **metas e os resultados** de uma unidade de estudo;',
+      '- identificar e **documentar** quem **já domina** boa parte desses resultados, ou pode dominá-los mais rápido;',
+      '- **substituir** as atividades já dominadas pelo tempo economizado: aceleração, projetos de pesquisa, ensino entre colegas, atividades fora da sala.',
+      'Renzulli afirma que professores de **todos os níveis** conseguem aprender e usar o processo, e que os alunos ganham academicamente.',
+      'Outra técnica: **tirar exercícios repetitivos** dos livros e cadernos e usar o tempo para habilidades de pensamento e para estudar a fundo **conceitos, temas e métodos** (o Modelo de Menu Múltiplo).',
+    ],
+    questoes: [
+      q('r3-u03-q1', 'Qual é a terceira etapa da compactação curricular?',
+        ['Aplicar uma prova final', 'Substituir as atividades já dominadas por outras mais desafiadoras, usando o tempo economizado', 'Repetir a matéria', 'Mudar a criança de escola'], 1,
+        'O tempo liberado vira enriquecimento ou aceleração.'),
+      q('r3-u03-q2', 'Por que a compactação importa, à luz do capítulo 1 do seu livro?',
+        ['Porque reduz o tédio de rever o que já se domina, uma das vulnerabilidades descritas', 'Porque aumenta as notas', 'Porque elimina a escola', 'Porque substitui o AEE'], 0,
+        'O tédio em ambiente pouco desafiador aparece no capítulo 1 como fonte de desmotivação e sub-rendimento.'),
+    ],
+  },
+  {
+    id: 'r3-u04', capitulo: P, bloco: 'r3-b1', tipo: 'conteudo', minutos: 5, paginas: '114–116',
+    titulo: 'Clusters de enriquecimento e spin-out',
+    leituraExterna: { fonte: A, paginas: '114–116', paginaInicial: 114, recorte: 'Seção "Enriquecimento da aprendizagem e do ensino", sobre os clusters.', minutos: 5 },
+    texto: [
+      'Os **clusters de enriquecimento** são grupos de crianças de **idades diferentes** com o **mesmo interesse**, que se reúnem em geral **um turno por semana**.',
+      '- A **"regra de ouro"**: tudo o que fazem deve levar a um **produto ou serviço para um público real**.',
+      '- O conteúdo só é aprendido **quando faz falta** para o produto, e os processos são **autênticos**.',
+      '- Os adultos que conduzem (inclusive **pais e pessoas da comunidade**) são escolhidos pelos **mesmos interesses**.',
+      '- Três perguntas guiam o grupo: o que fazem as pessoas interessadas nessa área? Que conhecimentos e recursos uma atividade autêntica exige? Como o produto vai impactar seu público?',
+      '- O cluster pode durar **semestres ou anos**, enquanto interesse e qualidade crescerem.',
+      'O **spin-out**: em vez de tirar a criança da sala ("pull-out"), o interesse nascido no cluster a leva a um estudo mais avançado, com um orientador. Os clusters também mostram **quem está pronto para o Tipo III**.',
+    ],
+    questoes: [
+      q('r3-u04-q1', 'Qual é a "regra de ouro" dos clusters?',
+        ['Todos devem tirar nota alta', 'Tudo deve levar a um produto ou serviço para um público real', 'Só alunos identificados participam', 'O adulto define o tema'], 1,
+        'Produto com público real é o que dá sentido ao grupo.'),
+      q('r3-u04-q2', 'Quem pode conduzir um cluster?',
+        ['Só especialistas em superdotação', 'Professores de qualquer área e também pais e pessoas da comunidade com o mesmo interesse', 'Só o diretor', 'Ninguém: os alunos se viram sozinhos'], 1,
+        'O critério é o interesse comum, não o cargo.'),
+    ],
+  },
+  {
+    id: 'r3-u05', capitulo: P, bloco: 'r3-b1', tipo: 'conteudo', minutos: 5, paginas: '117–121; 128–131',
+    titulo: 'O que a pesquisa encontrou e o "senso comum organizado"',
+    leituraExterna: { fonte: A, paginas: '120–121', paginaInicial: 120, recorte: 'As reflexões finais (p. 120–121). Para os números, consulte o apêndice de pesquisas (p. 128–131).', minutos: 3 },
+    texto: [
+      'O apêndice resume dezenas de estudos. Alguns achados:',
+      '- **Starko (1986)**: alunos do enriquecimento relataram **3,37 projetos criativos** cada um, contra **0,50** no grupo de comparação.',
+      '- **Burns (1987)**: quem foi treinado em habilidades de processo (Tipo II) teve **64% mais chance** de iniciar projetos do Tipo III.',
+      '- **Emerick (1988)**: o **baixo rendimento** foi revertido com compactação, experiências de Tipo I, projetos de Tipo III e ajuste de estilos.',
+      '- **Heal (1989)**: o SEM **reduziu os efeitos negativos do rótulo**.',
+      '- **Schack (1986)** e **Starko (1986)**: a **autoeficácia** cresce com os projetos concluídos.',
+      'Nas reflexões finais, Renzulli diz que seu trabalho é "**o senso comum organizado**", e que os programas mais duradouros prosperam em escolas que são **boas como um todo**.',
+      'Uma ressalva honesta: o próprio autor reconhece que cada escola adapta o modelo e que a pesquisa "**nunca estará concluída**".',
+    ],
+    questoes: [
+      q('r3-u05-q1', 'O que o estudo de Burns (1987) encontrou?',
+        ['Que o Tipo II não tem efeito', 'Que alunos treinados em habilidades de processo tiveram 64% mais chance de iniciar projetos do Tipo III', 'Que os pais rejeitaram o modelo', 'Que o QI previu tudo'], 1,
+        'O Tipo II alavanca o Tipo III, como o modelo propõe.'),
+      q('r3-u05-q2', 'Como Renzulli resume o próprio trabalho nas reflexões finais?',
+        ['"Uma teoria definitiva"', '"O senso comum organizado"', '"Um teste infalível"', '"Uma revolução genética"'], 1,
+        'Ele se define como alguém que organizou o senso comum de forma prática.'),
+    ],
+  },
+  {
+    id: 'r3-a1', capitulo: P, bloco: 'r3-b1', tipo: 'aplicacao', minutos: 7, paginas: '111–116',
+    titulo: 'Aplicação: um portfólio de talentos em casa',
+    texto: [
+      ADAPT,
+      'Ideia: montar com a criança, e não para ela, um portfólio simples. Uma pasta ou um caderno com:',
+      '- **trabalhos de que ela se orgulha** (escolhidos por ela);',
+      '- **interesses**: o que gosta de fazer quando ninguém manda (use a lista de áreas da Figura 3 como inspiração);',
+      '- **jeitos de aprender**: sozinha ou com alguém? Lendo, fazendo ou conversando? Em que horário rende mais?',
+      '- **jeitos de se expressar**: escrevendo, falando, construindo, desenhando, atuando;',
+      '- os **"Ahãs"** do caderno da Parte 1.',
+      'Revisado a cada poucos meses, o portfólio mostra onde oferecer Tipo I, Tipo II e, quem sabe, um Tipo III. E pode ser levado à escola, numa conversa sobre compactação e enriquecimento.',
+    ],
+    questoes: [
+      q('r3-a1-q1', 'O que torna o portfólio fiel à ideia de Renzulli?',
+        ['Ser preenchido só pelos pais', 'A criança participar da escolha e da manutenção, com foco nos pontos fortes e nos interesses', 'Registrar só notas', 'Servir para comparar irmãos'], 1,
+        'Autonomia da criança e foco em pontos fortes são o centro do portfólio.'),
+    ],
+    reflexao: 'Escreva três itens que entrariam hoje no portfólio de uma criança da família: um interesse, um jeito de aprender e um jeito de se expressar.',
+  },
+  {
+    id: 'r3-a2', capitulo: P, bloco: 'r3-b1', tipo: 'aplicacao', minutos: 8, paginas: '75–121',
+    titulo: 'Aplicação final: o seu plano em casa',
+    texto: [
+      ADAPT,
+      'Fechamento do curso. Monte um mini-plano para os próximos dois meses, para uma criança da família, juntando as três fases:',
+      '- **Olhar (Fase 1)**: um caderno de "Ahãs" e atenção aos dois tipos de superdotação, sem rótulos;',
+      '- **Oferecer (Fase 2)**: uma experiência de Tipo I por mês; uma habilidade de Tipo II ligada a um interesse; espaço para um Tipo III, se o interesse persistir, com você como treinador e não como professor;',
+      '- **Organizar (Fase 3)**: o portfólio feito com a criança e, se fizer sentido, uma conversa com a escola sobre compactação e enriquecimento.',
+      'Lembre o alerta do livro do outro curso: estimular **não é cobrar**. Prazer é uma das cinco características do Tipo III.',
+    ],
+    questoes: [
+      q('r3-a2-q1', 'Qual plano é mais fiel ao conjunto do modelo?',
+        ['Matricular a criança em todos os cursos possíveis', 'Observar os interesses, oferecer exposição e ferramentas, abrir espaço para projetos escolhidos por ela e acompanhar com o portfólio, sem rótulos e sem cobrança', 'Esperar a escola agir', 'Aplicar testes periódicos'], 1,
+        'É a sequência olhar, oferecer e organizar, com prazer e autonomia.'),
+    ],
+    reflexao: 'Escreva seu plano: uma coisa para observar, uma experiência de Tipo I para este mês e uma conversa que você quer ter (com a criança ou com a escola).',
+  },
+];

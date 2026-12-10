@@ -1,6 +1,7 @@
 // Estudo de uma unidade: (i) lição → (ii) leitura do original → (iii) questões → (nas aplicações) reflexão.
 import { useEffect, useState } from 'react';
-import type { ParagrafoFonte, Unidade } from '../conteudo/tipos';
+import type { FonteExterna, LeituraExterna, ParagrafoFonte, Unidade } from '../conteudo/tipos';
+import { LeituraExternaCartao } from './LeituraExterna';
 import { MarcaLocal } from '../anotacoes/contexto';
 import { Original } from './Original';
 import { QuestaoCartao } from './QuestaoCartao';
@@ -11,6 +12,7 @@ type Fase = { tipo: 'leitura' } | { tipo: 'original' } | { tipo: 'questao'; i: n
 export function UnidadeEstudo({
   unidade,
   original,
+  externa,
   contexto,
   reflexaoInicial,
   onResposta,
@@ -20,6 +22,8 @@ export function UnidadeEstudo({
   unidade: Unidade;
   /** Trecho do texto original (vazio quando a unidade não tem). */
   original: ParagrafoFonte[];
+  /** Leitura numa publicação on-line (quando não há trecho dentro do app). */
+  externa?: { fonte: FonteExterna; leitura: LeituraExterna };
   contexto: string;
   reflexaoInicial?: string;
   onResposta: (questaoId: string, acertou: boolean) => void;
@@ -29,6 +33,7 @@ export function UnidadeEstudo({
   const [fase, setFase] = useState<Fase>({ tipo: 'leitura' });
   const [reflexao, setReflexao] = useState(reflexaoInicial ?? '');
   const total = unidade.questoes.length;
+  const temLeitura = original.length > 0 || !!externa;
   // Cada etapa começa do topo da tela.
   useEffect(() => {
     window.scrollTo({ top: 0 });
@@ -60,13 +65,13 @@ export function UnidadeEstudo({
         <>
           <div className="etapas">
             <span className="ativa">1 · Lição</span>
-            {original.length > 0 && <span>2 · Texto do livro</span>}
-            <span>{original.length > 0 ? 3 : 2} · Questões</span>
+            {temLeitura && <span>2 · {externa ? 'Original' : 'Texto do livro'}</span>}
+            <span>{temLeitura ? 3 : 2} · Questões</span>
           </div>
           <Texto paragrafos={unidade.texto} />
-          {original.length > 0 ? (
+          {temLeitura ? (
             <button className="primario" onClick={() => setFase({ tipo: 'original' })}>
-              Ler o trecho no livro
+              {externa ? 'Ler o trecho no original' : 'Ler o trecho no livro'}
             </button>
           ) : (
             <button className="primario" onClick={aposOriginal}>
@@ -80,11 +85,12 @@ export function UnidadeEstudo({
         <>
           <div className="etapas">
             <span>1 · Lição</span>
-            <span className="ativa">2 · Texto do livro</span>
+            <span className="ativa">2 · {externa ? 'Original' : 'Texto do livro'}</span>
             <span>3 · Questões</span>
           </div>
-          <Original paragrafos={original} />
-          <button className="primario" onClick={aposOriginal}>
+          {externa ? <LeituraExternaCartao fonte={externa.fonte} leitura={externa.leitura} /> : <Original paragrafos={original} />}
+          <button className={externa ? 'secundario' : 'primario'} onClick={aposOriginal}>
+            {externa ? 'Já li · ' : ''}
             {total ? `Responder ${total === 1 ? 'a questão' : `as ${total} questões`}` : 'Continuar'}
           </button>
           <button className="secundario" onClick={() => setFase({ tipo: 'leitura' })}>
@@ -103,6 +109,12 @@ export function UnidadeEstudo({
             <details className="reler">
               <summary>Reler o trecho do livro</summary>
               <Original paragrafos={original} />
+            </details>
+          )}
+          {externa && (
+            <details className="reler">
+              <summary>Onde ler no original</summary>
+              <LeituraExternaCartao fonte={externa.fonte} leitura={externa.leitura} />
             </details>
           )}
           <QuestaoCartao

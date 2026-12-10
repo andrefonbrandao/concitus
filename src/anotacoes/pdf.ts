@@ -58,7 +58,7 @@ export function gerarPdf(curso: Curso, anotacoes: Anotacao[], soAbertas: boolean
     y += 0.5;
     if (g.unidade) {
       escrever(g.unidade.titulo, 12.5, 'bold', 20);
-      escrever(`Unidade ${g.unidade.id} · livro, p. ${g.unidade.paginas}`, 8.5, 'normal', 110);
+      escrever(`Unidade ${g.unidade.id} · ${curso.fontesExternas ? 'fonte' : 'livro'}, p. ${g.unidade.paginas}`, 8.5, 'normal', 110);
     }
     y += 2.5;
     for (const a of g.itens) {

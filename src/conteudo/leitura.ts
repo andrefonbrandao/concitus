@@ -25,7 +25,7 @@ export function prepararCurso(c: Curso): Curso {
     ...c,
     capitulos: c.capitulos.map((cap) => ({
       ...cap,
-      unidades: cap.unidades.map((u) => ({ ...u, minutos: u.minutos + minutosDeLeitura(trecho(cap, u)) })),
+      unidades: cap.unidades.map((u) => ({ ...u, minutos: u.minutos + minutosDeLeitura(trecho(cap, u)) + (u.leituraExterna?.minutos ?? 0) })),
     })),
   };
 }
