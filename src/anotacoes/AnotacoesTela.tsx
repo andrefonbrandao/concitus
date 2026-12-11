@@ -1,3 +1,4 @@
+import { pessoaAtual } from '../sessao/sincronia';
 // Lista das anotações do curso: filtrar, editar, marcar como resolvida, apagar e exportar em PDF.
 import { useState } from 'react';
 import type { Curso } from '../conteudo/tipos';
@@ -19,6 +20,7 @@ export function AnotacoesTela({
   onAlterar: (a: Anotacao) => void;
   onVoltar: () => void;
 }) {
+  const projeto = curso.projetoClaude?.[pessoaAtual()];
   const [soAbertas, setSoAbertas] = useState(true);
   const [editando, setEditando] = useState<Anotacao | null>(null);
   const [gerando, setGerando] = useState(false);
@@ -60,14 +62,14 @@ export function AnotacoesTela({
       <button className="primario" disabled={!visiveis.length || gerando} onClick={exportar}>
         {gerando ? 'Gerando PDF…' : `Exportar PDF (${visiveis.length})`}
       </button>
-      {curso.projetoClaude && (
-        <a className="botao secundario" href={curso.projetoClaude} target="_blank" rel="noreferrer">
+      {projeto && (
+        <a className="botao secundario" href={projeto} target="_blank" rel="noreferrer">
           💬 Discutir no Claude
         </a>
       )}
       <p className="nota">
         O PDF sai organizado por unidade, na ordem do curso.
-        {curso.projetoClaude ? ' Exporte, toque em “Discutir no Claude”, comece uma conversa nova no projeto e anexe o PDF.' : ' No celular, abre o menu de compartilhar: dá para mandar direto ao Claude.'}
+        {projeto ? ' Exporte, toque em “Discutir no Claude”, comece uma conversa nova no projeto e anexe o PDF.' : ' No celular, abre o menu de compartilhar: dá para mandar direto ao Claude.'}
       </p>
 
       {grupos.length === 0 && <p className="nota">Nenhuma anotação {soAbertas ? 'em aberto' : 'ainda'}. Use o botão ✎ Anotar, em qualquer tela.</p>}

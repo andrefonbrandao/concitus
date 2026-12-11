@@ -10,7 +10,7 @@ export const cursoRenzulli: Curso = {
   id: 'renzulli',
   capa: '/capas/renzulli.svg',
   // mesmo projeto do livro AHSD: Renzulli é aprofundamento do mesmo estudo
-  projetoClaude: 'https://claude.ai/project/01a265bd-41a3-7280-be76-5a37f037b7b6',
+  projetoClaude: { andre: 'https://claude.ai/project/01a265bd-41a3-7280-be76-5a37f037b7b6' },
   titulo: 'Renzulli: os três anéis e a Tríade',
   subtitulo: 'Como identificar sem rotular e como estimular, adaptado para casa',
   fonte: 'Renzulli, J. S. O que é esta coisa chamada superdotação, e como a desenvolvemos? Educação (PUCRS), v. 27, n. 1, p. 75–131, 2004.',

@@ -1,3 +1,4 @@
+import { pessoaAtual } from '../sessao/sincronia';
 // Tela do curso: escolher o tempo de hoje, ver o progresso e o mapa das unidades.
 import { useMemo, useState } from 'react';
 import { MarcaLocal } from '../anotacoes/contexto';
@@ -23,6 +24,7 @@ export function CursoTela({
   onAnotacoes: () => void;
   mostrarVoltar: boolean;
 }) {
+  const projeto = curso.projetoClaude?.[pessoaAtual()];
   const unidades = useMemo(() => unidadesDoCurso(curso), [curso]);
   const hoje = hojeLocal();
   const [minutos, setMinutos] = useState<number | null>(null);
@@ -79,8 +81,8 @@ export function CursoTela({
           {anotacoes.length === 0 ? 'nenhuma ainda' : `${abertas} em aberto · ${anotacoes.length} no total`}
         </span>
       </button>
-      {curso.projetoClaude && (
-        <a className="linha-anotacoes link-projeto" href={curso.projetoClaude} target="_blank" rel="noreferrer">
+      {projeto && (
+        <a className="linha-anotacoes link-projeto" href={projeto} target="_blank" rel="noreferrer">
           <span>💬 Discutir no Claude</span>
           <span className="min">abre o projeto do livro</span>
         </a>
