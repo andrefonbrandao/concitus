@@ -3,10 +3,20 @@
 import type { Capitulo, Curso, TextoFonte } from '../../conteudo/tipos';
 import { unidadesA } from './cap01a';
 import { unidadesB } from './cap01b';
-// Texto original dos caps. 1, 3 e 7, extraído por OCR do PDF digitalizado por André (uso pessoal, app privado).
+// Texto original dos caps. 1, 3, 4, 5, 6, 7, 10 e 11, extraído por OCR do PDF digitalizado por André (uso pessoal, app privado).
 import fonteCap01 from './fonte-cap01.json';
 import fonteCap03 from './fonte-cap03.json';
 import fonteCap07 from './fonte-cap07.json';
+import fonteCap04 from './fonte-cap04.json';
+import { blocosCap04, unidadesCap04 } from './cap04';
+import fonteCap05 from './fonte-cap05.json';
+import { blocosCap05, unidadesCap05 } from './cap05';
+import fonteCap06 from './fonte-cap06.json';
+import { blocosCap06, unidadesCap06 } from './cap06';
+import fonteCap10 from './fonte-cap10.json';
+import { blocosCap10, unidadesCap10 } from './cap10';
+import fonteCap11 from './fonte-cap11.json';
+import { blocosCap11, unidadesCap11 } from './cap11';
 import { blocosCap03, unidadesCap03 } from './cap03';
 import { blocosCap07, unidadesCap07 } from './cap07';
 
@@ -44,9 +54,30 @@ export const cursoAhsd: Curso = {
       blocos: blocosCap03,
       unidades: unidadesCap03,
     },
-    pendente(4, 'Aspectos neuropsicológicos na avaliação da superdotação', "Terezinha Adriana D'Oliveira Custodio, Wyllyan Jukoski Camargo"),
-    pendente(5, 'Alterações sensoriais nas altas habilidades e superdotação', 'Thais Caroline Pereira'),
-    pendente(6, 'Aspectos psicológicos da superdotação', 'Andressa R. de Queiroz Zanini'),
+    {
+      numero: 4,
+      titulo: 'Aspectos neuropsicológicos na avaliação da superdotação',
+      autoria: "Terezinha Adriana D'Oliveira Custodio, Wyllyan Jukoski Camargo",
+      fonte: fonteCap04 as TextoFonte,
+      blocos: blocosCap04,
+      unidades: unidadesCap04,
+    },
+    {
+      numero: 5,
+      titulo: 'Alterações sensoriais nas altas habilidades e superdotação',
+      autoria: 'Thais Caroline Pereira',
+      fonte: fonteCap05 as TextoFonte,
+      blocos: blocosCap05,
+      unidades: unidadesCap05,
+    },
+    {
+      numero: 6,
+      titulo: 'Aspectos psicológicos da superdotação',
+      autoria: 'Andressa R. de Queiroz Zanini',
+      fonte: fonteCap06 as TextoFonte,
+      blocos: blocosCap06,
+      unidades: unidadesCap06,
+    },
     {
       numero: 7,
       titulo: 'Parentalidade, vínculo e educação emocional na superdotação',
@@ -57,7 +88,21 @@ export const cursoAhsd: Curso = {
     },
     pendente(8, 'Psicoterapias aplicadas à superdotação e altas habilidades', 'Jefferson Soares da Silva, Eva Reda Moussa Mansour'),
     pendente(9, 'Aspectos educacionais: identificação e adaptação curricular', 'Poliana Souza'),
-    pendente(10, 'Afetividade e sexualidade na superdotação: intensidade, vulnerabilidade e criação de sentido', 'Daiane Simão, Jefferson Soares da Silva'),
-    pendente(11, 'Nenhum gênio é funcional: estética e colapso no sujeito superdotado', 'Octávio Augusto Ferreira Soares'),
+    {
+      numero: 10,
+      titulo: 'Afetividade e sexualidade na superdotação: intensidade, vulnerabilidade e criação de sentido',
+      autoria: 'Daiane Simão, Jefferson Soares da Silva',
+      fonte: fonteCap10 as TextoFonte,
+      blocos: blocosCap10,
+      unidades: unidadesCap10,
+    },
+    {
+      numero: 11,
+      titulo: 'Nenhum gênio é funcional: estética e colapso no sujeito superdotado',
+      autoria: 'Octávio Augusto Ferreira Soares',
+      fonte: fonteCap11 as TextoFonte,
+      blocos: blocosCap11,
+      unidades: unidadesCap11,
+    },
   ],
 };

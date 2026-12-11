@@ -28,8 +28,10 @@
   {
    "id": "c3-p05",
    "pagina": 44,
-   "tipo": "paragrafo",
-   "texto": "[Figura 1 — diagrama dos três domínios (genética, epigenética e ambiente) e da superdotação na interseção entre eles; veja no livro, p. 44.]"
+   "tipo": "figura",
+   "texto": "",
+   "imagem": "c3-figura1.jpg",
+   "legenda": "Figura 1 – A superdotação como resultado da interação entre fatores genéticos, epigenéticos e ambientais. O diagrama ilustra a sobreposição entre três domínios fundamentais: a genética (histórico familiar, herdabilidade e variações genéticas); a epigenética (modificações químicas como metilação do DNA, das histonas e ação de microRNAs); e o ambiente (estímulo intelectual, nutrição, educação, suporte emocional e familiar). A expressão da superdotação emerge justamente na intersecção dessas três dimensões, refletindo sua natureza multifatorial e altamente individualizada."
   },
   {
    "id": "c3-p06",

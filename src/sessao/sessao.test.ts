@@ -7,6 +7,8 @@ const curso = CURSOS[0];
 const us = unidadesDoCurso(curso);
 const HOJE = '2026-12-09';
 
+const FIGURAS = new Set(Object.keys(import.meta.glob('../../public/figuras/ahsd/*.jpg')));
+
 describe('conteúdo', () => {
   it('tem ids únicos e questões válidas', () => {
     for (const c of CURSOS) {
@@ -124,7 +126,7 @@ describe('texto original', () => {
   it('toda unidade de conteúdo aponta para um trecho existente, na ordem do livro (caps. com texto)', async () => {
     const { trecho } = await import('../conteudo/leitura');
     const comTexto = curso.capitulos.filter((c) => c.fonte);
-    expect(comTexto.map((c) => c.numero)).toEqual([1, 3, 7]);
+    expect(comTexto.map((c) => c.numero)).toEqual([1, 3, 4, 5, 6, 7, 10, 11]);
     for (const cap of comTexto) {
       let anterior = 0;
       const ids = new Set(cap.fonte!.paragrafos.map((p) => p.id));
@@ -136,6 +138,9 @@ describe('texto original', () => {
         expect(ini, u.id).toBeGreaterThanOrEqual(anterior - 1);
         anterior = ini;
       }
+      // figuras e tabelas: o arquivo recortado existe
+      for (const p of cap.fonte!.paragrafos.filter((x) => x.tipo === 'figura'))
+        expect(FIGURAS.has(`../../public/figuras/ahsd/${p.imagem}`), p.id).toBe(true);
       // nenhum resto de OCR (marcas internas do processamento) no texto que vai para a tela
       for (const p of cap.fonte!.paragrafos) expect(/[⟪⟫⟦⟧€]/.test(p.texto), p.id).toBe(false);
     }

@@ -65,8 +65,12 @@ export interface ParagrafoFonte {
   id: string;
   /** Página do livro em que o parágrafo começa. */
   pagina: number;
-  tipo: 'paragrafo' | 'titulo' | 'subtitulo' | 'citacao' | 'item';
+  tipo: 'paragrafo' | 'titulo' | 'subtitulo' | 'citacao' | 'item' | 'figura';
+  /** Nas figuras e tabelas: a transcrição (pode ficar vazia). */
   texto: string;
+  /** Figura ou tabela: arquivo recortado da página digitalizada, em public/figuras/<curso>/. */
+  imagem?: string;
+  legenda?: string;
 }
 
 /** Texto original de um capítulo, parágrafo a parágrafo. */

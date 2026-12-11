@@ -1,0 +1,423 @@
+{
+ "capitulo": 5,
+ "paragrafos": [
+  {
+   "id": "c5-p01",
+   "pagina": 62,
+   "tipo": "titulo",
+   "texto": "PROCESSAMENTO SENSORIAL"
+  },
+  {
+   "id": "c5-p02",
+   "pagina": 62,
+   "tipo": "paragrafo",
+   "texto": "Nosso cérebro está a todo momento interpretando informações sensoriais, tanto de dentro como de fora do nosso corpo. Esse processo se refere ao processamento sensorial, como interpretar a imagem visual que recebemos por meio dos nossos olhos; identificar o som que chega pelos ouvidos; o toque que chega pela pele; o cheiro que vem pelo nariz; o gosto que chega pelo paladar; a vontade de fazer xixi que vem pela interocepção; a localização do corpo no espaço que chega pelo sistema vestibular; a quantidade de força a ser aplicada no lápis para escrever que vem de músculos, tendões e articulações."
+  },
+  {
+   "id": "c5-p03",
+   "pagina": 62,
+   "tipo": "paragrafo",
+   "texto": "Quando falamos de processamento sensorial, não estamos falando do órgão, como os olhos, os ouvidos ou a boca, mas nos referimos a como o cérebro está interpretando os estímulos que recebe, vindos dos diferentes sentidos."
+  },
+  {
+   "id": "c5-p04",
+   "pagina": 62,
+   "tipo": "paragrafo",
+   "texto": "Aprendemos na escola que temos cinco sentidos, mas a teoria de integração sensorial nos apresenta mais três sistemas sensoriais, conforme a Tabela 1."
+  },
+  {
+   "id": "c5-p05",
+   "pagina": 62,
+   "tipo": "paragrafo",
+   "texto": "Ocorre que nem sempre a interpretação que o cérebro faz do estímulo que recebe é assertiva, pois ele pode apresentar dificuldade para processar a informação, resultando na disfunção do processamento sensorial."
+  },
+  {
+   "id": "c5-p06",
+   "pagina": 63,
+   "tipo": "figura",
+   "texto": "Propriocepção: está relacionada a músculos, tendões e articulações. É o que nos permite identificar que a nossa mão está no fundo da bolsa, mesmo que não estejamos visualizando a nossa mão. Vestibular: localizada no ouvido interno. Temos ouvido externo, médio e interno. Neste, temos a cóclea, que funciona como “um potinho com água” que, quando mexe a cabeça, “balança a água no potinho”. É este mexer da água no potinho que gera sensações de tontura, náusea, enjoo e ânsia. Integra os dois lados do cérebro, sendo responsável pela integração bilateral, necessária para atividades como pedalar, fechar botões e usar garfo e faca para cortar a carne no prato. Interocepção: refere-se às vísceras. Sinaliza sentimentos, emoções e necessidades viscerais. Está relacionada à homeostase orgânica, emocional e sensorial. Permite-nos identificar: emoções afetivas (felicidade, frustração, tédio, distração, foco, excitação, vergonha, ciúmes, tristeza, ansiedade, culpa, calma, medo, irritação); emoções homeostáticas (excitação sexual, fome, sede, dor, esforço físico, doença, plenitude, febre, constipação, sobrecarga sensorial, necessidade de urinar e evacuar, temperatura corporal).",
+   "imagem": "c5-tabela1.jpg",
+   "legenda": "Tabela 1 – Sistemas sensoriais."
+  },
+  {
+   "id": "c5-p07",
+   "pagina": 63,
+   "tipo": "titulo",
+   "texto": "INTEGRAÇÃO SENSORIAL"
+  },
+  {
+   "id": "c5-p08",
+   "pagina": 63,
+   "tipo": "paragrafo",
+   "texto": "As alterações sensoriais ganharam visibilidade em 2013, quando foi lançada a 5ª revisão do Manual Diagnóstico e Estatístico de Transtornos Mentais, o DSM-5. Este é utilizado pelos médicos como referência para identificar diagnósticos clínicos. Previamente ao seu lançamento, houve um movimento mundial para definir o transtorno de processamento sensorial, para que este viesse como um novo diagnóstico no DSM-5, no entanto, os profissionais não conseguiram chegar em um consenso, de modo que isso não foi possível."
+  },
+  {
+   "id": "c5-p09",
+   "pagina": 63,
+   "tipo": "paragrafo",
+   "texto": "Porém, em decorrência da relativa frequência das alterações sensoriais no transtorno do espectro autista (termo que foi utilizado pela primeira vez em 1998, em um congresso da Sociedade Americana de Pediatria e apresentado no novo critério diagnóstico para autismo também nesse instrumento). A partir daí, as comunidades médica e educacional passam a olhar para as alterações sensoriais. Junto à psicologia positiva, que vem ganhando força em especial nos últimos anos como modelo de criação, elas têm auxiliado a combater o que antes era denominado “frescura” e dá lugar para existir enquanto sujeito que pode sofrer com sérios desconfortos sensoriais, como vomitar sempre que viaja, ou, ainda, recusar severamente determinados alimentos pelo incômodo com textura, cheiro, forma, cor, consistência ou temperatura."
+  },
+  {
+   "id": "c5-p10",
+   "pagina": 64,
+   "tipo": "paragrafo",
+   "texto": "Nesse momento, a terapia de integração sensorial ganha visibilidade, o que levou, inclusive, ao registro do nome Integração Sensorial de Ayres, como forma de tentar preservar os preceitos de Anna Jean Ayres. Como psicóloga escolar e terapeuta ocupacional, teve como motivação crianças com dificuldades de aprendizagem que apresentavam exames clínicos normais. No final da década de 1960, desenvolveu a teoria e a terapia de integração sensorial, que, apoiada nas teorias sobre comportamento, desenvolvimento e aprendizagem, destacou que tudo isso depende de como o nosso cérebro interpreta os estímulos sensoriais que recebe, ou seja, do processamento sensorial."
+  },
+  {
+   "id": "c5-p11",
+   "pagina": 64,
+   "tipo": "titulo",
+   "texto": "MODULAÇÃO E DISCRIMINAÇÃO SENSORIAL"
+  },
+  {
+   "id": "c5-p12",
+   "pagina": 64,
+   "tipo": "paragrafo",
+   "texto": "O termo integração sensorial foi citado pela primeira vez pelo neurofisiologista Charles Sherrington, em 1902. No entanto, foi a pesquisa de Anna Jean Ayres que associou neurofisiologia e neurobiologia ao comportamento, levando ao desenvolvimento da teoria da integração sensorial. O conceito de integração sensorial de Ayres é multidimensional, considerando as interações e a comunicação entre duas ou mais funções do sistema nervoso central, no qual a informação sensorial recebida é organizada e interpretada de modo a elaborar respostas adaptativas. Sua teoria está apoiada sobre a plasticidade, a integridade do sistema nervoso e o desenvolvimento sequencial dos processos de integração sensorial."
+  },
+  {
+   "id": "c5-p13",
+   "pagina": 64,
+   "tipo": "paragrafo",
+   "texto": "Pesquisadores definem o processamento sensorial como um processo complexo pelo qual o cérebro detecta e recebe estímulos sensoriais do ambiente e produz respostas com base nesses estímulos. Abrange padrões distintos, caracterizados por comportamentos e mecanismos fisiológicos, influenciando a forma como percebemos e reagimos aos estímulos."
+  },
+  {
+   "id": "c5-p14",
+   "pagina": 64,
+   "tipo": "paragrafo",
+   "texto": "A teoria de integração sensorial postula sobre alterações de modulação e de discriminação sensorial. A alteração de modulação consiste na habilidade para perceber e interpretar os estímulos sensoriais recebidos, de modo a ofertar uma resposta comportamental apropriada. Na alteração de modulação, há percepção"
+  },
+  {
+   "id": "c5-p15",
+   "pagina": 65,
+   "tipo": "figura",
+   "texto": "",
+   "imagem": "c5-figura1.jpg",
+   "legenda": "Figura 1 – Representação esquemática da disfunção de integração sensorial. VBIS: integração bilateral e sequenciamento vestibular. Fonte: tradução livre de Bundy & Lane, 2020."
+  },
+  {
+   "id": "c5-p16",
+   "pagina": 65,
+   "tipo": "paragrafo",
+   "texto": "alterada da duração, da intensidade e da frequência do estímulo sensorial. Diante disso, cada sistema sensorial pode apresentar:"
+  },
+  {
+   "id": "c5-p17",
+   "pagina": 65,
+   "tipo": "item",
+   "texto": "Hiper-reatividade: percepção elevada do estímulo sensorial."
+  },
+  {
+   "id": "c5-p18",
+   "pagina": 65,
+   "tipo": "item",
+   "texto": "Hiporreatividade: percepção reduzida do estímulo sensorial."
+  },
+  {
+   "id": "c5-p19",
+   "pagina": 65,
+   "tipo": "paragrafo",
+   "texto": "A alteração de discriminação sensorial representa dificuldade para interpretar as características temporais e espaciais dos estímulos sensoriais e perceber similaridades e diferenças entre os distintos estímulos sensoriais."
+  },
+  {
+   "id": "c5-p20",
+   "pagina": 65,
+   "tipo": "paragrafo",
+   "texto": "Na Figura 1, estão sinalizados à esquerda os indicadores de modulação sensorial e à direita, os indicadores de discriminação sensorial, ambos associados, à esquerda e à direita, respectivamente, a comportamentos resultantes que impactam o engajamento ocupacional."
+  },
+  {
+   "id": "c5-p21",
+   "pagina": 65,
+   "tipo": "titulo",
+   "texto": "ALTAS HABILIDADES E SUPERDOTAÇÃO"
+  },
+  {
+   "id": "c5-p22",
+   "pagina": 65,
+   "tipo": "paragrafo",
+   "texto": "Em 2009, pesquisadores identificaram que as crianças superdotadas são mais sensíveis às experiências sensoriais. Além disso, hipotetizaram que essa sensibilidade elevada colabora para suas habilidades de resolução de problemas e pode contribuir para seus desafios na interação social, sugerindo a necessidade de intervenções adicionais para apoiar todos os aspectos da participação das crianças. Esse grupo de pesquisadores convida os terapeutas ocupacionais a considerarem perspectivas ampliadas sobre o público a se beneficiar dos serviços e como podemos contribuir no contexto escolar, o qual é desafiador para eles."
+  },
+  {
+   "id": "c5-p23",
+   "pagina": 66,
+   "tipo": "paragrafo",
+   "texto": "Em 2015, Dr. Craig, neuroanatomista funcional norte-americano, que dedicou 30 anos de pesquisa a traçar o caminho dos sinais interoceptivos, tanto da pele quanto dos tecidos profundos, para o córtex insular, evidenciou que o trajeto por onde os neurônios com fibras muito pequenas enviam seus sinais até a medula espinhal para uma área específica no tálamo (tradicionalmente relacionado à “dor e temperatura”) consiste no principal caminho sensorial para o sistema nervoso autônomo, seguindo do tálamo para o córtex insular. Com seus achados, fica evidenciada a relação entre o trajeto dos estímulos interoceptivos e do sistema somatossensorial (tátil e proprioceptivo)."
+  },
+  {
+   "id": "c5-p24",
+   "pagina": 66,
+   "tipo": "paragrafo",
+   "texto": "A partir daí, a terapia de integração sensorial de todo o mundo recebe o desafio de inserir esse sistema sensorial no raciocínio clínico e na prática profissional."
+  },
+  {
+   "id": "c5-p25",
+   "pagina": 66,
+   "tipo": "paragrafo",
+   "texto": "Em 2018, no Brasil, Dra. Thais Caroline Pereira, autora deste capítulo, já atendia adultos na terapia de integração sensorial, lembrando que esta foi idealizada para crianças com dificuldades de aprendizagem, de modo que sua clínica se diferenciava do esperado por atender pessoas mais velhas."
+  },
+  {
+   "id": "c5-p26",
+   "pagina": 66,
+   "tipo": "paragrafo",
+   "texto": "Na sua prática, começou a receber adultos jovens com ideação suicida, com relatos semelhantes e que sinalizavam dificuldade para interpretar sentimentos, emoções e necessidades viscerais. Assim, foi identificada a possibilidade de intervenção pela terapia de integração sensorial, visando o processamento sensorial interoceptivo. Foram 6 anos de pesquisa e, em fevereiro de 2024, nasceu o Método Poli, que consiste na aplicação da integração sensorial à interocepção, de modo a trabalhar os oito sistemas sensoriais de maneira integrada, ampliando e atualizando a teoria e a terapia de integração sensorial."
+  },
+  {
+   "id": "c5-p27",
+   "pagina": 66,
+   "tipo": "paragrafo",
+   "texto": "Nessa prática com base em evidências, amplia-se drasticamente o público a ser beneficiado por essa terapia e passa a ser possível atender a todas as demandas de base sensorial - alterações de modulação e de discriminação sensorial, práxis, funções executivas, habilidades sociais e de saúde mental - das pessoas com altas habilidades/superdotação pela terapia de integração sensorial. Assim, esse público, que até então encontrava entraves na sua evolução, passa a ser beneficiado em todas as suas áreas de ocupação, atendendo ao proposto por Gere, Capps, Mitchell e Grubbs em 2009."
+  },
+  {
+   "id": "c5-p28",
+   "pagina": 66,
+   "tipo": "paragrafo",
+   "texto": "A interocepção, reconhecida pela neurociência moderna como o principal sentido, é a verdadeira “lupa” do processamento sensorial. A ínsula, centro nervoso da interocepção, é quem primeiro recebe os estímulos sensoriais de todo o corpo. Ela é uma parte primitiva do cérebro, que está relacionada ao modo “luta ou fuga”. Assim, a Ínsula (interocepção) recebe os estímulos (internos e externos do corpo) e rastreia o perigo. Havendo possibilidade deste, os sinais de alerta são enviados para todo o corpo."
+  },
+  {
+   "id": "c5-p29",
+   "pagina": 67,
+   "tipo": "paragrafo",
+   "texto": "Nas altas habilidades e superdotação (AHSD), há sensibilidade elevada, tanto na percepção sensorial como emocional e orgânica - no que concerne ao intestino, em especial. Assim, evidencio que o principal sistema sensorial acometido nesse público é o interoceptivo, lembrando que ele sinaliza sentimentos, emoções e necessidades viscerais: além disso, essa sensibilidade elevada leva à presença da hipervigilância, em que o primeiro sistema sensorial a elevar a modulação é o tátil, o qual faz a comunicação entre os meios externo e interno, e que, portanto, é o primeiro a identificar o perigo, depois do rastreamento da Ínsula."
+  },
+  {
+   "id": "c5-p30",
+   "pagina": 67,
+   "tipo": "paragrafo",
+   "texto": "É sabido que a interocepção influencia a modulação dos sistemas sensoriais. A partir disso, com base na prática com base em evidências, descrevo como se dá a interação entre os oito sentidos, conforme apresentado na Figura 2:"
+  },
+  {
+   "id": "c5-p31",
+   "pagina": 67,
+   "tipo": "figura",
+   "texto": "",
+   "imagem": "c5-figura2.jpg",
+   "legenda": "Figura 2 – Sistemas básicos, de posição e de movimento."
+  },
+  {
+   "id": "c5-p32",
+   "pagina": 68,
+   "tipo": "item",
+   "texto": "A interocepção recebe os estímulos sensoriais e verifica se há possibilidade de perigo."
+  },
+  {
+   "id": "c5-p33",
+   "pagina": 68,
+   "tipo": "item",
+   "texto": "Havendo essa possibilidade, a interocepção avisa os sistemas sensoriais básicos, que sinalizam perigo – tato, olfato, paladar, audição e visão – e que eles precisam ficar em alerta, porque há perigo iminente. Assim, sobe a modulação desses sistemas, que, então, se apresentam hiper-reativos."
+  },
+  {
+   "id": "c5-p34",
+   "pagina": 68,
+   "tipo": "item",
+   "texto": "Do outro lado, a interocepção avisa o sistema vestibular (que dá noção do corpo no espaço) para olhar em volta e identificar se dá para fugir ou se precisa “desligar o corpo”, baixando o metabolismo, a respiração e os batimentos cardíacos para que o predador não se aproxime, pensando que a carne está podre (lembre-se de que é um comportamento primitivo)."
+  },
+  {
+   "id": "c5-p35",
+   "pagina": 68,
+   "tipo": "item",
+   "texto": "O sistema vestibular segue em constante comunicação com a interocepção. Ele irá determinar se é possível ou não fugir. Em caso de ser possível, ele avisa a interocepção para liberar os hormônios que irão contribuir para disparar e correr mediante o perigo; do contrário, não sendo possível fugir, ele avisa a interocepção para liberar hormônios que irão “desligar o corpo”."
+  },
+  {
+   "id": "c5-p36",
+   "pagina": 68,
+   "tipo": "item",
+   "texto": "Na sequência, o sistema vestibular avisa a propriocepção sobre a conduta a ser adotada, se “desligar o corpo” ou se disparar e correr."
+  },
+  {
+   "id": "c5-p37",
+   "pagina": 68,
+   "tipo": "item",
+   "texto": "A propriocepção seguirá o que foi comandado pelo sistema vestibular, com quem tem íntima relação."
+  },
+  {
+   "id": "c5-p38",
+   "pagina": 68,
+   "tipo": "paragrafo",
+   "texto": "Por conta da hipervigilância, é comum estar sempre esperando pelo perigo, pela ameaça, de modo que também costumam estar presentes a negatividade e o pessimismo. Vamos lembrar que o primeiro sistema a reagir é o tátil e a pele é o maior órgão do corpo humano; assim, a probabilidade de ter contato com um estímulo sensorial aversivo é significativamente alta, de modo que isso também corrobora para que esse sujeito seja negativo, pessimista e que esteja sempre esperando pelo pior."
+  },
+  {
+   "id": "c5-p39",
+   "pagina": 68,
+   "tipo": "titulo",
+   "texto": "INTEGRAÇÃO SENSORIAL E ALTAS HABILIDADES E SUPERDOTAÇÃO"
+  },
+  {
+   "id": "c5-p40",
+   "pagina": 68,
+   "tipo": "paragrafo",
+   "texto": "Conforme supracitado, em 2013 as alterações sensoriais se tornaram critério diagnóstico para o autismo. Com isso, as comunidades médica e escolar passaram a compreender melhor sobre as dificuldades sensoriais e a terapia de integração sensorial ganhou visibilidade. No entanto, as alterações sensoriais não são exclusivas ao transtorno do espectro autista (TEA), o que implica certas dificuldades para as comunidades médica e educacional, bem como para a população neurodivergente, como falta de compreensão acerca de quadros que não sejam TEA e transtorno de déficit de atenção com hiperatividade (TDAH), sobre o qual as atenções se concentraram antes de o autismo ganhar visibilidade a partir do DSM-5, impactando em diagnósticos equivocados, subidentificação de AHSD, despreparo das escolas para oferecer incremento de currículo - de modo que muitos adultos têm dificuldade para terminar a faculdade - e significativa dificuldade de acesso a terapias assertivas, além de questões administrativas e legais, como reembolso do plano de saúde, por não ser diagnóstico."
+  },
+  {
+   "id": "c5-p41",
+   "pagina": 69,
+   "tipo": "paragrafo",
+   "texto": "Na ampliação de mercado em relação à terapia de integração sensorial, muitas clínicas surgiram, muitas vezes sem a devida qualificação, para atender a demanda do autismo, de modo que há aquelas que atendem exclusivamente crianças com autismo. Diante disso, as pessoas com AHSD têm dificuldade para encontrar terapeutas ocupacionais que atendam esse público. Quando encontram, há limitações na evolução por não saberem tratar a interocepção, e vale mencionar que muitos adultos estão descobrindo tardiamente que têm AHSD, esbarrando-se em mais uma dificuldade, que é encontrar terapeutas ocupacionais que atendam adultos na integração sensorial."
+  },
+  {
+   "id": "c5-p42",
+   "pagina": 69,
+   "tipo": "titulo",
+   "texto": "MÉTODO POLI"
+  },
+  {
+   "id": "c5-p43",
+   "pagina": 69,
+   "tipo": "paragrafo",
+   "texto": "O Método Poli tem esse nome porque Poli é o sobrenome da minha família materna, sendo uma forma de homenagear os meus antepassados, mas também porque tem fortes semelhanças com a Teoria Polivagal, que eu não conhecia, mas que me fez perceber que havia outro pesquisador com raciocínio semelhante. Ou seja, “eu não estava ficando doida”, porque esta era a minha sensação, diante de tanto conhecimento sobre um assunto tão desconhecido. Aliás, esqueci de mencionar que me incluo na população com AHSD."
+  },
+  {
+   "id": "c5-p44",
+   "pagina": 69,
+   "tipo": "paragrafo",
+   "texto": "Nosso corpo está em constante busca pela homeostase. Para isso, lançamos mão, por exemplo, de balançar as pernas para não sair correndo de uma aula ou reunião longa, ou comer quando estamos com fome. O sistema sensorial interoceptivo é quem sinaliza todas as necessidades internas do nosso corpo para manter esse equilíbrio, como a sensação de dificuldade para manter a atenção que nos faz balançar as pernas, ou a sensação de fome para que possamos ir em busca de algo para comer. Esse método postula sobre a necessidade de manter a homeostase de forma ampliada. Entendo que, para isso, devemos considerar as necessidades orgânicas, sensoriais e viscerais, compreendendo a relação entre essas funções e as influências de uma sobre a outra, conforme apresentado na Figura 3."
+  },
+  {
+   "id": "c5-p45",
+   "pagina": 69,
+   "tipo": "paragrafo",
+   "texto": "Em relação à AHSD, frente ao excesso de sensibilidade, você pode imaginar a dificuldade para equilibrar tudo isso. Por causa da hipervigilância, está presente a rigidez cognitiva, que por si só leva a sérios prejuízos orgânicos, sensoriais e emocionais. Ela ocorre como defesa para se preservar em relação a estímulos desconfortáveis, bem como para garantir seu desempenho ocupacional."
+  },
+  {
+   "id": "c5-p46",
+   "pagina": 70,
+   "tipo": "figura",
+   "texto": "",
+   "imagem": "c5-figura3.jpg",
+   "legenda": "Figura 3 – Representação da homeostase promovida pelo Método Poli."
+  },
+  {
+   "id": "c5-p47",
+   "pagina": 70,
+   "tipo": "paragrafo",
+   "texto": "Costuma-se trabalhar a rigidez cognitiva “de fora para dentro”, modificando, por exemplo, móveis, louças, acreditando ser suficiente para promover flexibilidade cognitiva. Afirmo que pouco se compreende acerca das influências da rigidez cognitiva sobre a mente, o corpo e a saúde orgânica."
+  },
+  {
+   "id": "c5-p48",
+   "pagina": 70,
+   "tipo": "paragrafo",
+   "texto": "O Método Poli promove mudanças estruturais e organizacionais no cérebro, com estímulos “de dentro para fora”, como pela ação cerebelar. Com maior quantidade de neurônios que o córtex cerebral, quando estamos em movimento, ele mapeia o ambiente para avisar a propriocepção (músculos, tendões e articulações) sobre a direção e a distância do alvo, para, por exemplo, atirar uma bola ao cesto. Esse mapeamento, momento a momento, promove flexibilidade cognitiva – apenas uma das ações preconizadas para esse fim."
+  },
+  {
+   "id": "c5-p49",
+   "pagina": 70,
+   "tipo": "paragrafo",
+   "texto": "Promovendo flexibilidade cognitiva, estamos contribuindo para algo que sempre foi desafiador na integração sensorial: baixar a hipervigilância."
+  },
+  {
+   "id": "c5-p50",
+   "pagina": 70,
+   "tipo": "paragrafo",
+   "texto": "Vamos lembrar que o sistema tátil liga o meio externo ao interno, e é o primeiro sistema a elevar a modulação sensorial para identificar o perigo e nos proteger, e isso ocorre porque o cérebro está agindo no modo “luta ou fuga”. Portanto, apresenta-se o desafio de ajudar o cérebro a entender que o sujeito está seguro, que pode baixar o medo, o estado de vigília e a modulação dos sistemas que sinalizam perigo. Diante disso, oferecer uma escuta qualificada, com acolhimento e ausência de julgamento, favorece o vínculo e transmite sensação de segurança, o que acalma o sistema nervoso, favorecendo o controle da hipervigilância. Além disso, o sistema sensorial tátil está relacionado com ligação e apego, de modo que oferecer borda corporal, com cobertor ponderado (pesado), cantinhos e abraços com consentimento prévio, também oferece esse benefício."
+  },
+  {
+   "id": "c5-p51",
+   "pagina": 71,
+   "tipo": "titulo",
+   "texto": "IDEAÇÃO, FUNÇÕES EXECUTIVAS E HABILIDADES SOCIAIS"
+  },
+  {
+   "id": "c5-p52",
+   "pagina": 71,
+   "tipo": "paragrafo",
+   "texto": "A interocepção é o sistema sensorial que viabiliza a ideação e que é base para as funções executivas e para as habilidades sociais."
+  },
+  {
+   "id": "c5-p53",
+   "pagina": 71,
+   "tipo": "paragrafo",
+   "texto": "A ideação sempre foi um desafio para a terapia de integração sensorial. Segundo a prática com base em evidências, afirmo que essa habilidade só é possível a partir da percepção das necessidades viscerais. Quando o bebê está com fome (identifica a necessidade visceral), ele chora para chamar a mãe (tem ideação - ideia do que fazer para sanar sua necessidade e manter a homeostase, além de iniciativa e resolução da situação-problema). Quando a ideação surge, vem como habilidade de práxis e de funções executivas. A partir da ideação, as funções se distinguem entre planejamento motor e execução (práxis) e atenção focada, memória operacional e flexibilidade cognitiva (funções executivas nucleares)."
+  },
+  {
+   "id": "c5-p54",
+   "pagina": 71,
+   "tipo": "paragrafo",
+   "texto": "Na AHSD está presente a disfunção executiva, o que também é influenciado pela sensibilidade elevada, que dificulta a atenção focada, a atenção compartilhada, a memória operacional, o controle inibitório e a resolução de problemas. Além disso, na AHSD existe a necessidade de estar em constante desafio. Isso faz com que, muitas vezes, o sujeito busque resolver situações simples pelos caminhos mais complexos, influenciado pela dificuldade de ideação e de resolução de problemas, que podem estar presentes."
+  },
+  {
+   "id": "c5-p55",
+   "pagina": 71,
+   "tipo": "paragrafo",
+   "texto": "Já em relação às habilidades sociais, a pessoa com AHSD tem dificuldade para encontrar pessoas que tenham os mesmos interesses, que gostem de conversar sobre os mesmos assuntos. Para esse público, os assuntos precisam ser interessantes e agregar conhecimento, o que restringe o interesse para interagir com seus pares, havendo interesse por pessoas mais velhas. Associado a isso, pode estar presente a alexitimia, que consiste na dificuldade para identificar o que sente e expressar sentimentos, de modo que há o que denomino ferramentas sensoriais, que servem de base para viabilizar aspectos relevantes para a participação social, como empatia, vínculo e sintonia."
+  },
+  {
+   "id": "c5-p56",
+   "pagina": 71,
+   "tipo": "paragrafo",
+   "texto": "Na evolução interoceptiva promovida pelo Método Poli, tem-se três etapas (Figura 4):"
+  },
+  {
+   "id": "c5-p57",
+   "pagina": 71,
+   "tipo": "paragrafo",
+   "texto": "[Nota de rodapé do livro: práxis é a dificuldade de conceituação ou ideação, planejamento motor e execução.]"
+  },
+  {
+   "id": "c5-p58",
+   "pagina": 72,
+   "tipo": "figura",
+   "texto": "",
+   "imagem": "c5-figura4.jpg",
+   "legenda": "Figura 4 – Evolução interoceptiva promovida pelo Método Poli."
+  },
+  {
+   "id": "c5-p59",
+   "pagina": 72,
+   "tipo": "item",
+   "texto": "Atenção sobre si: percepção das necessidades viscerais, atenção focada (controle inibitório), memória operacional, início da flexibilidade cognitiva."
+  },
+  {
+   "id": "c5-p60",
+   "pagina": 72,
+   "tipo": "item",
+   "texto": "Atenção sobre o ambiente: início da atenção compartilhada, flexibilidade cognitiva, maior controle inibitório."
+  },
+  {
+   "id": "c5-p61",
+   "pagina": 72,
+   "tipo": "item",
+   "texto": "Atenção sobre o outro que está no ambiente: aprimoramento da flexibilidade cognitiva, aprimoramento do controle inibitório, aprimoramento da atenção compartilhada, tomada de perspectiva, raciocínio lógico-analítico e resolução de problemas."
+  },
+  {
+   "id": "c5-p62",
+   "pagina": 72,
+   "tipo": "paragrafo",
+   "texto": "Assim, o Método Poli viabiliza acessar o paciente com AHSD nas demais terapias, favorecendo seu tratamento e potencializando seu desempenho ocupacional, devendo ser priorizado enquanto modalidade terapêutica nesses casos, para, por exemplo, o paciente poder relatar o que sente (por conseguir, então, sentir graças à intervenção pelo Método Poli)."
+  },
+  {
+   "id": "c5-p63",
+   "pagina": 72,
+   "tipo": "paragrafo",
+   "texto": "As AHSD costumam coocorrer com quadros de saúde mental, favorecidos pela sensibilidade elevada, dificuldade de encontrar seus pares, por se sentir “um peixe fora d’água”, fatores que geram ansiedade e levam à depressão. Viabilizar o controle da hipervigilância, favorecendo a atenção focada (controle inibitório), a flexibilidade cognitiva, a resolução de problemas e, principalmente, tornar assertiva a tomada de perspectiva, beneficia a saúde mental, de modo a assegurar a homeostase."
+  },
+  {
+   "id": "c5-p64",
+   "pagina": 73,
+   "tipo": "titulo",
+   "texto": "CONSIDERAÇÕES FINAIS"
+  },
+  {
+   "id": "c5-p65",
+   "pagina": 73,
+   "tipo": "paragrafo",
+   "texto": "O DSM tem sido determinante na atenção à saúde e à educação. Na década de 1990, vivemos as atenções voltadas ao TDAH, em 2013, ao autismo e, na minha concepção, em breve será a AHSD. Todos eles têm em comum a presença de dificuldades associadas à ausência de caracteres físicos, além do fato de que este último carrega consigo estigmas que atrapalham evidenciar suas dificuldades sensoriais, de aprendizagem, de desenvolvimento, de interação social e de saúde mental, somado ao fato de que não está presente no DSM ou qualquer outro instrumento, de modo que não é um diagnóstico."
+  },
+  {
+   "id": "c5-p66",
+   "pagina": 73,
+   "tipo": "paragrafo",
+   "texto": "Partindo do fato de que primeiro é necessário ter caráter diagnóstico, para que, então, a comunidade médica desperte o interesse para conhecer sobre o assunto e, depois disso, a comunidade escolar se atualize para receber esse aluno laudado, podemos observar uma caminhada histórica a ser traçada, até que a pessoa com AHSD tenha visibilidade, não seja subjulgada, tenha acesso às terapias necessárias e possa receber o devido apoio para viabilizar o seu potencial."
+  },
+  {
+   "id": "c5-p67",
+   "pagina": 73,
+   "tipo": "paragrafo",
+   "texto": "Independentemente disso tudo, o fato é que hoje esse público tem uma modalidade de terapia assertiva, que contempla todas as suas necessidades de base sensorial – alterações sensoriais, funções executivas, habilidades sociais, saúde mental –, que é o Método Poli, realizado por terapeutas ocupacionais certificados e, assim, devidamente especializados. Diante disso, até que as atenções estejam voltadas à AHSD, esse público pode contar com o principal tratamento do qual necessitam – o Método Poli."
+  },
+  {
+   "id": "c5-p68",
+   "pagina": 73,
+   "tipo": "paragrafo",
+   "texto": "[Nota de rodapé do livro: tomada de perspectiva consiste em como interpretamos tudo o que se passa dentro de nós e à nossa volta, o que tem relação direta com o peso que atribuímos às coisas. É diretamente proporcional à rigidez cognitiva: quanto mais rígido, maior o peso atribuído, favorecendo, por exemplo, a ocorrência de pensamentos intrusivos e sentimentos negativos, que alimentam negativamente nossas células e resultam na postura corporal rígida. Conforme há habilidade para flexibilizar cognitivamente, pensamentos, sentimentos e postura corporal se revelam mais leves e flexíveis.]"
+  }
+ ]
+}

@@ -189,3 +189,10 @@ section { margin-top: 26px; }
 .leitura-externa .ref { font-size: 0.8rem; color: var(--tinta-suave); margin: 0 0 10px; }
 .leitura-externa .onde { display: flex; flex-direction: column; gap: 2px; background: var(--cartao); border-left: 4px solid var(--ouro); border-radius: 8px; padding: 10px 12px; }
 .botao-link { text-align: center; text-decoration: none; }
+
+/* Figuras e tabelas recortadas do livro, dentro do texto original */
+.original .figura { margin: 18px 0; }
+.original .figura img { width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--linha); background: #fff; }
+.original .figura figcaption { font-size: 0.85rem; color: var(--tinta-suave); margin-top: 6px; line-height: 1.4; }
+.original .figura details { margin-top: 6px; font-size: 0.9rem; }
+.original .figura summary { cursor: pointer; color: var(--tinta); font-weight: 600; }
