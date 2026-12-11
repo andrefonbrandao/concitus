@@ -1,5 +1,5 @@
-import { pessoaAtual } from '../sessao/sincronia';
 // Lista das anotações do curso: filtrar, editar, marcar como resolvida, apagar e exportar em PDF.
+import { pessoaAtual } from '../sessao/sincronia';
 import { useState } from 'react';
 import type { Curso } from '../conteudo/tipos';
 import type { Anotacao, ProgressoCurso } from '../sessao/progresso';

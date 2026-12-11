@@ -1,5 +1,5 @@
-import { pessoaAtual } from '../sessao/sincronia';
 // Tela do curso: escolher o tempo de hoje, ver o progresso e o mapa das unidades.
+import { pessoaAtual } from '../sessao/sincronia';
 import { useMemo, useState } from 'react';
 import { MarcaLocal } from '../anotacoes/contexto';
 import type { Curso, Unidade } from '../conteudo/tipos';
