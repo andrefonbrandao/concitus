@@ -179,9 +179,22 @@ describe('anotações', () => {
     ];
     const gs = agrupar(curso, ns);
     expect(gs.map((g) => g.unidade?.id ?? 'geral')).toEqual(['c1-u02', 'c1-u08', 'geral']);
-    const doc = gerarPdf(curso, ns, true);
+    const doc = gerarPdf(curso, ns, 'aberta');
     expect(doc.getNumberOfPages()).toBeGreaterThanOrEqual(1);
     expect(doc.output('arraybuffer').byteLength).toBeGreaterThan(1000);
+  });
+  it('três estados: em aberto, resolvida e registro permanente; só as abertas vão para o Claude', async () => {
+    const { estadoDa } = await import('./progresso');
+    const { textoParaClaude } = await import('../anotacoes/texto');
+    const aberta = nota('a', '1', 'dúvida aberta', { unidadeId: 'c1-u02' });
+    const resolvida = nota('b', '1', 'já resolvi', { unidadeId: 'c1-u02', resolvida: true });
+    const registro = nota('c', '1', 'minha conclusão', { unidadeId: 'c1-u08', registro: '2026-12-11T12:00:00Z' });
+    expect([aberta, resolvida, registro].map(estadoDa)).toEqual(['aberta', 'resolvida', 'registro']);
+    const abertas = [aberta, resolvida, registro].filter((x) => estadoDa(x) === 'aberta');
+    const t = textoParaClaude(curso, abertas);
+    expect(t).toContain('dúvida aberta');
+    expect(t).not.toContain('minha conclusão');
+    expect(t).toContain(curso.capitulos[0].unidades.find((u) => u.id === 'c1-u02')!.titulo);
   });
 });
 

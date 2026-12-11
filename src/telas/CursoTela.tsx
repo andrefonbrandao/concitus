@@ -1,5 +1,5 @@
 // Tela do curso: escolher o tempo de hoje, ver o progresso e o mapa das unidades.
-import { pessoaAtual } from '../sessao/sincronia';
+import { BotaoDiscutir } from '../anotacoes/BotaoDiscutir';
 import { useMemo, useState } from 'react';
 import { MarcaLocal } from '../anotacoes/contexto';
 import type { Curso, Unidade } from '../conteudo/tipos';
@@ -24,7 +24,6 @@ export function CursoTela({
   onAnotacoes: () => void;
   mostrarVoltar: boolean;
 }) {
-  const projeto = curso.projetoClaude?.[pessoaAtual()];
   const unidades = useMemo(() => unidadesDoCurso(curso), [curso]);
   const hoje = hojeLocal();
   const [minutos, setMinutos] = useState<number | null>(null);
@@ -40,7 +39,7 @@ export function CursoTela({
   const semana = prog.sessoes.filter((s) => s.inicio >= new Date(Date.now() - 7 * 864e5).toISOString());
   const minutosSemana = semana.reduce((t, s) => t + s.minutos, 0);
   const anotacoes = Object.values(prog.anotacoes ?? {}).filter((a) => !a.apagada);
-  const abertas = anotacoes.filter((a) => !a.resolvida).length;
+  const abertas = anotacoes.filter((a) => !a.resolvida && !a.registro).length;
 
   const avulsa = (u: Unidade) => onComecar({ itens: [{ tipo: 'unidade', unidade: u }], estimativa: u.minutos, cursoConcluido: false }, u.minutos);
 
@@ -78,15 +77,10 @@ export function CursoTela({
       <button className="linha-anotacoes" onClick={onAnotacoes}>
         <span>✎ Anotações</span>
         <span className="min">
-          {anotacoes.length === 0 ? 'nenhuma ainda' : `${abertas} em aberto · ${anotacoes.length} no total`}
+          {anotacoes.length === 0 ? 'nenhuma ainda' : `${abertas} em aberto · ${anotacoes.filter((a) => a.registro).length} no registro`}
         </span>
       </button>
-      {projeto && (
-        <a className="linha-anotacoes link-projeto" href={projeto} target="_blank" rel="noreferrer">
-          <span>💬 Discutir no Claude</span>
-          <span className="min">abre o projeto do livro</span>
-        </a>
-      )}
+      <BotaoDiscutir curso={curso} prog={prog} className="linha-anotacoes link-projeto" />
 
       <section className="tempo">
         <h2>Quanto tempo você tem agora?</h2>

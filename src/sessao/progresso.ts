@@ -22,6 +22,8 @@ export interface RegistroSessao {
 }
 
 export type TipoAnotacao = 'duvida' | 'consideracao' | 'ponderacao';
+export type EstadoAnotacao = 'aberta' | 'resolvida' | 'registro';
+export const estadoDa = (a: Anotacao): EstadoAnotacao => (a.registro ? 'registro' : a.resolvida ? 'resolvida' : 'aberta');
 export type EtapaAnotacao = 'licao' | 'livro' | 'questao' | 'revisao' | 'reflexao' | 'geral';
 
 /** Anotação livre do estudante, ligada (ou não) a uma unidade e à etapa em que foi feita. */
@@ -37,6 +39,8 @@ export interface Anotacao {
   /** Última alteração (ISO). Decide qual versão vale ao juntar aparelhos. */
   editada: string;
   resolvida?: boolean;
+  /** Entrou no registro permanente (ISO): conclusão ou ponderação consolidada; não está aberta nem simplesmente resolvida. */
+  registro?: string;
   /** Apagada (fica marcada para que a exclusão chegue aos outros aparelhos). */
   apagada?: boolean;
 }

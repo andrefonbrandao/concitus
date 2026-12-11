@@ -1,8 +1,8 @@
-// Lista das anotações do curso: filtrar, editar, marcar como resolvida, apagar e exportar em PDF.
-import { pessoaAtual } from '../sessao/sincronia';
+// Lista das anotações do curso: filtrar, editar, resolver, levar ao registro permanente, apagar, discutir no Claude e exportar em PDF.
 import { useState } from 'react';
 import type { Curso } from '../conteudo/tipos';
-import type { Anotacao, ProgressoCurso } from '../sessao/progresso';
+import { estadoDa, type Anotacao, type EstadoAnotacao, type ProgressoCurso } from '../sessao/progresso';
+import { BotaoDiscutir } from './BotaoDiscutir';
 import { ROTULO_ETAPA, ROTULO_TIPO } from './contexto';
 import { FolhaAnotacao } from './FolhaAnotacao';
 import { agrupar } from './agrupar';
@@ -20,12 +20,12 @@ export function AnotacoesTela({
   onAlterar: (a: Anotacao) => void;
   onVoltar: () => void;
 }) {
-  const projeto = curso.projetoClaude?.[pessoaAtual()];
-  const [soAbertas, setSoAbertas] = useState(true);
+  const [filtro, setFiltro] = useState<EstadoAnotacao | 'todas'>('aberta');
   const [editando, setEditando] = useState<Anotacao | null>(null);
   const [gerando, setGerando] = useState(false);
   const todas = Object.values(prog.anotacoes ?? {}).filter((a) => !a.apagada);
-  const visiveis = soAbertas ? todas.filter((a) => !a.resolvida) : todas;
+  const conta = (e: EstadoAnotacao) => todas.filter((a) => estadoDa(a) === e).length;
+  const visiveis = filtro === 'todas' ? todas : todas.filter((a) => estadoDa(a) === filtro);
   const grupos = agrupar(curso, visiveis);
 
   const exportar = async () => {
@@ -33,7 +33,7 @@ export function AnotacoesTela({
     try {
       // O gerador de PDF só é carregado quando você pede o PDF (deixa o app leve).
       const { entregarPdf, gerarPdf } = await import('./pdf');
-      const doc = gerarPdf(curso, visiveis, soAbertas);
+      const doc = gerarPdf(curso, visiveis, filtro);
       const dia = new Date().toISOString().slice(0, 10);
       await entregarPdf(doc, `Anotacoes ${curso.id} ${dia}.pdf`);
     } finally {
@@ -50,47 +50,67 @@ export function AnotacoesTela({
       <h1>Anotações</h1>
       <p className="subtitulo">{curso.titulo}</p>
 
+      <BotaoDiscutir curso={curso} prog={prog} className="linha-anotacoes link-projeto" />
+      <p className="nota">Copia as anotações em aberto, organizadas por unidade, e abre o projeto: comece uma conversa nova e cole.</p>
+
       <div className="fichas">
-        <button className={`ficha ${soAbertas ? 'escolhida' : ''}`} onClick={() => setSoAbertas(true)}>
-          Em aberto ({todas.filter((a) => !a.resolvida).length})
-        </button>
-        <button className={`ficha ${!soAbertas ? 'escolhida' : ''}`} onClick={() => setSoAbertas(false)}>
-          Todas ({todas.length})
-        </button>
+        {(
+          [
+            ['aberta', 'Em aberto'],
+            ['registro', 'Registro'],
+            ['resolvida', 'Resolvidas'],
+            ['todas', 'Todas'],
+          ] as const
+        ).map(([f, nome]) => (
+          <button key={f} className={`ficha ${filtro === f ? 'escolhida' : ''}`} onClick={() => setFiltro(f)}>
+            {nome} ({f === 'todas' ? todas.length : conta(f)})
+          </button>
+        ))}
       </div>
-
-      <button className="primario" disabled={!visiveis.length || gerando} onClick={exportar}>
-        {gerando ? 'Gerando PDF…' : `Exportar PDF (${visiveis.length})`}
-      </button>
-      {projeto && (
-        <a className="botao secundario" href={projeto} target="_blank" rel="noreferrer">
-          💬 Discutir no Claude
-        </a>
+      {filtro === 'registro' && (
+        <p className="nota">Registro permanente: suas conclusões e ponderações consolidadas. Não contam como "em aberto" nem vão para o Claude.</p>
       )}
-      <p className="nota">
-        O PDF sai organizado por unidade, na ordem do curso.
-        {projeto ? ' Exporte, toque em “Discutir no Claude”, comece uma conversa nova no projeto e anexe o PDF.' : ' No celular, abre o menu de compartilhar: dá para mandar direto ao Claude.'}
-      </p>
 
-      {grupos.length === 0 && <p className="nota">Nenhuma anotação {soAbertas ? 'em aberto' : 'ainda'}. Use o botão ✎ Anotar, em qualquer tela.</p>}
+      <button className="secundario" disabled={!visiveis.length || gerando} onClick={exportar}>
+        {gerando ? 'Gerando PDF…' : `Exportar PDF para mim (${visiveis.length})`}
+      </button>
+
+      {grupos.length === 0 && (
+        <p className="nota">
+          {filtro === 'registro' ? 'Nada no registro ainda. Em qualquer anotação, toque em “Levar ao registro”.' : 'Nenhuma anotação aqui. Use o botão ✎ Anotar, em qualquer tela.'}
+        </p>
+      )}
 
       {grupos.map((g) => (
         <section key={g.unidade?.id ?? 'geral'} className="grupo-anotacoes">
           <div className="rotulo">{g.rotulo}</div>
           {g.unidade && <h3>{g.unidade.titulo}</h3>}
           {g.itens.map((a) => (
-            <div key={a.id} className={`anotacao ${a.tipo} ${a.resolvida ? 'resolvida' : ''}`}>
+            <div key={a.id} className={`anotacao ${a.tipo} ${estadoDa(a)}`}>
               <div className="anotacao-cab">
                 <span className={`selo ${a.tipo}`}>{ROTULO_TIPO[a.tipo]}</span>
                 <span className="min">
+                  {estadoDa(a) === 'registro' && '★ registro · '}
                   {ROTULO_ETAPA[a.etapa]} · {dataCurta(a.criada)}
                 </span>
               </div>
               <p>{a.texto}</p>
               <div className="anotacao-acoes">
-                <button className="discreto" onClick={() => mudar(a, { resolvida: !a.resolvida })}>
-                  {a.resolvida ? 'Reabrir' : 'Marcar resolvida'}
-                </button>
+                {estadoDa(a) === 'aberta' && (
+                  <button className="discreto" onClick={() => mudar(a, { resolvida: true })}>
+                    Marcar resolvida
+                  </button>
+                )}
+                {estadoDa(a) !== 'aberta' && (
+                  <button className="discreto" onClick={() => mudar(a, { resolvida: false, registro: undefined })}>
+                    Reabrir
+                  </button>
+                )}
+                {estadoDa(a) !== 'registro' && (
+                  <button className="discreto" onClick={() => mudar(a, { resolvida: false, registro: new Date().toISOString() })}>
+                    Levar ao registro
+                  </button>
+                )}
                 <button className="discreto" onClick={() => setEditando(a)}>
                   Editar
                 </button>

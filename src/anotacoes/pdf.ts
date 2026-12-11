@@ -2,13 +2,13 @@
 import { jsPDF } from 'jspdf';
 import type { Curso } from '../conteudo/tipos';
 import { agrupar } from './agrupar';
-import type { Anotacao } from '../sessao/progresso';
+import { estadoDa, type Anotacao, type EstadoAnotacao } from '../sessao/progresso';
 import { ROTULO_ETAPA, ROTULO_TIPO } from './contexto';
 
 const dataHora = (iso: string) =>
   new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 
-export function gerarPdf(curso: Curso, anotacoes: Anotacao[], soAbertas: boolean): jsPDF {
+export function gerarPdf(curso: Curso, anotacoes: Anotacao[], filtro: EstadoAnotacao | 'todas'): jsPDF {
   const doc = new jsPDF({ unit: 'mm', format: 'a4' });
   const M = 18;
   const L = 210 - 2 * M;
@@ -42,7 +42,7 @@ export function gerarPdf(curso: Curso, anotacoes: Anotacao[], soAbertas: boolean
   y += 1;
   const total = anotacoes.length;
   escrever(
-    `${total} ${total === 1 ? 'anotação' : 'anotações'}${soAbertas ? ' em aberto' : ''} · gerado em ${dataHora(new Date().toISOString())}${curso.fonte ? ` · Fonte: ${curso.fonte}` : ''}`,
+    `${total} ${total === 1 ? 'anotação' : 'anotações'}${filtro === 'aberta' ? ' em aberto' : filtro === 'registro' ? ' do registro permanente' : filtro === 'resolvida' ? ' resolvidas' : ''} · gerado em ${dataHora(new Date().toISOString())}${curso.fonte ? ` · Fonte: ${curso.fonte}` : ''}`,
     9,
     'normal',
     110,
@@ -63,7 +63,7 @@ export function gerarPdf(curso: Curso, anotacoes: Anotacao[], soAbertas: boolean
     y += 2.5;
     for (const a of g.itens) {
       espaco(16);
-      const cab = `${ROTULO_TIPO[a.tipo]} · ${ROTULO_ETAPA[a.etapa]} · ${dataHora(a.criada)}${a.resolvida ? ' · resolvida' : ''}`;
+      const cab = `${ROTULO_TIPO[a.tipo]} · ${ROTULO_ETAPA[a.etapa]} · ${dataHora(a.criada)}${estadoDa(a) === 'resolvida' ? ' · resolvida' : estadoDa(a) === 'registro' ? ' · registro' : ''}`;
       escrever(cab, 8.5, 'bold', a.tipo === 'duvida' ? 150 : 90, 3);
       const q = questao(a.questaoId);
       if (q) escrever(`Questão: ${q.enunciado}`, 8.5, 'italic', 110, 3);

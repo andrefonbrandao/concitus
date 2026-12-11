@@ -199,3 +199,9 @@ section { margin-top: 26px; }
 /* Links que abrem o projeto do curso no Claude */
 a.linha-anotacoes, a.botao { text-decoration: none; color: var(--tinta); box-sizing: border-box; }
 a.botao { display: block; text-align: center; margin-top: 10px; }
+
+/* Registro permanente e aviso de cópia */
+.anotacao.registro { border-left-color: var(--ouro); background: #fffaf0; }
+.aviso-copia { margin: 6px 2px 0; font-size: 0.85rem; color: var(--verde); font-weight: 600; }
+.link-projeto .min { font-weight: 500; }
+.link-projeto { flex-direction: column; align-items: flex-start; gap: 2px; }
