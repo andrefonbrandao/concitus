@@ -60,7 +60,15 @@ export function AnotacoesTela({
       <button className="primario" disabled={!visiveis.length || gerando} onClick={exportar}>
         {gerando ? 'Gerando PDF…' : `Exportar PDF (${visiveis.length})`}
       </button>
-      <p className="nota">O PDF sai organizado por unidade, na ordem do curso. No celular, abre o menu de compartilhar: dá para mandar direto ao Claude.</p>
+      {curso.projetoClaude && (
+        <a className="botao secundario" href={curso.projetoClaude} target="_blank" rel="noreferrer">
+          💬 Discutir no Claude
+        </a>
+      )}
+      <p className="nota">
+        O PDF sai organizado por unidade, na ordem do curso.
+        {curso.projetoClaude ? ' Exporte, toque em “Discutir no Claude”, comece uma conversa nova no projeto e anexe o PDF.' : ' No celular, abre o menu de compartilhar: dá para mandar direto ao Claude.'}
+      </p>
 
       {grupos.length === 0 && <p className="nota">Nenhuma anotação {soAbertas ? 'em aberto' : 'ainda'}. Use o botão ✎ Anotar, em qualquer tela.</p>}
 

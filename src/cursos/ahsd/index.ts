@@ -25,6 +25,7 @@ const pendente = (numero: number, titulo: string, autoria: string): Capitulo => 
 export const cursoAhsd: Curso = {
   id: 'ahsd',
   corCapa: '#7a2e3a',
+  projetoClaude: 'https://claude.ai/project/01a265bd-41a3-7280-be76-5a37f037b7b6',
   titulo: 'Altas Habilidades e Superdotação',
   subtitulo: 'Abordagem Multidisciplinar',
   fonte: 'Daiane Simão e Jefferson Soares da Silva (eds.). Manole.',

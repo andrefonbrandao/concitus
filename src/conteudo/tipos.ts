@@ -108,6 +108,8 @@ export interface Curso {
   capa?: string;
   /** Cor de fundo da capa tipográfica (quando não há imagem). */
   corCapa?: string;
+  /** Projeto no Claude (claude.ai) onde se discutem as dúvidas deste curso. */
+  projetoClaude?: string;
   /** Como chamar as divisões do curso (padrão: "Cap."). */
   rotuloCapitulo?: string;
   /** Publicações on-line usadas nas leituras externas, por id. */

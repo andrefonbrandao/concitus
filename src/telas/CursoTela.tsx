@@ -79,6 +79,12 @@ export function CursoTela({
           {anotacoes.length === 0 ? 'nenhuma ainda' : `${abertas} em aberto · ${anotacoes.length} no total`}
         </span>
       </button>
+      {curso.projetoClaude && (
+        <a className="linha-anotacoes link-projeto" href={curso.projetoClaude} target="_blank" rel="noreferrer">
+          <span>💬 Discutir no Claude</span>
+          <span className="min">abre o projeto do livro</span>
+        </a>
+      )}
 
       <section className="tempo">
         <h2>Quanto tempo você tem agora?</h2>

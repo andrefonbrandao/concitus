@@ -196,3 +196,6 @@ section { margin-top: 26px; }
 .original .figura figcaption { font-size: 0.85rem; color: var(--tinta-suave); margin-top: 6px; line-height: 1.4; }
 .original .figura details { margin-top: 6px; font-size: 0.9rem; }
 .original .figura summary { cursor: pointer; color: var(--tinta); font-weight: 600; }
+/* Links que abrem o projeto do curso no Claude */
+a.linha-anotacoes, a.botao { text-decoration: none; color: var(--tinta); box-sizing: border-box; }
+a.botao { display: block; text-align: center; margin-top: 10px; }
