@@ -112,6 +112,7 @@ export function SessaoTela({
             key={`u${i}-${item.unidade.id}`}
             unidade={item.unidade}
             original={trecho(capituloDa(curso, item.unidade), item.unidade)}
+            pastaFiguras={curso.id}
             externa={
               item.unidade.leituraExterna && curso.fontesExternas?.[item.unidade.leituraExterna.fonte]
                 ? { fonte: curso.fontesExternas[item.unidade.leituraExterna.fonte], leitura: item.unidade.leituraExterna }

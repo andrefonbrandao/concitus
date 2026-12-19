@@ -13,6 +13,7 @@ export function UnidadeEstudo({
   unidade,
   original,
   externa,
+  pastaFiguras,
   contexto,
   reflexaoInicial,
   onResposta,
@@ -24,6 +25,8 @@ export function UnidadeEstudo({
   original: ParagrafoFonte[];
   /** Leitura numa publicação on-line (quando não há trecho dentro do app). */
   externa?: { fonte: FonteExterna; leitura: LeituraExterna };
+  /** Pasta das figuras do curso em public/figuras/ (o id do curso). */
+  pastaFiguras?: string;
   contexto: string;
   reflexaoInicial?: string;
   onResposta: (questaoId: string, acertou: boolean) => void;
@@ -88,7 +91,7 @@ export function UnidadeEstudo({
             <span className="ativa">2 · {externa ? 'Original' : 'Texto do livro'}</span>
             <span>3 · Questões</span>
           </div>
-          {externa ? <LeituraExternaCartao fonte={externa.fonte} leitura={externa.leitura} /> : <Original paragrafos={original} />}
+          {externa ? <LeituraExternaCartao fonte={externa.fonte} leitura={externa.leitura} /> : <Original paragrafos={original} pasta={pastaFiguras} />}
           <button className={externa ? 'secundario' : 'primario'} onClick={aposOriginal}>
             {externa ? 'Já li · ' : ''}
             {total ? `Responder ${total === 1 ? 'a questão' : `as ${total} questões`}` : 'Continuar'}
@@ -108,7 +111,7 @@ export function UnidadeEstudo({
           {original.length > 0 && (
             <details className="reler">
               <summary>Reler o trecho do livro</summary>
-              <Original paragrafos={original} />
+              <Original paragrafos={original} pasta={pastaFiguras} />
             </details>
           )}
           {externa && (

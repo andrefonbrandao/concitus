@@ -7,7 +7,7 @@ const curso = CURSOS[0];
 const us = unidadesDoCurso(curso);
 const HOJE = '2026-12-09';
 
-const FIGURAS = new Set(Object.keys(import.meta.glob('../../public/figuras/ahsd/*.jpg')));
+const FIGURAS = new Set(Object.keys(import.meta.glob('../../public/figuras/*/*.jpg')));
 
 describe('conteúdo', () => {
   it('tem ids únicos e questões válidas', () => {
@@ -143,6 +143,30 @@ describe('texto original', () => {
         expect(FIGURAS.has(`../../public/figuras/ahsd/${p.imagem}`), p.id).toBe(true);
       // nenhum resto de OCR (marcas internas do processamento) no texto que vai para a tela
       for (const p of cap.fonte!.paragrafos) expect(/[⟪⟫⟦⟧€]/.test(p.texto), p.id).toBe(false);
+    }
+  });
+  it('outros cursos com texto: trechos existentes, em ordem, figuras presentes e sem restos de OCR', async () => {
+    const { trecho } = await import('../conteudo/leitura');
+    for (const c of CURSOS.filter((x) => x.id !== curso.id)) {
+      for (const cap of c.capitulos.filter((x) => x.fonte)) {
+        let anterior = 0;
+        const ids = new Set(cap.fonte!.paragrafos.map((p) => p.id));
+        expect(ids.size, `${c.id} cap ${cap.numero}`).toBe(cap.fonte!.paragrafos.length);
+        for (const u of cap.unidades.filter((x) => x.tipo === 'conteudo')) {
+          expect(ids.has(u.trecho!.de) && ids.has(u.trecho!.ate), u.id).toBe(true);
+          expect(trecho(cap, u).length, u.id).toBeGreaterThan(0);
+          const ini = cap.fonte!.paragrafos.findIndex((p) => p.id === u.trecho!.de);
+          expect(ini, u.id).toBeGreaterThanOrEqual(anterior - 1);
+          anterior = ini;
+        }
+        for (const p of cap.fonte!.paragrafos.filter((x) => x.tipo === 'figura'))
+          expect(FIGURAS.has(`../../public/figuras/${c.id}/${p.imagem}`), p.id).toBe(true);
+        for (const p of cap.fonte!.paragrafos) expect(/[⟪⟫⟦⟧€]/.test(p.texto), p.id).toBe(false);
+      }
+      for (const cap of c.capitulos.filter((x) => !x.pendente))
+        for (const b of cap.blocos) expect(cap.unidades.filter((u) => u.bloco === b.id).at(-1)?.tipo, b.id).toBe('aplicacao');
+      const qids = c.capitulos.flatMap((cap) => cap.unidades.flatMap((u) => u.questoes.map((q) => q.id)));
+      expect(new Set(qids).size, c.id).toBe(qids.length);
     }
   });
   it('todo curso da estante tem capa (imagem ou cor da capa tipográfica)', () => {
