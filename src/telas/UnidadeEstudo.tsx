@@ -1,6 +1,6 @@
 // Estudo de uma unidade: (i) lição → (ii) leitura do original → (iii) questões → (nas aplicações) reflexão.
 import { useEffect, useState } from 'react';
-import type { FonteExterna, LeituraExterna, ParagrafoFonte, Unidade } from '../conteudo/tipos';
+import { localizacao, type FonteExterna, type LeituraExterna, type ParagrafoFonte, type Unidade } from '../conteudo/tipos';
 import { LeituraExternaCartao } from './LeituraExterna';
 import { MarcaLocal } from '../anotacoes/contexto';
 import { Original } from './Original';
@@ -59,7 +59,7 @@ export function UnidadeEstudo({
       />
       <header>
         <div className="rotulo">
-          {unidade.tipo === 'aplicacao' ? 'Aplicação' : 'Unidade'} · {contexto} · p. {unidade.paginas}
+          {unidade.tipo === 'aplicacao' ? 'Aplicação' : 'Unidade'} · {contexto} · {localizacao(unidade.paginas)}
         </div>
         <h2>{unidade.titulo}</h2>
       </header>

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { localizacao } from '../conteudo/tipos';
 import { CURSOS, unidadesDoCurso } from '../cursos';
 import { montarSessao } from './montar';
 import { cursoVazio, juntar, responder, somarDias, type ProgressoCurso } from './progresso';
@@ -237,5 +238,19 @@ describe('curso Renzulli', () => {
   it('as páginas do artigo caem dentro da revista (p. 75–131)', () => {
     for (const u of unidadesDoCurso(r))
       if (u.leituraExterna?.fonte === 'artigo') expect(u.leituraExterna.paginaInicial).toBeGreaterThanOrEqual(75), expect(u.leituraExterna.paginaInicial).toBeLessThanOrEqual(131);
+  });
+});
+
+describe('curso Relevância no STJ', () => {
+  const r = CURSOS.find((c) => c.id === 'relevancia-stj')!;
+  it('toda unidade de conteúdo indica leitura numa fonte cadastrada, sem página de PDF', () => {
+    for (const u of unidadesDoCurso(r).filter((x) => x.tipo === 'conteudo')) {
+      expect(r.fontesExternas?.[u.leituraExterna!.fonte], u.id).toBeTruthy();
+      expect(u.leituraExterna!.paginaInicial, u.id).toBeUndefined();
+    }
+  });
+  it('a localização só usa "p." quando há página', () => {
+    expect(localizacao('27–28')).toBe('p. 27–28');
+    expect(localizacao('seção 2')).toBe('seção 2');
   });
 });

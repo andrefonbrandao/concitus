@@ -5,8 +5,9 @@ import type { Curso, Unidade } from '../conteudo/tipos';
 import { cursoAhsd } from './ahsd';
 import { cursoRenzulli } from './renzulli';
 import { cursoCisneNegro } from './cisne-negro';
+import { cursoRelevanciaStj } from './relevancia-stj';
 
-export const CURSOS: Curso[] = [cursoAhsd, cursoRenzulli, cursoCisneNegro].map(prepararCurso);
+export const CURSOS: Curso[] = [cursoAhsd, cursoRenzulli, cursoCisneNegro, cursoRelevanciaStj].map(prepararCurso);
 
 export const cursoPorId = (id: string): Curso | undefined => CURSOS.find((c) => c.id === id);
 

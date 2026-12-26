@@ -1,6 +1,6 @@
 // Gera o PDF das anotações, organizado por capítulo e unidade, para mandar ao Claude ou guardar.
 import { jsPDF } from 'jspdf';
-import type { Curso } from '../conteudo/tipos';
+import { localizacao, type Curso } from '../conteudo/tipos';
 import { agrupar } from './agrupar';
 import { estadoDa, type Anotacao, type EstadoAnotacao } from '../sessao/progresso';
 import { ROTULO_ETAPA, ROTULO_TIPO } from './contexto';
@@ -58,7 +58,7 @@ export function gerarPdf(curso: Curso, anotacoes: Anotacao[], filtro: EstadoAnot
     y += 0.5;
     if (g.unidade) {
       escrever(g.unidade.titulo, 12.5, 'bold', 20);
-      escrever(`Unidade ${g.unidade.id} · ${curso.fontesExternas ? 'fonte' : 'livro'}, p. ${g.unidade.paginas}`, 8.5, 'normal', 110);
+      escrever(`Unidade ${g.unidade.id} · ${curso.fontesExternas ? 'fonte' : 'livro'}, ${localizacao(g.unidade.paginas)}`, 8.5, 'normal', 110);
     }
     y += 2.5;
     for (const a of g.itens) {

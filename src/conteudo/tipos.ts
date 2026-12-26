@@ -43,8 +43,8 @@ export interface LeituraExterna {
   fonte: string;
   /** Páginas como impressas na publicação (ex.: "87"). */
   paginas: string;
-  /** Página inicial como impressa, para abrir o PDF no ponto certo. */
-  paginaInicial: number;
+  /** Página inicial como impressa, para abrir o PDF no ponto certo. Sem ela, a fonte é uma página da web. */
+  paginaInicial?: number;
   /** Onde começar e onde parar (ex.: 'da seção "Informações da situação e da ação" até o fim da p. 87'). */
   recorte: string;
   /** Minutos estimados de leitura. */
@@ -57,7 +57,7 @@ export interface FonteExterna {
   referencia: string;
   url: string;
   /** Página do PDF = página impressa − deslocamento (ex.: revista começa na p. 75 → deslocamento 74). */
-  deslocamento: number;
+  deslocamento?: number;
 }
 
 /** Um parágrafo do texto original (extraído do PDF da fonte, só para leitura pessoal). */
@@ -116,6 +116,9 @@ export interface Curso {
   fontesExternas?: Record<string, FonteExterna>;
   capitulos: Capitulo[];
 }
+
+/** Onde está o recorte: "p. 28" para páginas; o próprio texto para seções ou artigos ("seção 2"). */
+export const localizacao = (paginas: string): string => (/^\d/.test(paginas) ? `p. ${paginas}` : paginas);
 
 /** Atalho para escrever questões nos arquivos de conteúdo. */
 export const q = (

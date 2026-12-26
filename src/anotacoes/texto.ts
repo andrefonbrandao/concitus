@@ -1,5 +1,5 @@
 // Texto das anotações em aberto, pronto para colar numa conversa com o Claude.
-import type { Curso } from '../conteudo/tipos';
+import { localizacao, type Curso } from '../conteudo/tipos';
 import type { Anotacao } from '../sessao/progresso';
 import { agrupar } from './agrupar';
 import { ROTULO_ETAPA, ROTULO_TIPO } from './contexto';
@@ -17,7 +17,7 @@ export function textoParaClaude(curso: Curso, anotacoes: Anotacao[]): string {
   ];
   let n = 0;
   for (const g of agrupar(curso, anotacoes)) {
-    const ref = g.unidade ? `${g.rotulo} · ${g.unidade.titulo} (p. ${g.unidade.paginas})` : g.rotulo;
+    const ref = g.unidade ? `${g.rotulo} · ${g.unidade.titulo} (${localizacao(g.unidade.paginas)})` : g.rotulo;
     linhas.push(`## ${ref}`);
     for (const a of g.itens) {
       n += 1;
