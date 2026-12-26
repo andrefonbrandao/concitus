@@ -8,6 +8,7 @@ import { parte3 } from './parte3';
 
 export const cursoRelevanciaStj: Curso = {
   id: 'relevancia-stj',
+  visivelPara: ['andre'],
   corCapa: '#1f3a4d',
   titulo: 'Relevância no STJ: os primeiros capítulos',
   subtitulo: 'Filtro de recursos ou fábrica de precedentes?',

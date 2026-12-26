@@ -110,6 +110,8 @@ export interface Curso {
   corCapa?: string;
   /** Projeto no Claude (claude.ai) de cada pessoa, onde ela discute as dúvidas deste curso. Projetos são privados de cada conta. */
   projetoClaude?: Partial<Record<string, string>>;
+  /** Quem vê o curso na estante (ex.: ['andre']). Sem isto, todos veem. É só organização da estante, não sigilo. */
+  visivelPara?: string[];
   /** Como chamar as divisões do curso (padrão: "Cap."). */
   rotuloCapitulo?: string;
   /** Publicações on-line usadas nas leituras externas, por id. */

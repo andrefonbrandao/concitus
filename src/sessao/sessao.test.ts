@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { localizacao } from '../conteudo/tipos';
-import { CURSOS, unidadesDoCurso } from '../cursos';
+import { CURSOS, estanteDe, unidadesDoCurso } from '../cursos';
 import { montarSessao } from './montar';
 import { cursoVazio, juntar, responder, somarDias, type ProgressoCurso } from './progresso';
 
@@ -248,6 +248,10 @@ describe('curso Relevância no STJ', () => {
       expect(r.fontesExternas?.[u.leituraExterna!.fonte], u.id).toBeTruthy();
       expect(u.leituraExterna!.paginaInicial, u.id).toBeUndefined();
     }
+  });
+  it('aparece só na estante do André; os demais cursos continuam para os dois', () => {
+    expect(estanteDe('andre')).toHaveLength(CURSOS.length);
+    expect(estanteDe('bia').map((c) => c.id)).toEqual(['ahsd', 'renzulli', 'cisne-negro']);
   });
   it('a localização só usa "p." quando há página', () => {
     expect(localizacao('27–28')).toBe('p. 27–28');

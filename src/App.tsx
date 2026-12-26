@@ -2,7 +2,7 @@
 import { useMemo, useState } from 'react';
 import { AnotacoesTela } from './anotacoes/AnotacoesTela';
 import { BotaoAnotar, FolhaAnotacao } from './anotacoes/FolhaAnotacao';
-import { CURSOS, cursoPorId, unidadesDoCurso } from './cursos';
+import { CURSOS, cursoPorId, estanteDe, unidadesDoCurso } from './cursos';
 import { LEMA, NOME } from './marca';
 import { pessoaAtual } from './sessao/sincronia';
 import { montarSessao, type Sessao } from './sessao/montar';
@@ -145,7 +145,7 @@ export function App() {
       {extra}
       <div className="estante">
         <p className="lema">{LEMA}</p>
-        {CURSOS.map((c) => {
+        {estanteDe(pessoaAtual()).map((c) => {
           const us = unidadesDoCurso(c);
           const p = prog.cursos[c.id] ?? cursoVazio();
           const feitas = us.filter((u) => p.unidades[u.id]).length;

@@ -9,6 +9,9 @@ import { cursoRelevanciaStj } from './relevancia-stj';
 
 export const CURSOS: Curso[] = [cursoAhsd, cursoRenzulli, cursoCisneNegro, cursoRelevanciaStj].map(prepararCurso);
 
+/** Os cursos que a pessoa vê na estante. */
+export const estanteDe = (pessoa: string): Curso[] => CURSOS.filter((c) => !c.visivelPara || c.visivelPara.includes(pessoa));
+
 export const cursoPorId = (id: string): Curso | undefined => CURSOS.find((c) => c.id === id);
 
 /** Todas as unidades do curso, na ordem de estudo. */
